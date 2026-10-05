@@ -6,7 +6,7 @@
 Board
   meta: title, position (one sentence "где мы"), criterion, asOf, sources,
         currentMilestoneId, lastSync {at, summary} | null, pendingSync Proposal | null
-  milestones[]   ordered = the roadmap
+  milestones[]   ordered = the roadmap; track: product (main line) | parallel (foundation / access work alongside it)
   tasks[]        work; milestoneId links to a milestone (or null)
   releases[]     shipped versions
   decisions[]    rules and open questions; milestoneIds[]
@@ -22,7 +22,7 @@ Every milestone / task / release / decision / fact has:
 |---|---|---|
 | `title`, `summary`, `why`, `doneWhen`, `nextAction`, `blockers`, `goal`, `statement` | agent-managed, **product layer** | plain Russian; what the owner reads first |
 | `technicalTitle`, `technicalDetails`, `links` | agent-managed, **technical layer** | H1, WAL, SHAs, issue numbers |
-| `status`, `category`, `milestoneId`, `phase`, `progress`, `date` | agent-managed | status changes follow the evidence policy |
+| `status`, `category`, `milestoneId`, `phase`, `track`, `progress`, `date` | agent-managed | status changes follow the evidence policy |
 | `provenance` `{source, evidence[], lastVerified, confidence, level}` | written on every applied change | `confidence`: confirmed / needs_verification / conflict |
 | `history[]` `{at, by: agent|user, text}` | append-only log | never proposed |
 | `manualFields[]` | set by the board UI when the owner edits a field by hand | never proposed; a patch touching a listed field becomes a conflict |
