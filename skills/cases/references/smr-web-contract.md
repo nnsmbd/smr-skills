@@ -1,6 +1,6 @@
 # Current `smr-web` publication contract
 
-Inspected on 2026-09-11 from `nnsmbd/smr-web@64b767a` (case release `bf29443`). `lib/cases.ts` owns the schema; `content/cases/<slug>.json` is an agreed seed; `data/cases.json` (or `BYSMR_DATA_DIR`) is the runtime store that admin edits write to.
+Inspected on 2026-09-11 from `nnsmbd/smr-web@64b767a` (case release `bf29443`); publication mechanics rechecked on 2026-10-06 at `5e82045`. `lib/cases.ts` owns the schema; `content/cases/<slug>.json` is an agreed seed; `data/cases.json` (or `BYSMR_DATA_DIR`) is the runtime store that admin edits write to.
 
 ## Public record
 
@@ -55,6 +55,8 @@ Because `fullStory` drives the cards, write it as a compressed projection of the
 - The admin editor (`/admin/cases`) edits heading fields, section titles, paragraphs, `showMetrics`, screenshots, `note`, and metrics. It **cannot add or remove sections**: the section set is fixed at publication time, so publish the structure the case actually needs.
 - `POST /api/admin/cases` validates with the same schema and revalidates the public, demo, and index paths. `DEFAULT_CASES` imports seed files explicitly, so adding a new `content/cases/<slug>.json` without a code change publishes nothing on its own.
 - **Runtime beats seed.** A published case keeps living in the runtime store and normal deploys do not overwrite it. Before updating an existing case, read its current public state (admin API or the live page) and treat that as the base; `content/cases/<slug>.json` may already be behind the owner's later edits. Never re-publish a seed over a diverged runtime record without showing the difference.
+- **Order and removal.** The order of the runtime array is the public order (home page, `/cases`, sitemap). The owner reorders in `/admin/cases` (↑/↓, `PATCH /api/admin/cases` with the full slug list) and removes with `DELETE`. Do not reorder on your own; when a new case should not be appended last, ask.
+- **Publishing without an admin session.** Public case routes render on demand from the runtime store. With owner approval, the path that worked in production is: read the live runtime file over SSH, back it up to `/srv/backups/`, build the next array (replace or add the approved case, drop cases the owner asked to delete, keep every other record byte-for-byte), validate it with the site's `caseSchema`, write it atomically owned by the service user, then verify the live pages. Mirror the change in the repository seed (`content/cases/<slug>.json`, its import in `lib/cases.ts`, removed placeholders in `data/cases.json`) and deploy, so a fresh store does not resurrect old content. Server paths, users, and SSH details come from the repository's `CLAUDE.md`/`README.md`, not from this file.
 
 ## Implications for the record
 
