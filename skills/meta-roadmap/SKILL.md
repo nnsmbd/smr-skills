@@ -5,7 +5,7 @@ description: Bring the Meta Agent product roadmap board up to date with reality.
 
 # Meta Roadmap Sync
 
-Keep the Meta Agent roadmap board (https://meta-roadmap-board.vercel.app, code in `~/meta-roadmap-board`) truthful without rewriting it every run. The board is the owner's product interface: plain Russian first, technical detail second. You propose; the owner decides.
+Keep the Meta Agent roadmap board (https://admin.bysmr.uz/roadmap, code in `~/meta-roadmap-board`) truthful without rewriting it every run. The board is the owner's product interface: plain Russian first, technical detail second. You propose; the owner decides.
 
 **Hard rules**
 
