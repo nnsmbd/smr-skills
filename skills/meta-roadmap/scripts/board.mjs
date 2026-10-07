@@ -7,7 +7,7 @@
 //   node board.mjs apply [--ids a,b] [--accept-manual]  apply the pending proposal: confirmed items, or the listed ids
 //   node board.mjs report                            print the pending proposal report
 //
-// Config (env): META_BOARD_URL (default https://meta-roadmap-board.vercel.app),
+// Config (env): META_BOARD_URL (default https://admin.bysmr.uz/roadmap),
 //   META_BOARD_KEY, or META_BOARD_KEY_FILE (a dotenv file with BOARD_ACCESS_KEY=…; default ~/meta-roadmap-board/.env.local).
 // The key is never printed.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -15,7 +15,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { applyPending, classify, planProposal, renderReport } from './sync-core.mjs';
 
-const URL_BASE = (process.env.META_BOARD_URL || 'https://meta-roadmap-board.vercel.app').replace(/\/$/, '');
+const URL_BASE = (process.env.META_BOARD_URL || 'https://admin.bysmr.uz/roadmap').replace(/\/$/, '');
 // The key travels with every request: only https (or a local dev server) is allowed.
 if (!/^https:\/\//.test(URL_BASE) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(URL_BASE)) {
   console.error(`meta-roadmap: refusing to send the board key to ${URL_BASE} (https only).`);
