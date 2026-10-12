@@ -1,0 +1,67 @@
+{
+  "synthetic": true,
+  "siteUrl": "https://example.org",
+  "brandTerms": [
+    "Нашбренд"
+  ],
+  "excludedQueries": [],
+  "wordstat": {
+    "status": "ok",
+    "source": {
+      "url": "https://example.org/export",
+      "capturedAt": "2026-10-02T09:00:00+02:00"
+    },
+    "phrase": "учебный запрос",
+    "totalCount": 1200
+  },
+  "pages": {
+    "status": "ok",
+    "source": {
+      "url": "https://example.org/export",
+      "capturedAt": "2026-10-02T09:00:00+02:00"
+    },
+    "window": {
+      "from": "2026-09-18",
+      "to": "2026-10-02"
+    },
+    "query": "учебный запрос",
+    "rows": [
+      {
+        "query": "учебный запрос",
+        "url": "https://example.org/article",
+        "impressions": 900,
+        "clicks": 45,
+        "position": 8
+      },
+      {
+        "query": "Нашбренд купить",
+        "url": "/",
+        "impressions": 1500,
+        "clicks": 80,
+        "position": 6
+      }
+    ]
+  },
+  "serp": {
+    "status": "ok",
+    "source": {
+      "url": "https://example.org/export",
+      "capturedAt": "2026-10-02T09:00:00+02:00"
+    },
+    "results": [
+      {
+        "position": 1,
+        "url": "https://reference.example/guide",
+        "title": "Учебная сторонняя страница"
+      },
+      {
+        "position": 2,
+        "url": "https://example.org/article",
+        "title": "Своя страница"
+      }
+    ]
+  },
+  "recrawl": {
+    "url": "https://example.org/article"
+  }
+}

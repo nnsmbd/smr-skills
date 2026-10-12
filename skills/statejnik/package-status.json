@@ -1,0 +1,40 @@
+{
+  "name": "statejnik",
+  "version": "2.0.1",
+  "scope": "portable article methodology, recipient onboarding, configurable media/Telegram, local text/config/SEO tools",
+  "first_run": "AUTOPILOT.md; project-scoped .statejnik/config.yaml",
+  "recipient_values_in_package": false,
+  "author_personal_data_in_package": false,
+  "requires": {
+    "text_checks": "Python 3.8+",
+    "seo_html_analysis": "Node 20+ and htmlparser2 10.1.0",
+    "live_integrations": "recipient tools/connectors, separately verified"
+  },
+  "real_cms_adapter_bundled": false,
+  "manual_export_is_publication": false,
+  "local_tests": {
+    "python": 33,
+    "seo": 29,
+    "passed": true,
+    "scope": "offline synthetic fixtures; no live providers/CMS/video/image actions"
+  },
+  "portable_package_ready": true,
+  "hermes_runtime_verified": false,
+  "participant_download_verified": false,
+  "platform_upload_verified": false,
+  "preserved_working_hermes": true,
+  "publication_or_sending_performed": false,
+  "independent_checks": {
+    "status": "pending",
+    "scope": "2.0.1 installation changes; prior 2.0.0 methodology unchanged"
+  },
+  "installation": {
+    "entry": "INSTALL.md",
+    "preserves_answers": true,
+    "full_instructions_in_package": true,
+    "local_install_helper": "tools/install-local.py",
+    "personal_license_required": true,
+    "default_client": "hermes",
+    "default_new_profile": "draft/manual"
+  }
+}
