@@ -29,8 +29,8 @@
     },
     {
       "path": "INSTALL.md",
-      "bytes": 15140,
-      "sha256": "4a5ae5d4418e2146a3b924d990c1fcd876c0c8c5184c5c215bfd2d311017a422"
+      "bytes": 16071,
+      "sha256": "f07ef5213696e00bc53d772de72cd96a9083317ded9e1af827586b982b4e65e0"
     },
     {
       "path": "LICENSE.md",
@@ -39,13 +39,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 4568,
-      "sha256": "53d0ac3bdd0add5c6b5cbf62faea190f981a8684b1f8c48fd11d3cb072d95fa0"
+      "bytes": 4624,
+      "sha256": "4bad718f52de29f8c3cd960932117c70efebd2d86c845255740e854c06eb863f"
     },
     {
       "path": "SKILL.md",
-      "bytes": 6831,
-      "sha256": "011cc14280841cdd698a88aef901be55090bf4a7d9951a3e7137a40e2bb4f68a"
+      "bytes": 6798,
+      "sha256": "242ca9c06d2618cc0cd53fe93efc187c1d30310eff303c09283641d5355399f4"
     },
     {
       "path": "assets/seo-fictional.json",
@@ -134,13 +134,13 @@
     },
     {
       "path": "package-status.json",
-      "bytes": 1410,
-      "sha256": "1962cc0f39eaa6d8ffdd6f1fc3960dfe0801677353197a1d5872c7a2c73d5300"
+      "bytes": 1405,
+      "sha256": "e80c65f4e88f1902cfecbb4a89572a151ddce263ba8da6956a6f3c9b8a7b11ff"
     },
     {
       "path": "package.json",
-      "bytes": 244,
-      "sha256": "dd78e8a1fd288dc86dd51d331bf1abd1c22c73e5d83e73e386e505357c3f24a9"
+      "bytes": 239,
+      "sha256": "6317f1c8a2dbc5a08d72c58b9b14ed6db30fc7057ca5a9fc83ada559d77f0657"
     },
     {
       "path": "scripts/seo-data-local.mjs",
@@ -179,8 +179,8 @@
     },
     {
       "path": "tests/test_install_local.py",
-      "bytes": 10532,
-      "sha256": "0859630e2b089df39612d6404b9ceb9b04b351e4b564ae820e9070e6079f9ca0"
+      "bytes": 10507,
+      "sha256": "c6be992c8d775b890ae732015c22aaf5d2c67cb1dbc4a084597b1e3c4bea0f7d"
     },
     {
       "path": "tests/test_portable_workflow.py",
@@ -209,8 +209,8 @@
     },
     {
       "path": "tools/install-local.py",
-      "bytes": 9253,
-      "sha256": "68eacf8bf5a39a9948fd4b32d86d75045eecf8b893e95cc5f60c5ee24aac97ae"
+      "bytes": 9233,
+      "sha256": "14608420111324ace8c046860d183767f8cf12c1012808c302452c96c1297f8c"
     },
     {
       "path": "tools/originality-check.py",
@@ -249,5 +249,7 @@
     "author personal data"
   ],
   "generated": "2026-10-06",
-  "manifest_self_hash_excluded": true
+  "manifest_self_hash_excluded": true,
+  "skill_name": "blog",
+  "adaptation": "Renamed from statejnik; project .statejnik settings and original license retained"
 }

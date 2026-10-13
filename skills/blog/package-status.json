@@ -1,5 +1,5 @@
 {
-  "name": "statejnik",
+  "name": "blog",
   "version": "2.0.1",
   "scope": "portable article methodology, recipient onboarding, configurable media/Telegram, local text/config/SEO tools",
   "first_run": "AUTOPILOT.md; project-scoped .statejnik/config.yaml",
