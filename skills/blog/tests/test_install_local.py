@@ -24,7 +24,7 @@ class LocalInstallTests(unittest.TestCase):
         (self.source / "LICENSE.txt").write_text("Лицензия на использование «Статейник»\n\nВерсия: 2.0.1\nВыдано: Fixture Recipient <fixture@example.invalid>\nДата: 2026-10-06T00:00:00.000Z\nTracking ID: FIXTURE-LOCAL-ONLY\n")
         self.project = self.base / "project"
         self.project.mkdir()
-        self.destination = self.base / "skills/statejnik"
+        self.destination = self.base / "skills/blog"
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -40,7 +40,7 @@ class LocalInstallTests(unittest.TestCase):
     def test_clean_install_flat_skill_and_draft_defaults(self):
         result = self.run_install()
         self.assertTrue((self.destination / "SKILL.md").is_file())
-        self.assertFalse((self.destination / "statejnik").exists())
+        self.assertFalse((self.destination / "blog").exists())
         self.assertEqual((self.destination / "LICENSE.txt").read_bytes(), (self.source / "LICENSE.txt").read_bytes())
         cfg = MODULE.load_config(str(self.project / ".statejnik/config.yaml"))
         self.assertEqual(cfg["setup"]["status"], "draft")
@@ -203,10 +203,10 @@ class LocalInstallTests(unittest.TestCase):
         real_parent.mkdir()
         profile = self.base / "profile-skills"
         profile.symlink_to(real_parent, target_is_directory=True)
-        self.destination = profile / "statejnik"
+        self.destination = profile / "blog"
         result = self.run_install()
-        self.assertEqual(result["skill_path"], str(real_parent / "statejnik"))
-        self.assertTrue((real_parent / "statejnik/SKILL.md").is_file())
+        self.assertEqual(result["skill_path"], str(real_parent / "blog"))
+        self.assertTrue((real_parent / "blog/SKILL.md").is_file())
 
 
 if __name__ == "__main__":

@@ -66,8 +66,8 @@ def install(source, project, destination):
     requested_destination = Path(destination).expanduser().absolute()
     if not project.is_dir():
         raise ValueError("Choose an existing project directory")
-    if requested_destination.name != "statejnik" or requested_destination.is_symlink():
-        raise ValueError("Destination must be a real statejnik directory")
+    if requested_destination.name != "blog" or requested_destination.is_symlink():
+        raise ValueError("Destination must be a real blog directory")
     destination = requested_destination.parent.resolve() / requested_destination.name
     if destination == source or source in destination.parents or destination in source.parents:
         raise ValueError("Source and destination must be separate")
@@ -191,10 +191,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", required=True)
     parser.add_argument("--client", choices=("hermes", "codex", "claude"), default="hermes")
-    parser.add_argument("--destination", help="Explicitly chosen skill directory, ending in statejnik")
+    parser.add_argument("--destination", help="Explicitly chosen skill directory, ending in blog")
     args = parser.parse_args()
     roots = {"hermes": ".hermes/skills/content", "codex": ".agents/skills", "claude": ".claude/skills"}
-    destination = args.destination or str(Path.home() / roots[args.client] / "statejnik")
+    destination = args.destination or str(Path.home() / roots[args.client] / "blog")
     try:
         result = install(Path(__file__).resolve().parents[1], args.project, destination)
     except (ValueError, OSError, KeyError) as exc:
