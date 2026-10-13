@@ -1,0 +1,15 @@
+{
+  "name": "statejnik",
+  "version": "2.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "htmlparser2": "10.1.0"
+  },
+  "scripts": {
+    "test": "node scripts/seo-selfcheck.mjs"
+  }
+}

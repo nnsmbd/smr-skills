@@ -1,0 +1,125 @@
+# Шаблон Статейника. Это не рабочая настройка и не разрешение на публикацию.
+# Автопилот создаёт <проект получателя>/.statejnik/config.yaml.
+# Простой YAML: вложенные секции, скаляры, списки строк. Без личных данных и ключей.
+# Относительные пути — от выбранного корня проекта, а не от папки этого конфига.
+schema_version: 2
+
+setup:
+  status: "draft"          # draft | ready; ready после настройки получателем
+
+project:
+  domain: ""               # свой домен без https://; пусто для локального текста
+  content_path: "/blog"
+  language: "ru"
+  content_corpus: ""       # каталог собственных статей для проверки повторов
+  own_sources: []           # пути/URL собственных постов, текстов, расшифровок
+
+audience:
+  profile: ""              # кто читатель и какое действие он хочет выполнить
+  jargon_level: "low"      # low | high
+
+voice:
+  source: ""               # предоставленные образцы; пусто = нейтральный голос
+  forbidden:
+    - "в современном мире"
+    - "не секрет, что"
+
+article:
+  length:
+    mode: "adaptive"       # adaptive | range; запрос текущей статьи приоритетнее
+    min_words: null        # range: граница из ответа владельца/лимита площадки
+    max_words: null        # null = граница не задана; нет общей квоты слов
+    brief: ""              # пожелание по глубине, формату и объёму
+
+seo:
+  enabled: true
+  data_sources: []          # свои доступные срезы поиска/интеграции; без секретов
+
+# Общий CTA независим от Telegram. Без CTA текст допустим.
+cta:
+  enabled: false
+  offer: ""
+  url: ""
+
+telegram:
+  enabled: false           # канал подключён к этому проекту
+  channel_url: ""          # ссылка на свой канал
+  transfer_audience: false # владелец выбрал переводить туда читателей
+  value:
+    kind: ""               # materials | gift | discount | digest | other
+    description: ""        # конкретная реальная ценность перехода
+    url: ""                # доступный пост/материал/сценарий выдачи
+    conditions: ""         # условия или пусто, если их нет по ответу владельца
+    source: ""             # ответ владельца или источник существования ценности
+    status: "unverified"   # unverified | confirmed | verified | unavailable
+    checked_at: ""         # время проверки ссылки/обещания, если verified
+
+video:
+  enabled: false
+  embedding: true          # выбирать тематическое видео для статьи
+  own_only: true            # по умолчанию собственные видео
+  channels: []              # URL каналов YouTube, Дзен и других площадок
+  catalog: ""              # путь к локальному каталогу видео получателя
+  catalog_refreshed_at: ""  # время последнего фактического обновления
+  no_match: "skip"         # skip = текст без видео; ask = уточнить и дать черновик
+
+image:
+  enabled: false
+  tool: ""                # доступный image-инструмент; пусто = лишь промпт
+  format: "webp"
+  dest: "./work/images"
+  ratio: "16:9"
+  max_kb: 200
+  style: ""               # стиль, цвета, примеры, выбранные получателем
+  headline_words_min: 2    # ориентир для фразы, можно менять/null
+  headline_words_max: 5
+  face:
+    use: false
+    reference: ""          # предоставленный путь/ref своей фотографии
+    consent_confirmed: false # ответ «использовать моё фото», не новый опрос на выпуск
+
+editorial:
+  banned_words: []          # свои бренд-табу и ограничения ниши
+
+legal:
+  region: ""               # ru включает соответствующий чек-лист
+
+notify:
+  channel: "chat"           # chat | file | webhook, назначение выбирает получатель
+  # path: "./work/notify.log"
+  # webhook_url: "https://example.com/notify"
+
+research:
+  youtube:
+    enabled: false          # поиск тем/разбор источников; не video.embedding
+    transcript_provider: "" # реально доступная интеграция; без ключа в YAML
+  daily_balance: []
+
+qa:
+  final_review:
+    editor_model: ""        # пусто = свежий независимый контекст доступной модели
+    reviewer_model: ""
+
+cms:
+  adapter: "manual"        # manual | wordpress | ghost | notion | custom
+                          # в коробке реализован только manual
+
+publishing:
+  mode: "manual"           # manual | confirm | automatic
+  authorization_ref: ""    # automatic: явное сохранённое разрешение и его область
+  adapter_verified: false  # true только после проверки реальной интеграции
+                          # установка/шаблон не разрешают cron и публикацию
+
+tools:
+  originality:
+    max_cosine: 0.60
+    ngram_n: 5
+    max_ngram: 0.30
+  cadence:
+    max_per_1k: 3.0
+  read_aloud:
+    max_sentence_words: 40
+  structure:
+    require_h2: false
+    require_sources_section: false
+    min_internal_links: 0
