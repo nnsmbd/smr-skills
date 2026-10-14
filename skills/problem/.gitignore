@@ -1,0 +1,5 @@
+LICENSE.txt
+__pycache__/
+*.py[cod]
+project.json
+customer-research/

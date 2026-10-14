@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": "AUTOPILOT.md",
+      "sha256": "8ea4f21c16d72bc1310c33f2d3dd3261b0aa9eb751283050e412538d58aee670"
+    },
+    {
+      "path": "INSTALL.md",
+      "sha256": "5cc4b567c7d6f0df27dba087039dd964687ffb0b0b0ae6931d7b17c9906372ff"
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "43cf3b8d585f8cb55bfab42651fd1daa45ac41c640bb5664a571f3a99c9404bc"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "sha256": "46f8ab4e3684937fd6f7eb4d1af14b6757ec3b774196a37f9c7e8c6bd22cabf5"
+    },
+    {
+      "path": "references/data-contract.md",
+      "sha256": "5c67545e1295cf99d9b11baae55b87a89ef2b58a45442948b425f5d4d704a4af"
+    },
+    {
+      "path": "references/follow-up.md",
+      "sha256": "13374486c1a285e9d35e98c46a01838d41a17cd3df5bad624745a3cab5ba681a"
+    },
+    {
+      "path": "references/methodology.md",
+      "sha256": "739837689cdfe72444843b15ee4dbeb04ba4d702bf9262aff2040d3ddd9f7ce1"
+    },
+    {
+      "path": "references/report.md",
+      "sha256": "246860404434bc5cda8038e27d49000052ee1e62657c922b0df191fa7679891a"
+    },
+    {
+      "path": "scripts/install.py",
+      "sha256": "c41c62996e21ae0c5b6f281236e5e293b06e120f717812ca896307859c8ea2d1"
+    },
+    {
+      "path": "scripts/research.py",
+      "sha256": "1114311aa9e73915ce3b26900b073f6e4bbc866a3e6076b21c100e09bbef879c"
+    },
+    {
+      "path": "templates/problems.example.json",
+      "sha256": "5ba10ab8931e485829645d26ae85b58af97593717f1ea67711a2c587ae695dcc"
+    },
+    {
+      "path": "templates/project.example.json",
+      "sha256": "3d25fe9fc323e16f5dec3da636123608234a7777229927fab2046dc0848aa98f"
+    },
+    {
+      "path": "tests/test_research.py",
+      "sha256": "c1d8ea1f5f6f31ae4423f3a62a6247dd8f43f70998140c14858277d004e2e799"
+    }
+  ],
+  "exclusions": [
+    "LICENSE.txt",
+    "file-manifest.json"
+  ],
+  "skill_name": "problem",
+  "upstream_skill_name": "issledovatel-problem-klientov"
+}
