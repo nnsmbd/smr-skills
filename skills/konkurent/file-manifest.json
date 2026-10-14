@@ -1,0 +1,114 @@
+{
+  "name": "konkurent",
+  "version": "1.0.1",
+  "files": {
+    ".gitignore": {
+      "bytes": 111,
+      "sha256": "2fe709a147d0dc50808f86c775c145a7065e7f7817648f4e64aee321bc7aac82"
+    },
+    "AUTOPILOT.md": {
+      "bytes": 8350,
+      "sha256": "48f1ac05aefc3279a8ef96997a4f17e19e9bc2fef37d524ed5b3f49cf4a04aaf"
+    },
+    "INSTALL-HERMES.md": {
+      "bytes": 2835,
+      "sha256": "5b7b7371b27d0400ac2c4faf3b9d69279409c156b9f91f08ca43b7024f9f0898"
+    },
+    "INSTALL.md": {
+      "bytes": 7662,
+      "sha256": "107be8891b74361a38794191435534dc97a31219967750cf5ec84fc7e576b769"
+    },
+    "SKILL.md": {
+      "bytes": 9878,
+      "sha256": "31d03d489891a3d8156dd1dd2a681422fee3b5682f705ad4b1de8d874b94205d"
+    },
+    "install-prompt.txt": {
+      "bytes": 5619,
+      "sha256": "5b3db209e54c33976a25a162ea9e90424e70eb3f9c7681f2412c2dedb91400ac"
+    },
+    "package-status.json": {
+      "bytes": 2352,
+      "sha256": "1b26630d233e8a3d0c824c0d032c9529c75a7a500d210b86e8546cdbbe4829cb"
+    },
+    "references/accounts.md": {
+      "bytes": 5843,
+      "sha256": "98e6461a2ac7c6b2a902e72d32ba9b6f1dda2738bbb46ff18e1eba80f3d136ab"
+    },
+    "references/browser.md": {
+      "bytes": 7883,
+      "sha256": "b6192776d156efc0cfaf8d02f0921ebd2c2d34389662cfe850a06d56e6154864"
+    },
+    "references/commands.md": {
+      "bytes": 8220,
+      "sha256": "07a543daf7116ca4bf7f205c60f7f4bcf50d043f8fc12ca55f6b60b707f9d75f"
+    },
+    "requirements.txt": {
+      "bytes": 154,
+      "sha256": "ae535983570ebb7f50388bbf904d71c19c1e132da72c05ce4799ce6ee7345e71"
+    },
+    "scripts/browser.py": {
+      "bytes": 22001,
+      "sha256": "d969cdf6bedcb16f63ac2d19cc0f6fb44a7571a1c8705ea7541feeb149c9477b"
+    },
+    "scripts/core.py": {
+      "bytes": 20542,
+      "sha256": "fce8e7ffcd907bfdbc39914fe53740c6e8acaa5f7cdd13e89ba6e8fbc7c8f1b1"
+    },
+    "scripts/mail.py": {
+      "bytes": 9405,
+      "sha256": "c077a675ab92b35e4f55ae14313618fb4220068e09be0ac8a8c9eb282bbbea65"
+    },
+    "scripts/telegram_account.py": {
+      "bytes": 7580,
+      "sha256": "651cfa1473b0ce8265900a15cd3a3e53cda5d3ffcf98672fa95195f46e481add"
+    },
+    "templates/config.example.json": {
+      "bytes": 892,
+      "sha256": "6b158d8c7bcefb4027e4a3b78ff7792686eb64e5cb85c2e136a48b8b940adaac"
+    },
+    "templates/grant.example.json": {
+      "bytes": 382,
+      "sha256": "b83f1327d55bedcdcb3acb6eef642b1df8a7903f1eb59a76e20cd3853d3f3cc6"
+    },
+    "templates/idea.example.json": {
+      "bytes": 1147,
+      "sha256": "f7b0947022ad9b3b5e1ed011e0bcc45c7200003c2a8d228e9af902403aeb84af"
+    },
+    "tests/browser_fixture.py": {
+      "bytes": 9160,
+      "sha256": "ac850d18750e1fec1f42a429c4dcae43eabc4fdf9b4c16a5aad8422b585f0c36"
+    },
+    "tests/browser_gate_fixture.py": {
+      "bytes": 4050,
+      "sha256": "0df1d39cde79d13b65428f7af43655a57b38c37504e49bc5dd76f527e0dee452"
+    },
+    "tests/redirect_fixture.py": {
+      "bytes": 5190,
+      "sha256": "585c17133bce38a13760c6309f69d72541feff307e3b71af8e918749d300851b"
+    },
+    "tests/test_transport.py": {
+      "bytes": 4280,
+      "sha256": "fcdfb5421f82c8b97bdfeb8cb0f60a719e20cb6939bf3f8c6c36d7ce45f5d00b"
+    },
+    "tests/test_workflow.py": {
+      "bytes": 11586,
+      "sha256": "28e6b64e9368ec85789eca9e408d5a9e930decaefa486cb1b014a37cffe82def"
+    },
+    "references/project-memory.md": {
+      "bytes": 5928,
+      "sha256": "f143f578b27ac5a6d54b79135da82ffd558d1d74f782a1f1f9b25a2e72e50b47"
+    },
+    "projects/README.md": {
+      "bytes": 907,
+      "sha256": "c7c6c3ca295c3ee39ae5fb668bfa10dfcf7b4610245be560c7efc61ca456f843"
+    }
+  },
+  "upstream_name": "konkurentnaya-razvedka",
+  "personalized_license_excluded": true,
+  "adaptation": "Renamed to konkurent; separate project memories in projects/; personal license excluded",
+  "mutable_project_memory": [
+    "projects/index.json",
+    "projects/*/profile.json",
+    "projects/*/memory.md"
+  ]
+}

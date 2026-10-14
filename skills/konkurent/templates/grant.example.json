@@ -1,0 +1,10 @@
+{
+  "id": "owner-funnel-approval",
+  "approved_by": "Human project owner",
+  "approved_at": "REPLACE_WITH_ACTUAL_ISO_TIMESTAMP",
+  "expires_at": "REPLACE_WITH_OWNER_APPROVED_EXPIRY_ISO_TIMESTAMP",
+  "authorization_ref": "REPLACE_WITH_ACTUAL_HUMAN_MESSAGE_OR_APPROVAL_REFERENCE",
+  "actions": ["browse", "form_fill", "register", "confirm_email"],
+  "targets": [],
+  "flow_ids": []
+}

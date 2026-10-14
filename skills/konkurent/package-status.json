@@ -1,0 +1,70 @@
+{
+  "name": "konkurent",
+  "version": "1.0.1",
+  "purpose": "Portable Hermes participant gift",
+  "recipient_values_in_template": false,
+  "author_personal_data_in_package": false,
+  "first_run": "AUTOPILOT.md",
+  "default_setup": "draft",
+  "default_delivery": "local",
+  "default_external_actions": false,
+  "state_directory": "<recipient-project>/.recon",
+  "state_directory_permissions": "700 directories, 600 data files",
+  "state_bundled": false,
+  "browser_adapter": "Playwright dedicated persistent Chromium profile; own session cookie state only",
+  "mail_adapter": "IMAP4_SSL filtered by since/sender and exact recipient/date/link-host; SMTP_SSL explicit owner delivery",
+  "telegram_adapter": "Telethon 1.x dedicated user account; interactive human login",
+  "tested_dependencies": {
+    "python": "3.14.6",
+    "playwright": "1.63.0",
+    "telethon": "1.45.0"
+  },
+  "local_tests": {
+    "stdlib_workflow_tests": 15,
+    "passed": true,
+    "skill_validator": "passed"
+  },
+  "controlled_browser_fixture": {
+    "passed": true,
+    "steps": 6,
+    "evidence": 22,
+    "screenshots": 7,
+    "cookie_survived_restart": true,
+    "fixture_only": true,
+    "public_delayed_steps": 1,
+    "public_completion_is_not_registration": true,
+    "delayed_success_saved": true,
+    "path_token_mask_persists": true
+  },
+  "independent_forward_review": "Prior v1.0.0 review found an HTTP redirect bypass; v1.0.1 fixes each hop before forwarding and awaits independent final review.",
+  "real_competitor_funnel_verified": false,
+  "recipient_mailbox_verified": false,
+  "recipient_telegram_verified": false,
+  "real_report_delivery_verified": false,
+  "platform_upload_verified": false,
+  "cron_created": false,
+  "real_registrations_or_sends": false,
+  "portable_package_ready": true,
+  "controlled_protocol_fixture": {
+    "passed": true,
+    "service_worker_requests": 0,
+    "websocket_server_handshakes": 0,
+    "unapproved_posts": 0,
+    "state": "blocked",
+    "fixture_only": true
+  },
+  "controlled_redirect_fixture": {
+    "passed": true,
+    "cases": [
+      "302 GET",
+      "multi-hop 302 GET",
+      "307 POST",
+      "308 POST"
+    ],
+    "unauthorized_requests": 0,
+    "all_denied_flows_blocked": true,
+    "request_body_never_replayed_to_unlisted_host": true,
+    "fixture_only": true
+  },
+  "upstream_name": "konkurentnaya-razvedka"
+}

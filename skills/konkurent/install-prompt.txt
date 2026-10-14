@@ -1,0 +1,55 @@
+Установи или обнови «{{title}}» v{{version}} и сразу начни настройку. Выполни весь сценарий сам. Выбери текущий клиент из INSTALL.md; если клиент не указан и его нельзя определить, по умолчанию это Hermes Agent.
+
+1. Скачай мою личную копию во временную папку:
+
+```bash
+task_recon_tmp=$(mktemp -d)
+task_recon_archive="$task_recon_tmp/{{fileName}}"
+curl -fL --output "$task_recon_archive" "{{downloadUrl}}"
+file "$task_recon_archive"
+gzip -t "$task_recon_archive"
+tar -tzf "$task_recon_archive"
+```
+
+После ошибки скачивания или проверки остановись: HTML/JSON ошибки - не архив. Ожидается gzip compressed archive. Подписанную ссылку не записывай в проект, публичный отчёт или постоянный журнал.
+
+2. До распаковки проверь безопасную форму архива:
+
+```bash
+python3 - "$task_recon_archive" <<'PY'
+import sys, tarfile
+from pathlib import PurePosixPath
+seen = set()
+files = set()
+with tarfile.open(sys.argv[1], 'r:gz') as archive:
+    members = archive.getmembers()
+    if not members:
+        raise SystemExit('Empty archive')
+    for member in members:
+        name = member.name.rstrip('/')
+        path = PurePosixPath(name)
+        if (not name or path.as_posix() != name or name in seen or path.is_absolute() or
+                '..' in path.parts or chr(92) in name or
+                not (member.isfile() or member.isdir())):
+            raise SystemExit('Unsafe archive entry')
+        seen.add(name)
+        if member.isfile():
+            files.add(name)
+        if path.parts[0] != 'konkurentnaya-razvedka' and not (name == 'LICENSE.txt' and member.isfile()):
+            raise SystemExit('Unexpected archive root')
+    for required in ('konkurentnaya-razvedka/INSTALL.md', 'konkurentnaya-razvedka/SKILL.md',
+                     'konkurentnaya-razvedka/AUTOPILOT.md', 'konkurentnaya-razvedka/LICENSE.txt'):
+        if required not in files:
+            raise SystemExit('Required package file missing')
+PY
+mkdir -p "$task_recon_tmp/unpack/konkurentnaya-razvedka"
+tar -xzf "$task_recon_archive" -C "$task_recon_tmp/unpack/konkurentnaya-razvedka" --strip-components=1
+```
+
+3. Прочитай именную LICENSE.txt в распакованной папке: имя и версия должны совпадать с получателем и скачанной версией, без незаполненных подстановок. В чат сообщи только имя, без кода экземпляра. Затем прочитай INSTALL.md и выполни его полностью: 1 текущий клиент, проверенная резервная копия прежнего навыка, установка без лишней вложенности, сохранение собственных проектных настроек, проверка Python и настоящие локальные проверки. Для старой версии приоритет имеют инструкции из её архива; отсутствующие команды не придумывай.
+
+4. Прочитай установленный SKILL.md и сразу AUTOPILOT.md. Используй выбранный бизнес и его открытый проект, сохрани существующий .recon/config.json. Спроси только недостающее: бизнес, аудиторию и цель; конкурентов и период; свою отдельную почту; необязательный отдельный Telegram; местное сохранение или адрес доставки отчёта. Примеры адресов и пустые шаблоны не являются готовыми настройками. Чужие профили браузера, почты и Telegram автоматически не подключай.
+
+5. Проверь установку, затем выбранные подключения отдельно. Для браузера и Telegram ставь зависимости в виртуальную среду проекта; Chromium устанавливает Playwright. Получатель авторизует собственный отдельный аккаунт. Если он уже назвал конкурентов и цель, продолжи разрешённый сбор открытых источников до первого досье. На новую длинную инструкцию от человека не останавливайся.
+
+6. Назови фактический результат коротко. Установка сама по себе не разрешает регистрации в чужих воронках, отправки, внедрение или расписание. Без конкретного разрешения отчёт остаётся локальным. CAPTCHA, телефонная проверка, 2FA и платёж фиксируются как реальные остановки. Полезный результат разведки - 3 применимые идеи с доказательствами и планами; при недостатке источников честно назови меньше и покажи, чего не хватило.

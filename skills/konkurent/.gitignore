@@ -1,0 +1,12 @@
+.recon/
+.venv/
+.env
+*.session
+*.session-journal
+__pycache__/
+*.pyc
+
+LICENSE.txt
+__pycache__/
+*.py[cod]
+.recon/

@@ -1,0 +1,4 @@
+# Optional browser and Telegram adapters; tested versions on 06.10.2026.
+# Core/mail/offline tests use Python stdlib.
+playwright==1.63.0
+Telethon==1.45.0

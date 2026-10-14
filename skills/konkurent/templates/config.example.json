@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "setup_status": "draft",
+  "business": {"name": "", "audience": "", "offer": "", "goal": "", "context_files": [], "metrics": []},
+  "identity": {"display_name": "", "email": "", "phone": "", "truthful_research_identity": true},
+  "competitors": [],
+  "browser": {"engine": "playwright", "headed": true, "allowed_resource_hosts": []},
+  "email": {"enabled": false, "dedicated_account_confirmed": false, "imap_host": "", "imap_port": 993, "smtp_host": "", "smtp_port": 465, "username_env": "RECON_EMAIL_USERNAME", "password_env": "RECON_EMAIL_PASSWORD", "mailbox": "INBOX", "expected_sender_domains": []},
+  "telegram": {"enabled": false, "dedicated_account_confirmed": false, "api_id_env": "RECON_TELEGRAM_API_ID", "api_hash_env": "RECON_TELEGRAM_API_HASH", "delivery_peer": "", "funnel_peers": []},
+  "delivery": {"mode": "local", "email_to": ""},
+  "grants": []
+}
