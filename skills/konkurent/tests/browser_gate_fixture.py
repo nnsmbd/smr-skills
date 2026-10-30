@@ -8,6 +8,7 @@ import sys
 import threading
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 import core
+from fixture_support import approved, plan as research_plan
 from browser import run
 
 class GatePage(BaseHTTPRequestHandler):
@@ -48,6 +49,7 @@ def main():
                        "expires_at":(dt.datetime.now(dt.timezone.utc)+dt.timedelta(hours=1)).isoformat(),"authorization_ref":"Local test only",
                        "actions":["browse"],"targets":["127.0.0.1"],"flow_ids":["guard-flow"]}]
     core.write_json(core.confined(project,"config.json"),config)
+    approved(project, research_plan(config["competitors"][0]["id"], config["competitors"][0]["urls"]))
     core.start_flow(project,"guard-flow","guard-fixture",base+"/")
     plan=core.confined(project,"plans/guard.json")
     core.write_json(plan,{"flow_id":"guard-flow","steps":[{"action":"navigate","url":base+"/"},{"action":"wait","selector":"#ws-blocked","success_selector":"#ws-blocked"}]})

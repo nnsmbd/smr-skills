@@ -1,0 +1,67 @@
+{
+  "case": "leadgen",
+  "selected": [
+    {
+      "key": "bc936c5d0fdea47b6f2b4a4384f9105ce8f1a883148a6f70a9243d7370af1398",
+      "asset_id": "SYNTHCAR",
+      "inspection": {
+        "decoder_verified": true,
+        "media_state": "full_media",
+        "visual_review_verified": false,
+        "role": "full_media",
+        "frame_evidence_ids": [],
+        "audio_state": "unavailable",
+        "kind": "image",
+        "width": 640,
+        "height": 360,
+        "image_evidence_id": "ev-8bc124d958474266ad2f"
+      }
+    },
+    {
+      "key": "c7d9cdb7f7f97f819cdd5d23803fb729b9929e295c894fe41cb94f435be8ea2c",
+      "asset_id": "SYNTHCAR",
+      "inspection": {
+        "decoder_verified": true,
+        "media_state": "full_media",
+        "visual_review_verified": false,
+        "role": "full_media",
+        "frame_evidence_ids": [],
+        "audio_state": "unavailable",
+        "kind": "image",
+        "width": 640,
+        "height": 360,
+        "image_evidence_id": "ev-d71b5e69b21b41459ad3"
+      }
+    },
+    {
+      "key": "8b8c5111e73383d4b843183c52c7d993624f3cfb4b1888107ab3ea63a30af66c",
+      "asset_id": "SYNTHVIDEO",
+      "inspection": {
+        "decoder_verified": true,
+        "media_state": "full_media",
+        "visual_review_verified": false,
+        "role": "full_media",
+        "frame_evidence_ids": [
+          "ev-114932fe1d504c318903",
+          "ev-9860834441ff467f923e",
+          "ev-f282d49127a64056972b"
+        ],
+        "audio_state": "unavailable",
+        "kind": "video",
+        "duration_seconds": 1.2,
+        "width": 640,
+        "height": 360,
+        "frame_timestamps": [
+          0.0,
+          0.6,
+          1.1
+        ],
+        "full_video_decoded": true
+      }
+    }
+  ],
+  "preapproval_blocked": true,
+  "local_browser": true,
+  "real_api_calls": 0,
+  "landing_post_requests": 0
+}

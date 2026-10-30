@@ -1,0 +1,337 @@
+{
+  "schema_version": 2,
+  "coverage": [
+    {
+      "competitor": "fixture",
+      "module": "ads",
+      "status": "observed",
+      "detail": "Учебная пагинация исчерпана; полнота оригинальной Meta не проверялась",
+      "evidence_ids": [
+        "ev-791f0e6d9c36492b98ad",
+        "ev-a87eddf45b364567970b",
+        "ev-7dd16773b7a745bb9634",
+        "ev-feb0b59e0c694334b9a7",
+        "ev-26af5e27db6b4f03bd89",
+        "ev-52e20b81ae994e7c82d3",
+        "ev-28035d7d0e8f4a30b5d4",
+        "ev-29c12b25b6984ab1852b",
+        "ev-ab46e96fc06f4500b66d",
+        "ev-24841bd747b54b45892d",
+        "ev-d75d72ac175147498cee",
+        "ev-907bca99fcb94658aea6",
+        "ev-d9256112b2ac40f18e13",
+        "ev-d4b2291f76394dbbb9b5"
+      ]
+    },
+    {
+      "competitor": "fixture",
+      "module": "social",
+      "status": "partial",
+      "detail": "Профиль, две публикации, детали карусели, один комментарий; не весь аккаунт",
+      "evidence_ids": [
+        "ev-791f0e6d9c36492b98ad",
+        "ev-a87eddf45b364567970b",
+        "ev-7dd16773b7a745bb9634",
+        "ev-feb0b59e0c694334b9a7",
+        "ev-26af5e27db6b4f03bd89",
+        "ev-52e20b81ae994e7c82d3",
+        "ev-28035d7d0e8f4a30b5d4",
+        "ev-29c12b25b6984ab1852b",
+        "ev-ab46e96fc06f4500b66d",
+        "ev-24841bd747b54b45892d",
+        "ev-d75d72ac175147498cee",
+        "ev-907bca99fcb94658aea6",
+        "ev-d9256112b2ac40f18e13",
+        "ev-d4b2291f76394dbbb9b5"
+      ]
+    },
+    {
+      "competitor": "fixture",
+      "module": "creative",
+      "status": "partial",
+      "detail": "Два изображения карусели и три кадра видео действительно открыты. Полный ролик и звук не оценивались",
+      "evidence_ids": [
+        "ev-791f0e6d9c36492b98ad",
+        "ev-a87eddf45b364567970b",
+        "ev-7dd16773b7a745bb9634",
+        "ev-feb0b59e0c694334b9a7",
+        "ev-26af5e27db6b4f03bd89",
+        "ev-52e20b81ae994e7c82d3",
+        "ev-28035d7d0e8f4a30b5d4",
+        "ev-29c12b25b6984ab1852b",
+        "ev-ab46e96fc06f4500b66d",
+        "ev-24841bd747b54b45892d",
+        "ev-d75d72ac175147498cee",
+        "ev-907bca99fcb94658aea6",
+        "ev-d9256112b2ac40f18e13",
+        "ev-d4b2291f76394dbbb9b5"
+      ]
+    },
+    {
+      "competitor": "fixture",
+      "module": "landing",
+      "status": "observed",
+      "detail": "Два шага локального браузера; сообщение и контакт видны, форма не отправлялась",
+      "evidence_ids": [
+        "ev-791f0e6d9c36492b98ad",
+        "ev-a87eddf45b364567970b",
+        "ev-7dd16773b7a745bb9634",
+        "ev-feb0b59e0c694334b9a7",
+        "ev-26af5e27db6b4f03bd89",
+        "ev-52e20b81ae994e7c82d3",
+        "ev-28035d7d0e8f4a30b5d4",
+        "ev-29c12b25b6984ab1852b",
+        "ev-ab46e96fc06f4500b66d",
+        "ev-24841bd747b54b45892d",
+        "ev-d75d72ac175147498cee",
+        "ev-907bca99fcb94658aea6",
+        "ev-d9256112b2ac40f18e13",
+        "ev-d4b2291f76394dbbb9b5"
+      ]
+    },
+    {
+      "competitor": "indirect",
+      "module": "ads",
+      "status": "observed",
+      "detail": "Учебная пагинация исчерпана; полнота оригинальной Meta не проверялась",
+      "evidence_ids": [
+        "ev-d7cf10c68e8a4e13afe7"
+      ]
+    },
+    {
+      "competitor": "foreign",
+      "module": "ads",
+      "status": "observed",
+      "detail": "Учебная пагинация исчерпана; полнота оригинальной Meta не проверялась",
+      "evidence_ids": [
+        "ev-0f017516fea946f39d17"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "competitor": "fixture",
+      "title": "Потребность из сообщения встречается и в вопросе пользователя",
+      "observation": "Реклама: «Ремонт с поэтапной сметой. Получите пример расчёта перед консультацией». В публичной выборке комментарий: «Пример сметы бесплатный? Материалы включены?». Посадочная повторяет обещание в заголовке.",
+      "interpretation": "Это согласуется с потребностью «Снизить неопределённость бюджета и состава работ». Один комментарий не устанавливает распространённость проблемы.",
+      "business_meaning": "Сравнить снятие тревоги о смете и путь до первой консультации. Учитывать ограничение: У нас нет подтверждённого лид-магнита; форму не отправляем автоматически",
+      "evidence_ids": [
+        "ev-feb0b59e0c694334b9a7",
+        "ev-24841bd747b54b45892d",
+        "ev-29c12b25b6984ab1852b",
+        "ev-8bc124d958474266ad2f",
+        "ev-d71b5e69b21b41459ad3",
+        "ev-114932fe1d504c318903"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-feb0b59e0c694334b9a7",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Ремонт с поэтапной сметой. Получите пример расчёта перед консультацией"
+        },
+        {
+          "evidence_id": "ev-24841bd747b54b45892d",
+          "pointer": "/data/comments/0/text",
+          "quote": "Пример сметы бесплатный? Материалы включены?"
+        },
+        {
+          "evidence_id": "ev-29c12b25b6984ab1852b",
+          "quote": "Ремонт с поэтапной сметой. Получите пример расчёта перед консультацией"
+        }
+      ],
+      "confidence": "medium",
+      "unknowns": [
+        "Распространённость потребности и влияние на конверсию неизвестны"
+      ],
+      "ad_ids": [
+        "21001"
+      ],
+      "landing_match": {
+        "ad_id": "21001",
+        "country": "UZ",
+        "landing_evidence_id": "ev-29c12b25b6984ab1852b"
+      }
+    }
+  ],
+  "creative_reviews": [
+    {
+      "competitor": "fixture",
+      "asset_id": "21001 + SYNTHCAR + SYNTHVIDEO",
+      "confidence": "medium",
+      "unknowns": [
+        "Фактический таргетинг, продажи и прибыльность неизвестны",
+        "Весь ролик не просмотрен, речь не исследована",
+        "Визуально рассмотрены Instagram-карусель и кадры Reels; файлы изображений Meta Ads отдельно не просмотрены"
+      ],
+      "evidence_ids": [
+        "ev-feb0b59e0c694334b9a7",
+        "ev-24841bd747b54b45892d",
+        "ev-29c12b25b6984ab1852b",
+        "ev-8bc124d958474266ad2f",
+        "ev-d71b5e69b21b41459ad3",
+        "ev-114932fe1d504c318903"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-feb0b59e0c694334b9a7",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Ремонт с поэтапной сметой. Получите пример расчёта перед консультацией"
+        },
+        {
+          "evidence_id": "ev-24841bd747b54b45892d",
+          "pointer": "/data/comments/0/text",
+          "quote": "Пример сметы бесплатный? Материалы включены?"
+        },
+        {
+          "evidence_id": "ev-29c12b25b6984ab1852b",
+          "quote": "Ремонт с поэтапной сметой. Получите пример расчёта перед консультацией"
+        },
+        {
+          "kind": "visual",
+          "request_key": "bc936c5d0fdea47b6f2b4a4384f9105ce8f1a883148a6f70a9243d7370af1398",
+          "evidence_id": "ev-8bc124d958474266ad2f",
+          "detail": "На синем фоне белая скруглённая рамка. Крупный заголовок WHAT IS INCLUDED, ниже Choose a clear offer. Это видимый текст учебного слайда, не доказательство реальной комплектации.",
+          "view_scope": "image"
+        },
+        {
+          "kind": "visual",
+          "request_key": "c7d9cdb7f7f97f819cdd5d23803fb729b9929e295c894fe41cb94f435be8ea2c",
+          "evidence_id": "ev-d71b5e69b21b41459ad3",
+          "detail": "На коричневом фоне белая скруглённая рамка. Заголовок DELIVERY AND CONDITIONS, ниже Ask before ordering. Слайд отделяет условия от состава; конкретного срока доставки на нём нет.",
+          "view_scope": "image"
+        },
+        {
+          "kind": "visual",
+          "request_key": "8b8c5111e73383d4b843183c52c7d993624f3cfb4b1888107ab3ea63a30af66c",
+          "evidence_id": "ev-114932fe1d504c318903",
+          "detail": "Выбранный кадр: фиолетовый фон, светлая скруглённая рамка, заголовок ASK BEFORE ORDERING и подзаголовок Check terms and next step. Полный видеоряд и звук не оценивались.",
+          "view_scope": "sampled_frames"
+        }
+      ],
+      "audience_status": "interpretation",
+      "awareness_levels": [
+        "solution_aware",
+        "product_aware"
+      ],
+      "business_fit": "Сравнить снятие тревоги о смете и путь до первой консультации. У нас нет подтверждённого лид-магнита; форму не отправляем автоматически",
+      "dimensions": {
+        "message": "Ремонт с поэтапной сметой. Получите пример расчёта перед консультацией",
+        "product": "Ремонт квартир; предварительный расчёт после описания задачи",
+        "hook": "В первых выбранных кадрах: ASK BEFORE ORDERING. Первые секунды непрерывно не просматривались.",
+        "segment": "Владелец квартиры, сравнивающий подрядчиков до договора",
+        "need": "Снизить неопределённость бюджета и состава работ",
+        "offer": "Коммерческое обещание конкурента из цитаты; выполнение заказом не проверялось",
+        "price": "Точная цена в выбранной рекламе не указана",
+        "format": "IMAGE, VIDEO и один DPA с двумя карточками; Instagram-карусель из двух изображений",
+        "cta": "Подробнее; уточнение условий до заказа",
+        "trust": "Конкретное обещание в тексте; внешняя проверка качества не проводилась",
+        "next_step": "Посадочная открыта локальным браузером; форму не отправляли",
+        "landing": "Ключевое сообщение рекламы повторено в заголовке посадочной",
+        "barrier": "Наличие формы/контакта наблюдаемо; влияние на конверсию неизвестно"
+      },
+      "landing_match": {
+        "ad_id": "21001",
+        "country": "UZ",
+        "landing_evidence_id": "ev-29c12b25b6984ab1852b"
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "competitor": "fixture",
+      "criterion": "Как объясняется предложение до контакта",
+      "observation": "Ремонт с поэтапной сметой. Получите пример расчёта перед консультацией",
+      "business_meaning": "Прямое сравнение условий в нашем GEO",
+      "confidence": "medium",
+      "unknowns": [
+        "Эффективность подхода неизвестна"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-feb0b59e0c694334b9a7",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Ремонт с поэтапной сметой. Получите пример расчёта перед консультацией"
+        }
+      ],
+      "evidence_ids": [
+        "ev-feb0b59e0c694334b9a7"
+      ]
+    },
+    {
+      "competitor": "indirect",
+      "criterion": "Как объясняется предложение до контакта",
+      "observation": "Бригада отделки: оценка по фото",
+      "business_meaning": "Альтернативный способ закрыть потребность",
+      "confidence": "medium",
+      "unknowns": [
+        "Эффективность подхода неизвестна"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-d7cf10c68e8a4e13afe7",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Бригада отделки: оценка по фото"
+        }
+      ],
+      "evidence_ids": [
+        "ev-d7cf10c68e8a4e13afe7"
+      ]
+    },
+    {
+      "competitor": "foreign",
+      "criterion": "Как объясняется предложение до контакта",
+      "observation": "Renovation checklist before booking",
+      "business_meaning": "Идея структуры сообщения; цены и модель покупки другого рынка не переносим",
+      "confidence": "medium",
+      "unknowns": [
+        "Эффективность подхода неизвестна"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-0f017516fea946f39d17",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Renovation checklist before booking"
+        }
+      ],
+      "evidence_ids": [
+        "ev-0f017516fea946f39d17"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "competitor": "fixture",
+      "title": "Уточнить собственные условия до обращения",
+      "priority": 1,
+      "why_for_business": "Сравнить снятие тревоги о смете и путь до первой консультации",
+      "test": "Маркетолог может отдельно проверить ясность собственного предложения; внедрение не выполнялось",
+      "evidence_ids": [
+        "ev-feb0b59e0c694334b9a7",
+        "ev-24841bd747b54b45892d"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-feb0b59e0c694334b9a7",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Ремонт с поэтапной сметой. Получите пример расчёта перед консультацией"
+        },
+        {
+          "evidence_id": "ev-24841bd747b54b45892d",
+          "pointer": "/data/comments/0/text",
+          "quote": "Пример сметы бесплатный? Материалы включены?"
+        }
+      ],
+      "confidence": "low",
+      "unknowns": [
+        "Эффект проверки заранее неизвестен"
+      ]
+    }
+  ],
+  "limitations": [
+    "Все бизнесы, источники, Ad ID и комментарии вымышлены; API ответы подставлены в официальный SDK. Реальных расходов нет.",
+    "Бесплатный поиск конкурентов имитирован по учебным кандидатам, оригинальная Meta не открывалась.",
+    "Проверен сам локальный путь исполнения и защиты; это не новое live-подтверждение ScrapeCreators/TikHub.",
+    "Статус HTTP 200 и завершённый cursor не доказывают полноту реального источника.",
+    "Рассмотрены выбранные изображения и кадры. Речь, полный видеоряд и реальные потребительские действия неизвестны."
+  ]
+}

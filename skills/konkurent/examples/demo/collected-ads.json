@@ -1,0 +1,246 @@
+{
+  "study_id": "fixture-study",
+  "plan_version": 1,
+  "plan_digest": "0590ea49562812e92093d5286ae3a7592330abb81890bfd02ab211eded06c551",
+  "competitor": "fixture",
+  "country": "UZ",
+  "status_filter": "ACTIVE",
+  "page_id": "10001",
+  "unique_ads": 3,
+  "api_counts_by_page": [
+    3,
+    3
+  ],
+  "page_requests": [
+    "cc28d6b2d199d7f1473a5fa770a7b9836663d8363e63aaa28d1b95ba429050b8",
+    "7efff0a1462b37dc33d5a9c4352331b017ef47a45a53bb12875e15abfded2c34"
+  ],
+  "pagination_complete": true,
+  "stop_reason": null,
+  "duplicate_occurrences": 1,
+  "ads": {
+    "20001": [
+      {
+        "ad_id": "20001",
+        "meta_url": "https://www.facebook.com/ads/library/?id=20001",
+        "page_id": "10001",
+        "is_active": true,
+        "start_date_raw": 1700000000,
+        "end_date_raw": 1700000001,
+        "platforms_reported": [
+          "facebook",
+          "instagram"
+        ],
+        "format_reported": "IMAGE",
+        "body": "Состав набора и доставка завтра — до оформления заказа",
+        "title": "Подарок без лишних вопросов",
+        "cta": "Подробнее",
+        "landing_url": "https://example.org/gifts",
+        "images": [
+          {
+            "original_image_url": "https://media.example.org/image.jpg?expires=fixture"
+          }
+        ],
+        "videos": [],
+        "cards": [],
+        "card_count": 0,
+        "country_context": "UZ",
+        "status_filter": "ACTIVE",
+        "collation_id": null,
+        "observed_at": "2026-10-29T01:26:35.971200+00:00",
+        "evidence_id": "ev-9bd2655a40b94db58cdd",
+        "raw_path": "research/raw/cc28d6b2d199d7f1473a5fa770a7b9836663d8363e63aaa28d1b95ba429050b8.json",
+        "url_content_verified": false,
+        "provider_cached": null,
+        "provider_cached_at": null,
+        "snapshot_digest": "42d80f735efa982557c03d1b179c353a26415074d76c1b2dbbf9cda3f94a0b3a",
+        "start_date_iso": "2023-11-14T22:13:20+00:00",
+        "end_date_iso": "2023-11-14T22:13:21+00:00",
+        "date_status_warning": true,
+        "missing_fields": []
+      }
+    ],
+    "20002": [
+      {
+        "ad_id": "20002",
+        "meta_url": "https://www.facebook.com/ads/library/?id=20002",
+        "page_id": "10001",
+        "is_active": true,
+        "start_date_raw": 1700000000,
+        "end_date_raw": 1700000001,
+        "platforms_reported": [
+          "facebook",
+          "instagram"
+        ],
+        "format_reported": "DPA",
+        "body": "Выберите набор под повод",
+        "title": "Подарок без лишних вопросов",
+        "cta": "Подробнее",
+        "landing_url": "https://example.org/gifts",
+        "images": [
+          {
+            "original_image_url": "https://media.example.org/image.jpg?expires=fixture"
+          }
+        ],
+        "videos": [],
+        "cards": [
+          {
+            "title": "Набор коллеге",
+            "link_url": "https://example.org/colleague",
+            "original_image_url": "https://media.example.org/one.jpg"
+          },
+          {
+            "title": "Набор семье",
+            "link_url": "https://example.org/family",
+            "original_image_url": "https://media.example.org/two.jpg"
+          }
+        ],
+        "card_count": 2,
+        "country_context": "UZ",
+        "status_filter": "ACTIVE",
+        "collation_id": null,
+        "observed_at": "2026-10-29T01:26:35.971200+00:00",
+        "evidence_id": "ev-9bd2655a40b94db58cdd",
+        "raw_path": "research/raw/cc28d6b2d199d7f1473a5fa770a7b9836663d8363e63aaa28d1b95ba429050b8.json",
+        "url_content_verified": false,
+        "provider_cached": null,
+        "provider_cached_at": null,
+        "snapshot_digest": "c46e39c5a975a0beaf8fbd96100e0c3da6658188f527e3a0c1e286abb0e86842",
+        "start_date_iso": "2023-11-14T22:13:20+00:00",
+        "end_date_iso": "2023-11-14T22:13:21+00:00",
+        "date_status_warning": true,
+        "missing_fields": []
+      },
+      {
+        "ad_id": "20002",
+        "meta_url": "https://www.facebook.com/ads/library/?id=20002",
+        "page_id": "10001",
+        "is_active": true,
+        "start_date_raw": 1700000000,
+        "end_date_raw": 1700000001,
+        "platforms_reported": [
+          "facebook",
+          "instagram"
+        ],
+        "format_reported": "DPA",
+        "body": "Выберите набор под повод",
+        "title": "Подарок без лишних вопросов",
+        "cta": "Подробнее",
+        "landing_url": "https://example.org/gifts",
+        "images": [
+          {
+            "original_image_url": "https://media.example.org/image.jpg?expires=fixture"
+          }
+        ],
+        "videos": [],
+        "cards": [
+          {
+            "title": "Набор коллеге",
+            "link_url": "https://example.org/colleague",
+            "original_image_url": "https://media.example.org/one.jpg"
+          },
+          {
+            "title": "Набор семье",
+            "link_url": "https://example.org/family",
+            "original_image_url": "https://media.example.org/two.jpg"
+          }
+        ],
+        "card_count": 2,
+        "country_context": "UZ",
+        "status_filter": "ACTIVE",
+        "collation_id": null,
+        "observed_at": "2026-10-29T01:26:35.974284+00:00",
+        "evidence_id": "ev-a2946685f4354773bd8a",
+        "raw_path": "research/raw/7efff0a1462b37dc33d5a9c4352331b017ef47a45a53bb12875e15abfded2c34.json",
+        "url_content_verified": false,
+        "provider_cached": null,
+        "provider_cached_at": null,
+        "snapshot_digest": "c46e39c5a975a0beaf8fbd96100e0c3da6658188f527e3a0c1e286abb0e86842",
+        "start_date_iso": "2023-11-14T22:13:20+00:00",
+        "end_date_iso": "2023-11-14T22:13:21+00:00",
+        "date_status_warning": true,
+        "missing_fields": []
+      }
+    ],
+    "20003": [
+      {
+        "ad_id": "20003",
+        "meta_url": "https://www.facebook.com/ads/library/?id=20003",
+        "page_id": "10001",
+        "is_active": true,
+        "start_date_raw": 1700000000,
+        "end_date_raw": 1700000001,
+        "platforms_reported": [
+          "facebook",
+          "instagram"
+        ],
+        "format_reported": "VIDEO",
+        "body": "Напишите, поможем выбрать",
+        "title": "Подарок без лишних вопросов",
+        "cta": "Подробнее",
+        "landing_url": "https://example.org/gifts",
+        "images": [],
+        "videos": [
+          {
+            "video_sd_url": "https://media.example.org/three.mp4"
+          }
+        ],
+        "cards": [],
+        "card_count": 0,
+        "country_context": "UZ",
+        "status_filter": "ACTIVE",
+        "collation_id": null,
+        "observed_at": "2026-10-29T01:26:35.974284+00:00",
+        "evidence_id": "ev-a2946685f4354773bd8a",
+        "raw_path": "research/raw/7efff0a1462b37dc33d5a9c4352331b017ef47a45a53bb12875e15abfded2c34.json",
+        "url_content_verified": false,
+        "provider_cached": null,
+        "provider_cached_at": null,
+        "snapshot_digest": "18e662afb918e3344f9639d87a534afd1244d83d32e63c890fd56c83e26cbd10",
+        "start_date_iso": "2023-11-14T22:13:20+00:00",
+        "end_date_iso": "2023-11-14T22:13:21+00:00",
+        "date_status_warning": true,
+        "missing_fields": []
+      }
+    ]
+  },
+  "coverage_vs_original_meta": "unverified",
+  "spent_or_reserved_project_credits": 2,
+  "field_coverage": {
+    "is_active": {
+      "filled": 3,
+      "total": 3
+    },
+    "start_date_raw": {
+      "filled": 3,
+      "total": 3
+    },
+    "platforms_reported": {
+      "filled": 3,
+      "total": 3
+    },
+    "format_reported": {
+      "filled": 3,
+      "total": 3
+    },
+    "body": {
+      "filled": 3,
+      "total": 3
+    },
+    "cta": {
+      "filled": 3,
+      "total": 3
+    },
+    "landing_url": {
+      "filled": 3,
+      "total": 3
+    }
+  },
+  "card_records": 2,
+  "formats": {
+    "VIDEO": 1,
+    "IMAGE": 1,
+    "DPA": 1
+  },
+  "date_status_warnings": 3
+}

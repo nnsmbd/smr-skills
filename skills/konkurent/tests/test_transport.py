@@ -20,6 +20,7 @@ class Transport(unittest.TestCase):
         self.config["grants"][0]["actions"] += ["mail_read","deliver_email"]
         self.config["grants"][0]["targets"] += ["imap.example.org","owner@example.org"]
         core.write_json(core.confined(self.project,"config.json"),self.config)
+        core.start_flow(self.project,"fixture-flow","fixture","https://example.org/")
 
     def test_imap_search_is_filtered_readonly_bounded_and_no_secrets_in_result(self):
         class IMAP:

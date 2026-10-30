@@ -1,0 +1,42 @@
+[
+  {
+    "fixture": "historical-instagram-profile.json",
+    "historical_source_sha256": "a02966faa7ca94525143bc79abfa98dd7b66a5d2679abc32b1f8b2feab0188a2",
+    "source_observed_date": "2026-10-29",
+    "new_live_request": false,
+    "anonymized": true,
+    "notes": "Names, identifiers, text and URLs replaced. Ads page reduced to one DPA row; count/cursor describe historical original, not fixture population."
+  },
+  {
+    "fixture": "historical-instagram-video.json",
+    "historical_source_sha256": "84e6d55f54d07f3a53826efc7cdd6b8063e7dfeccba80aa462de515e7357b10a",
+    "source_observed_date": "2026-10-29",
+    "new_live_request": false,
+    "anonymized": true,
+    "notes": "Names, identifiers, text and URLs replaced. Ads page reduced to one DPA row; count/cursor describe historical original, not fixture population."
+  },
+  {
+    "fixture": "historical-instagram-carousel.json",
+    "historical_source_sha256": "7291ad5f45d78f487911a1467860b023bf4f2562e31788b5e306b9bdb7a27159",
+    "source_observed_date": "2026-10-29",
+    "new_live_request": false,
+    "anonymized": true,
+    "notes": "Names, identifiers, text and URLs replaced. Ads page reduced to one DPA row; count/cursor describe historical original, not fixture population."
+  },
+  {
+    "fixture": "historical-ads-page.json",
+    "historical_source_sha256": "1218fa71021d00c6f7a888ef5cc353d36da77e3986bfed952dc5961d4aa4264d",
+    "source_observed_date": "2026-10-28",
+    "new_live_request": false,
+    "anonymized": true,
+    "notes": "Names, identifiers, text and URLs replaced. Ads page reduced to one DPA row; count/cursor describe historical original, not fixture population."
+  },
+  {
+    "fixture": "historical-ad-details.json",
+    "historical_source_sha256": "7e996b3b6468e908efa7ba7fd58cecfa1f10f1abeab8b2cb737c048ba86d1f7c",
+    "source_observed_date": "2026-10-28",
+    "new_live_request": false,
+    "anonymized": true,
+    "notes": "Names, identifiers, text and URLs replaced. Ads page reduced to one DPA row; count/cursor describe historical original, not fixture population."
+  }
+]

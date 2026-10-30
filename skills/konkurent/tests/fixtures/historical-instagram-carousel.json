@@ -1,0 +1,52 @@
+{
+  "code": 200,
+  "request_id": "historical-fixture",
+  "message": "historical-fixture",
+  "message_zh": "historical-fixture",
+  "support": "historical-fixture",
+  "time": "historical-fixture",
+  "time_stamp": 1793259183,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://media.example.org/historical-128.jpg",
+  "cache_message": "historical-fixture",
+  "cache_message_zh": "historical-fixture",
+  "cache_url": "https://media.example.org/historical-133.jpg",
+  "router": "historical-fixture",
+  "params": {
+    "post_url": "https://media.example.org/historical-134.jpg"
+  },
+  "data": {
+    "data": {
+      "full_name": "Historical fixture brand",
+      "username": "fixture_shop",
+      "medias": [
+        {
+          "type": "image",
+          "link": "https://media.example.org/historical-135.jpg"
+        },
+        {
+          "type": "image",
+          "link": "https://media.example.org/historical-136.jpg"
+        },
+        {
+          "type": "image",
+          "link": "https://media.example.org/historical-137.jpg"
+        },
+        {
+          "type": "image",
+          "link": "https://media.example.org/historical-138.jpg"
+        },
+        {
+          "type": "image",
+          "link": "https://media.example.org/historical-139.jpg"
+        }
+      ],
+      "comment_count": 1,
+      "like_count": 11,
+      "taken_at_timestamp": 1793106733,
+      "caption": "Historical fictional caption"
+    },
+    "status": true,
+    "attempts": "historical-fixture"
+  }
+}

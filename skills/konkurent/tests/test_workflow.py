@@ -9,6 +9,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import core
+from fixture_support import approved
 from browser import action_permission, private_source
 from mail import parse_message
 
@@ -35,6 +36,7 @@ class Workflow(unittest.TestCase):
         self.project = Path(self.temp.name)
         self.config = profile()
         core.write_json(core.confined(self.project, "config.json"), self.config)
+        approved(self.project)
     def tearDown(self):
         self.temp.cleanup()
     def ev(self, text="observed offer"):
@@ -133,7 +135,8 @@ class Workflow(unittest.TestCase):
     def test_report_rejects_missing_proof_and_never_claims_live_result(self):
         record = self.ev()
         idea = {"title":"Show actual conditions", "hypothesis":"May improve qualified enquiries", "why_for_business":"Buyers ask this", "business_context":"Fixture owner interview", "evidence_ids":[record["id"]], "implementation":"Add verified terms and check enquiries", "metric":"Qualified enquiries", "baseline":0, "target":5, "test_window":"14 days", "cost":0, "risk":"Small sample"}
-        with self.assertRaises(ValueError): core.build_report(self.project, [idea], "1 controlled fixture", "No live competitor analysis")
+        single = core.build_report(self.project, [idea], "1 controlled fixture", "No live competitor analysis")
+        self.assertEqual(single.name, "REPORT.md")
         broken = {**idea, "title":"Missing proof", "evidence_ids":["missing"]}
         another = {**idea, "title":"Show verified FAQ"}
         with self.assertRaises(ValueError): core.build_report(self.project, [idea, another, broken], "fixture", "offline")

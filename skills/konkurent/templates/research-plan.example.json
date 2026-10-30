@@ -1,0 +1,68 @@
+{
+  "schema_version": 2,
+  "id": "choose-study-id",
+  "mode": "adaptive",
+  "fixture_only": false,
+  "brief": {
+    "business": "",
+    "audience": "",
+    "offer": "",
+    "goal": ""
+  },
+  "geo": [
+    "UZ"
+  ],
+  "period": {
+    "label": "Указать согласованный период"
+  },
+  "budget": {
+    "expected_credits": 3,
+    "max_credits": 8,
+    "expected_usd": "0",
+    "max_usd": "0"
+  },
+  "sources": {
+    "scrapecreators": {
+      "docs_checked_at": "YYYY-MM-DD",
+      "docs_url": "https://docs.scrapecreators.com/v1/facebook/adlibrary/company/ads/",
+      "request_credit_ceiling": 1
+    }
+  },
+  "deliverable": "Один REPORT.md с примерами, гипотезами и границами проверки",
+  "competitors": [
+    {
+      "id": "fixture",
+      "name": "Уточнить конкурента",
+      "type": "прямой",
+      "reason": "Похожее предложение и GEO",
+      "identity": {
+        "confidence": "unverified",
+        "urls": [
+          "https://example.org/"
+        ],
+        "expected_handles": [
+          "replace_with_verified_handle"
+        ],
+        "queries": [
+          "Уточнить конкурента"
+        ]
+      },
+      "targets": [],
+      "modules": {
+        "ads": {
+          "depth": "scan",
+          "sources": [
+            "scrapecreators"
+          ],
+          "max_units": 8,
+          "max_pages": 4,
+          "operations": [
+            "companies",
+            "company_ads",
+            "details"
+          ]
+        }
+      }
+    }
+  ]
+}

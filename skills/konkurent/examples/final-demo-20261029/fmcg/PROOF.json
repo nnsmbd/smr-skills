@@ -1,0 +1,23 @@
+{
+  "fixture_only": true,
+  "real_paid_api_calls": 0,
+  "real_spend": 0,
+  "official_sdk": "2.2.0",
+  "preapproval_blocked": true,
+  "local_browser_completed": true,
+  "external_form_posts": 0,
+  "unique_ads": 5,
+  "ads_pages": 4,
+  "duplicate_occurrences": 1,
+  "dpa_cards": 2,
+  "instagram_posts": 2,
+  "public_comments": 1,
+  "decoded_images": 2,
+  "decoded_video_files": 1,
+  "reviewed_sample_frames": 3,
+  "full_video_viewed": false,
+  "audio_semantics_reviewed": false,
+  "simulated_credits": 4,
+  "reserved_synthetic_usd": "0.003",
+  "report_verified": true
+}

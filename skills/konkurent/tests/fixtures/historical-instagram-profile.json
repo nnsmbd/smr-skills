@@ -1,0 +1,2020 @@
+{
+  "code": 200,
+  "request_id": "historical-fixture",
+  "message": "historical-fixture",
+  "message_zh": "historical-fixture",
+  "support": "historical-fixture",
+  "time": "historical-fixture",
+  "time_stamp": 1793258953,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://media.example.org/historical-1.jpg",
+  "cache_message": "historical-fixture",
+  "cache_message_zh": "historical-fixture",
+  "cache_url": "https://media.example.org/historical-2.jpg",
+  "router": "historical-fixture",
+  "params": {
+    "username": "fixture_shop"
+  },
+  "data": {
+    "status": true,
+    "ai_agent_owner_username": null,
+    "biography": "historical-fixture",
+    "bio_links": [
+      {
+        "title": "historical-fixture",
+        "lynx_url": "https://media.example.org/historical-3.jpg",
+        "url": "https://media.example.org/historical-4.jpg",
+        "link_type": "historical-fixture"
+      },
+      {
+        "title": "historical-fixture",
+        "lynx_url": "https://media.example.org/historical-5.jpg",
+        "url": "https://media.example.org/historical-6.jpg",
+        "link_type": "historical-fixture"
+      }
+    ],
+    "fb_profile_biolink": null,
+    "biography_with_entities": {
+      "raw_text": "historical-fixture",
+      "entities": []
+    },
+    "blocked_by_viewer": false,
+    "restricted_by_viewer": null,
+    "country_block": false,
+    "eimu_id": "historical-fixture",
+    "external_url": "https://media.example.org/historical-4.jpg",
+    "external_url_linkshimmed": "https://media.example.org/historical-7.jpg",
+    "edge_followed_by": {
+      "count": 43662
+    },
+    "fbid": "historical-fixture",
+    "followed_by_viewer": false,
+    "edge_follow": {
+      "count": 1
+    },
+    "follows_viewer": false,
+    "full_name": "Historical fixture brand",
+    "group_metadata": null,
+    "has_ar_effects": false,
+    "has_clips": true,
+    "has_guides": false,
+    "has_channel": false,
+    "has_blocked_viewer": false,
+    "highlight_reel_count": 10,
+    "has_onboarded_to_text_post_app": false,
+    "has_requested_viewer": false,
+    "hide_like_and_view_counts": false,
+    "id": "700000",
+    "is_business_account": true,
+    "is_professional_account": true,
+    "is_supervision_enabled": false,
+    "is_guardian_of_viewer": false,
+    "is_supervised_by_viewer": false,
+    "is_supervised_user": false,
+    "is_embeds_disabled": false,
+    "is_joined_recently": false,
+    "guardian_id": null,
+    "business_address_json": "historical-fixture",
+    "business_contact_method": "historical-fixture",
+    "business_email": "[REDACTED]",
+    "business_phone_number": "[REDACTED]",
+    "business_category_name": null,
+    "overall_category_name": null,
+    "category_enum": "historical-fixture",
+    "category_name": "historical-fixture",
+    "is_private": false,
+    "is_verified": false,
+    "is_verified_by_mv4b": false,
+    "is_regulated_c18": false,
+    "pinned_channels_list_count": 0,
+    "profile_pic_url": "https://media.example.org/historical-8.jpg",
+    "profile_pic_url_hd": "https://media.example.org/historical-9.jpg",
+    "requested_by_viewer": false,
+    "should_show_category": true,
+    "should_show_public_contacts": true,
+    "show_account_transparency_details": true,
+    "show_text_post_app_badge": false,
+    "remove_message_entrypoint": false,
+    "transparency_label": null,
+    "transparency_product": null,
+    "username": "fixture_shop",
+    "edge_owner_to_timeline_media": {
+      "count": 587,
+      "edges": [
+        {
+          "node": {
+            "__typename": "GraphVideo",
+            "id": "700001",
+            "shortcode": "HISTORICAL2",
+            "dimensions": {
+              "height": 1920,
+              "width": 1080
+            },
+            "display_url": "https://media.example.org/historical-10.jpg",
+            "edge_media_to_tagged_user": {
+              "edges": []
+            },
+            "fact_check_overall_rating": null,
+            "fact_check_information": null,
+            "gating_info": null,
+            "sharing_friction_info": {
+              "should_have_sharing_friction": false,
+              "bloks_app_url": null
+            },
+            "media_overlay_info": null,
+            "media_preview": "historical-fixture",
+            "owner": {
+              "id": "700000",
+              "username": "fixture_shop"
+            },
+            "is_video": true,
+            "has_upcoming_event": false,
+            "accessibility_caption": null,
+            "dash_info": {
+              "is_dash_eligible": false,
+              "video_dash_manifest": null,
+              "number_of_qualities": 0
+            },
+            "has_audio": false,
+            "tracking_token": "historical-fixture",
+            "video_url": "https://media.example.org/historical-11.mp4",
+            "video_view_count": 40716,
+            "edge_media_to_caption": {
+              "edges": [
+                {
+                  "node": {
+                    "text": "Historical fictional caption"
+                  }
+                }
+              ]
+            },
+            "edge_media_to_comment": {
+              "count": 538
+            },
+            "comments_disabled": false,
+            "taken_at_timestamp": 1791215115,
+            "edge_liked_by": {
+              "count": 150
+            },
+            "edge_media_preview_like": {
+              "count": 660
+            },
+            "location": {
+              "id": "700003",
+              "has_public_page": true,
+              "name": "historical-fixture",
+              "slug": "historical-fixture"
+            },
+            "nft_asset_info": null,
+            "thumbnail_src": "https://media.example.org/historical-12.jpg",
+            "thumbnail_tall_src": "https://media.example.org/historical-13.jpg",
+            "thumbnail_resources": [
+              {
+                "src": "https://media.example.org/historical-14.jpg",
+                "config_width": 150,
+                "config_height": 150
+              },
+              {
+                "src": "https://media.example.org/historical-15.jpg",
+                "config_width": 240,
+                "config_height": 240
+              },
+              {
+                "src": "https://media.example.org/historical-16.jpg",
+                "config_width": 320,
+                "config_height": 320
+              },
+              {
+                "src": "https://media.example.org/historical-17.jpg",
+                "config_width": 480,
+                "config_height": 480
+              },
+              {
+                "src": "https://media.example.org/historical-18.jpg",
+                "config_width": 640,
+                "config_height": 640
+              }
+            ],
+            "felix_profile_grid_crop": null,
+            "tall_profile_grid_crop": null,
+            "profile_grid_thumbnail_fitting_style": "historical-fixture",
+            "coauthor_producers": [],
+            "pinned_for_users": [
+              {
+                "id": "700000",
+                "is_verified": false,
+                "profile_pic_url": "https://media.example.org/historical-8.jpg",
+                "username": "fixture_shop"
+              }
+            ],
+            "viewer_can_reshare": true,
+            "like_and_view_counts_disabled": false,
+            "product_type": "historical-fixture",
+            "clips_music_attribution_info": {
+              "artist_name": "historical-fixture",
+              "song_name": "historical-fixture",
+              "uses_original_audio": true,
+              "should_mute_audio": false,
+              "should_mute_audio_reason": "historical-fixture",
+              "audio_id": "historical-fixture"
+            }
+          }
+        },
+        {
+          "node": {
+            "__typename": "GraphSidecar",
+            "id": "700004",
+            "shortcode": "HISTORICAL5",
+            "dimensions": {
+              "height": 1350,
+              "width": 1080
+            },
+            "display_url": "https://media.example.org/historical-19.jpg",
+            "edge_media_to_tagged_user": {
+              "edges": []
+            },
+            "fact_check_overall_rating": null,
+            "fact_check_information": null,
+            "gating_info": null,
+            "sharing_friction_info": {
+              "should_have_sharing_friction": false,
+              "bloks_app_url": null
+            },
+            "media_overlay_info": null,
+            "media_preview": null,
+            "owner": {
+              "id": "700000",
+              "username": "fixture_shop"
+            },
+            "is_video": false,
+            "has_upcoming_event": false,
+            "accessibility_caption": null,
+            "edge_media_to_caption": {
+              "edges": [
+                {
+                  "node": {
+                    "text": "Historical fictional caption"
+                  }
+                }
+              ]
+            },
+            "edge_media_to_comment": {
+              "count": 26
+            },
+            "comments_disabled": false,
+            "taken_at_timestamp": 1787922006,
+            "edge_liked_by": {
+              "count": 27
+            },
+            "edge_media_preview_like": {
+              "count": 101
+            },
+            "location": {
+              "id": "700003",
+              "has_public_page": true,
+              "name": "historical-fixture",
+              "slug": "historical-fixture"
+            },
+            "nft_asset_info": null,
+            "thumbnail_src": "https://media.example.org/historical-20.jpg",
+            "thumbnail_tall_src": "https://media.example.org/historical-21.jpg",
+            "thumbnail_resources": [
+              {
+                "src": "https://media.example.org/historical-22.jpg",
+                "config_width": 150,
+                "config_height": 150
+              },
+              {
+                "src": "https://media.example.org/historical-23.jpg",
+                "config_width": 240,
+                "config_height": 240
+              },
+              {
+                "src": "https://media.example.org/historical-24.jpg",
+                "config_width": 320,
+                "config_height": 320
+              },
+              {
+                "src": "https://media.example.org/historical-25.jpg",
+                "config_width": 480,
+                "config_height": 480
+              },
+              {
+                "src": "https://media.example.org/historical-26.jpg",
+                "config_width": 640,
+                "config_height": 640
+              }
+            ],
+            "tall_profile_grid_crop": null,
+            "profile_grid_thumbnail_fitting_style": "historical-fixture",
+            "coauthor_producers": [],
+            "pinned_for_users": [
+              {
+                "id": "700000",
+                "is_verified": false,
+                "profile_pic_url": "https://media.example.org/historical-8.jpg",
+                "username": "fixture_shop"
+              }
+            ],
+            "viewer_can_reshare": true,
+            "like_and_view_counts_disabled": false,
+            "edge_sidecar_to_children": {
+              "edges": [
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700006",
+                    "shortcode": "HISTORICAL7",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-19.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                },
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700008",
+                    "shortcode": "HISTORICAL9",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-27.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                },
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700010",
+                    "shortcode": "HISTORICAL11",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-28.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                },
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700012",
+                    "shortcode": "HISTORICAL13",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-29.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                },
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700014",
+                    "shortcode": "HISTORICAL15",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-30.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                },
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700016",
+                    "shortcode": "HISTORICAL17",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-31.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "__typename": "GraphVideo",
+            "id": "700018",
+            "shortcode": "HISTORICAL19",
+            "dimensions": {
+              "height": 1920,
+              "width": 1080
+            },
+            "display_url": "https://media.example.org/historical-32.jpg",
+            "edge_media_to_tagged_user": {
+              "edges": []
+            },
+            "fact_check_overall_rating": null,
+            "fact_check_information": null,
+            "gating_info": null,
+            "sharing_friction_info": {
+              "should_have_sharing_friction": false,
+              "bloks_app_url": null
+            },
+            "media_overlay_info": null,
+            "media_preview": "historical-fixture",
+            "owner": {
+              "id": "700000",
+              "username": "fixture_shop"
+            },
+            "is_video": true,
+            "has_upcoming_event": false,
+            "accessibility_caption": null,
+            "dash_info": {
+              "is_dash_eligible": false,
+              "video_dash_manifest": null,
+              "number_of_qualities": 0
+            },
+            "has_audio": false,
+            "tracking_token": "historical-fixture",
+            "video_url": "https://media.example.org/historical-33.mp4",
+            "video_view_count": 41364,
+            "edge_media_to_caption": {
+              "edges": [
+                {
+                  "node": {
+                    "text": "Historical fictional caption"
+                  }
+                }
+              ]
+            },
+            "edge_media_to_comment": {
+              "count": 47
+            },
+            "comments_disabled": false,
+            "taken_at_timestamp": 1786968274,
+            "edge_liked_by": {
+              "count": 45
+            },
+            "edge_media_preview_like": {
+              "count": 507
+            },
+            "location": {
+              "id": "700003",
+              "has_public_page": true,
+              "name": "historical-fixture",
+              "slug": "historical-fixture"
+            },
+            "nft_asset_info": null,
+            "thumbnail_src": "https://media.example.org/historical-34.jpg",
+            "thumbnail_tall_src": "https://media.example.org/historical-35.jpg",
+            "thumbnail_resources": [
+              {
+                "src": "https://media.example.org/historical-36.jpg",
+                "config_width": 150,
+                "config_height": 150
+              },
+              {
+                "src": "https://media.example.org/historical-37.jpg",
+                "config_width": 240,
+                "config_height": 240
+              },
+              {
+                "src": "https://media.example.org/historical-38.jpg",
+                "config_width": 320,
+                "config_height": 320
+              },
+              {
+                "src": "https://media.example.org/historical-39.jpg",
+                "config_width": 480,
+                "config_height": 480
+              },
+              {
+                "src": "https://media.example.org/historical-40.jpg",
+                "config_width": 640,
+                "config_height": 640
+              }
+            ],
+            "felix_profile_grid_crop": null,
+            "tall_profile_grid_crop": null,
+            "profile_grid_thumbnail_fitting_style": "historical-fixture",
+            "coauthor_producers": [],
+            "pinned_for_users": [
+              {
+                "id": "700000",
+                "is_verified": false,
+                "profile_pic_url": "https://media.example.org/historical-8.jpg",
+                "username": "fixture_shop"
+              }
+            ],
+            "viewer_can_reshare": true,
+            "like_and_view_counts_disabled": false,
+            "product_type": "historical-fixture",
+            "clips_music_attribution_info": {
+              "artist_name": "historical-fixture",
+              "song_name": "historical-fixture",
+              "uses_original_audio": true,
+              "should_mute_audio": false,
+              "should_mute_audio_reason": "historical-fixture",
+              "audio_id": "historical-fixture"
+            }
+          }
+        },
+        {
+          "node": {
+            "__typename": "GraphSidecar",
+            "id": "700020",
+            "shortcode": "HISTORICAL21",
+            "dimensions": {
+              "height": 1350,
+              "width": 1080
+            },
+            "display_url": "https://media.example.org/historical-41.jpg",
+            "edge_media_to_tagged_user": {
+              "edges": []
+            },
+            "fact_check_overall_rating": null,
+            "fact_check_information": null,
+            "gating_info": null,
+            "sharing_friction_info": {
+              "should_have_sharing_friction": false,
+              "bloks_app_url": null
+            },
+            "media_overlay_info": null,
+            "media_preview": null,
+            "owner": {
+              "id": "700000",
+              "username": "fixture_shop"
+            },
+            "is_video": false,
+            "has_upcoming_event": false,
+            "accessibility_caption": null,
+            "edge_media_to_caption": {
+              "edges": [
+                {
+                  "node": {
+                    "text": "Historical fictional caption"
+                  }
+                }
+              ]
+            },
+            "edge_media_to_comment": {
+              "count": 1
+            },
+            "comments_disabled": false,
+            "taken_at_timestamp": 1793106733,
+            "edge_liked_by": {
+              "count": 11
+            },
+            "edge_media_preview_like": {
+              "count": 11
+            },
+            "location": {
+              "id": "700003",
+              "has_public_page": true,
+              "name": "historical-fixture",
+              "slug": "historical-fixture"
+            },
+            "nft_asset_info": null,
+            "thumbnail_src": "https://media.example.org/historical-42.jpg",
+            "thumbnail_tall_src": "https://media.example.org/historical-43.jpg",
+            "thumbnail_resources": [
+              {
+                "src": "https://media.example.org/historical-44.jpg",
+                "config_width": 150,
+                "config_height": 150
+              },
+              {
+                "src": "https://media.example.org/historical-45.jpg",
+                "config_width": 240,
+                "config_height": 240
+              },
+              {
+                "src": "https://media.example.org/historical-46.jpg",
+                "config_width": 320,
+                "config_height": 320
+              },
+              {
+                "src": "https://media.example.org/historical-47.jpg",
+                "config_width": 480,
+                "config_height": 480
+              },
+              {
+                "src": "https://media.example.org/historical-48.jpg",
+                "config_width": 640,
+                "config_height": 640
+              }
+            ],
+            "tall_profile_grid_crop": null,
+            "profile_grid_thumbnail_fitting_style": "historical-fixture",
+            "coauthor_producers": [],
+            "pinned_for_users": [],
+            "viewer_can_reshare": true,
+            "like_and_view_counts_disabled": false,
+            "edge_sidecar_to_children": {
+              "edges": [
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700022",
+                    "shortcode": "HISTORICAL23",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-41.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                },
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700024",
+                    "shortcode": "HISTORICAL25",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-49.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                },
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700026",
+                    "shortcode": "HISTORICAL27",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-50.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                },
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700028",
+                    "shortcode": "HISTORICAL29",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-51.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                },
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700030",
+                    "shortcode": "HISTORICAL31",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-52.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "__typename": "GraphVideo",
+            "id": "700032",
+            "shortcode": "HISTORICAL33",
+            "dimensions": {
+              "height": 1920,
+              "width": 1080
+            },
+            "display_url": "https://media.example.org/historical-53.jpg",
+            "edge_media_to_tagged_user": {
+              "edges": []
+            },
+            "fact_check_overall_rating": null,
+            "fact_check_information": null,
+            "gating_info": null,
+            "sharing_friction_info": {
+              "should_have_sharing_friction": false,
+              "bloks_app_url": null
+            },
+            "media_overlay_info": null,
+            "media_preview": "historical-fixture",
+            "owner": {
+              "id": "700000",
+              "username": "fixture_shop"
+            },
+            "is_video": true,
+            "has_upcoming_event": false,
+            "accessibility_caption": null,
+            "dash_info": {
+              "is_dash_eligible": false,
+              "video_dash_manifest": null,
+              "number_of_qualities": 0
+            },
+            "has_audio": false,
+            "tracking_token": "historical-fixture",
+            "video_url": "https://media.example.org/historical-54.mp4",
+            "video_view_count": 1671,
+            "edge_media_to_caption": {
+              "edges": [
+                {
+                  "node": {
+                    "text": "Historical fictional caption"
+                  }
+                }
+              ]
+            },
+            "edge_media_to_comment": {
+              "count": 7
+            },
+            "comments_disabled": false,
+            "taken_at_timestamp": 1792751163,
+            "edge_liked_by": {
+              "count": 66
+            },
+            "edge_media_preview_like": {
+              "count": 66
+            },
+            "location": {
+              "id": "700003",
+              "has_public_page": true,
+              "name": "historical-fixture",
+              "slug": "historical-fixture"
+            },
+            "nft_asset_info": null,
+            "thumbnail_src": "https://media.example.org/historical-55.jpg",
+            "thumbnail_tall_src": "https://media.example.org/historical-56.jpg",
+            "thumbnail_resources": [
+              {
+                "src": "https://media.example.org/historical-57.jpg",
+                "config_width": 150,
+                "config_height": 150
+              },
+              {
+                "src": "https://media.example.org/historical-58.jpg",
+                "config_width": 240,
+                "config_height": 240
+              },
+              {
+                "src": "https://media.example.org/historical-59.jpg",
+                "config_width": 320,
+                "config_height": 320
+              },
+              {
+                "src": "https://media.example.org/historical-60.jpg",
+                "config_width": 480,
+                "config_height": 480
+              },
+              {
+                "src": "https://media.example.org/historical-61.jpg",
+                "config_width": 640,
+                "config_height": 640
+              }
+            ],
+            "felix_profile_grid_crop": null,
+            "tall_profile_grid_crop": null,
+            "profile_grid_thumbnail_fitting_style": "historical-fixture",
+            "coauthor_producers": [],
+            "pinned_for_users": [],
+            "viewer_can_reshare": true,
+            "like_and_view_counts_disabled": false,
+            "product_type": "historical-fixture",
+            "clips_music_attribution_info": {
+              "artist_name": "historical-fixture",
+              "song_name": "historical-fixture",
+              "uses_original_audio": true,
+              "should_mute_audio": false,
+              "should_mute_audio_reason": "historical-fixture",
+              "audio_id": "historical-fixture"
+            }
+          }
+        },
+        {
+          "node": {
+            "__typename": "GraphSidecar",
+            "id": "700034",
+            "shortcode": "HISTORICAL35",
+            "dimensions": {
+              "height": 1350,
+              "width": 1080
+            },
+            "display_url": "https://media.example.org/historical-62.jpg",
+            "edge_media_to_tagged_user": {
+              "edges": []
+            },
+            "fact_check_overall_rating": null,
+            "fact_check_information": null,
+            "gating_info": null,
+            "sharing_friction_info": {
+              "should_have_sharing_friction": false,
+              "bloks_app_url": null
+            },
+            "media_overlay_info": null,
+            "media_preview": null,
+            "owner": {
+              "id": "700000",
+              "username": "fixture_shop"
+            },
+            "is_video": false,
+            "has_upcoming_event": false,
+            "accessibility_caption": null,
+            "edge_media_to_caption": {
+              "edges": [
+                {
+                  "node": {
+                    "text": "Historical fictional caption"
+                  }
+                }
+              ]
+            },
+            "edge_media_to_comment": {
+              "count": 4
+            },
+            "comments_disabled": false,
+            "taken_at_timestamp": 1792575933,
+            "edge_liked_by": {
+              "count": 11
+            },
+            "edge_media_preview_like": {
+              "count": 11
+            },
+            "location": {
+              "id": "700036",
+              "has_public_page": true,
+              "name": "historical-fixture",
+              "slug": "historical-fixture"
+            },
+            "nft_asset_info": null,
+            "thumbnail_src": "https://media.example.org/historical-63.jpg",
+            "thumbnail_tall_src": "https://media.example.org/historical-64.jpg",
+            "thumbnail_resources": [
+              {
+                "src": "https://media.example.org/historical-65.jpg",
+                "config_width": 150,
+                "config_height": 150
+              },
+              {
+                "src": "https://media.example.org/historical-66.jpg",
+                "config_width": 240,
+                "config_height": 240
+              },
+              {
+                "src": "https://media.example.org/historical-67.jpg",
+                "config_width": 320,
+                "config_height": 320
+              },
+              {
+                "src": "https://media.example.org/historical-68.jpg",
+                "config_width": 480,
+                "config_height": 480
+              },
+              {
+                "src": "https://media.example.org/historical-69.jpg",
+                "config_width": 640,
+                "config_height": 640
+              }
+            ],
+            "tall_profile_grid_crop": null,
+            "profile_grid_thumbnail_fitting_style": "historical-fixture",
+            "coauthor_producers": [],
+            "pinned_for_users": [],
+            "viewer_can_reshare": true,
+            "like_and_view_counts_disabled": false,
+            "edge_sidecar_to_children": {
+              "edges": [
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700037",
+                    "shortcode": "HISTORICAL38",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-62.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                },
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700039",
+                    "shortcode": "HISTORICAL40",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-70.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "__typename": "GraphVideo",
+            "id": "700041",
+            "shortcode": "HISTORICAL42",
+            "dimensions": {
+              "height": 1920,
+              "width": 1080
+            },
+            "display_url": "https://media.example.org/historical-71.jpg",
+            "edge_media_to_tagged_user": {
+              "edges": []
+            },
+            "fact_check_overall_rating": null,
+            "fact_check_information": null,
+            "gating_info": null,
+            "sharing_friction_info": {
+              "should_have_sharing_friction": false,
+              "bloks_app_url": null
+            },
+            "media_overlay_info": null,
+            "media_preview": "historical-fixture",
+            "owner": {
+              "id": "700000",
+              "username": "fixture_shop"
+            },
+            "is_video": true,
+            "has_upcoming_event": false,
+            "accessibility_caption": null,
+            "dash_info": {
+              "is_dash_eligible": false,
+              "video_dash_manifest": null,
+              "number_of_qualities": 0
+            },
+            "has_audio": false,
+            "tracking_token": "historical-fixture",
+            "video_url": "https://media.example.org/historical-72.mp4",
+            "video_view_count": 44431,
+            "edge_media_to_caption": {
+              "edges": [
+                {
+                  "node": {
+                    "text": "Historical fictional caption"
+                  }
+                }
+              ]
+            },
+            "edge_media_to_comment": {
+              "count": 15
+            },
+            "comments_disabled": false,
+            "taken_at_timestamp": 1792417990,
+            "edge_liked_by": {
+              "count": 67
+            },
+            "edge_media_preview_like": {
+              "count": 369
+            },
+            "location": {
+              "id": "700043",
+              "has_public_page": true,
+              "name": "historical-fixture",
+              "slug": "historical-fixture"
+            },
+            "nft_asset_info": null,
+            "thumbnail_src": "https://media.example.org/historical-73.jpg",
+            "thumbnail_tall_src": "https://media.example.org/historical-74.jpg",
+            "thumbnail_resources": [
+              {
+                "src": "https://media.example.org/historical-75.jpg",
+                "config_width": 150,
+                "config_height": 150
+              },
+              {
+                "src": "https://media.example.org/historical-76.jpg",
+                "config_width": 240,
+                "config_height": 240
+              },
+              {
+                "src": "https://media.example.org/historical-77.jpg",
+                "config_width": 320,
+                "config_height": 320
+              },
+              {
+                "src": "https://media.example.org/historical-78.jpg",
+                "config_width": 480,
+                "config_height": 480
+              },
+              {
+                "src": "https://media.example.org/historical-79.jpg",
+                "config_width": 640,
+                "config_height": 640
+              }
+            ],
+            "felix_profile_grid_crop": null,
+            "tall_profile_grid_crop": null,
+            "profile_grid_thumbnail_fitting_style": "historical-fixture",
+            "coauthor_producers": [],
+            "pinned_for_users": [],
+            "viewer_can_reshare": true,
+            "like_and_view_counts_disabled": false,
+            "product_type": "historical-fixture",
+            "clips_music_attribution_info": {
+              "artist_name": "historical-fixture",
+              "song_name": "historical-fixture",
+              "uses_original_audio": true,
+              "should_mute_audio": false,
+              "should_mute_audio_reason": "historical-fixture",
+              "audio_id": "historical-fixture"
+            }
+          }
+        },
+        {
+          "node": {
+            "__typename": "GraphVideo",
+            "id": "700044",
+            "shortcode": "HISTORICAL45",
+            "dimensions": {
+              "height": 1920,
+              "width": 1080
+            },
+            "display_url": "https://media.example.org/historical-80.jpg",
+            "edge_media_to_tagged_user": {
+              "edges": []
+            },
+            "fact_check_overall_rating": null,
+            "fact_check_information": null,
+            "gating_info": null,
+            "sharing_friction_info": {
+              "should_have_sharing_friction": false,
+              "bloks_app_url": null
+            },
+            "media_overlay_info": null,
+            "media_preview": "historical-fixture",
+            "owner": {
+              "id": "700000",
+              "username": "fixture_shop"
+            },
+            "is_video": true,
+            "has_upcoming_event": false,
+            "accessibility_caption": null,
+            "dash_info": {
+              "is_dash_eligible": false,
+              "video_dash_manifest": null,
+              "number_of_qualities": 0
+            },
+            "has_audio": false,
+            "tracking_token": "historical-fixture",
+            "video_url": "https://media.example.org/historical-81.mp4",
+            "video_view_count": 1925,
+            "edge_media_to_caption": {
+              "edges": [
+                {
+                  "node": {
+                    "text": "Historical fictional caption"
+                  }
+                }
+              ]
+            },
+            "edge_media_to_comment": {
+              "count": 18
+            },
+            "comments_disabled": false,
+            "taken_at_timestamp": 1792163402,
+            "edge_liked_by": {
+              "count": 71
+            },
+            "edge_media_preview_like": {
+              "count": 71
+            },
+            "location": null,
+            "nft_asset_info": null,
+            "thumbnail_src": "https://media.example.org/historical-82.jpg",
+            "thumbnail_tall_src": "https://media.example.org/historical-83.jpg",
+            "thumbnail_resources": [
+              {
+                "src": "https://media.example.org/historical-84.jpg",
+                "config_width": 150,
+                "config_height": 150
+              },
+              {
+                "src": "https://media.example.org/historical-85.jpg",
+                "config_width": 240,
+                "config_height": 240
+              },
+              {
+                "src": "https://media.example.org/historical-86.jpg",
+                "config_width": 320,
+                "config_height": 320
+              },
+              {
+                "src": "https://media.example.org/historical-87.jpg",
+                "config_width": 480,
+                "config_height": 480
+              },
+              {
+                "src": "https://media.example.org/historical-88.jpg",
+                "config_width": 640,
+                "config_height": 640
+              }
+            ],
+            "felix_profile_grid_crop": null,
+            "tall_profile_grid_crop": null,
+            "profile_grid_thumbnail_fitting_style": "historical-fixture",
+            "coauthor_producers": [],
+            "pinned_for_users": [],
+            "viewer_can_reshare": true,
+            "like_and_view_counts_disabled": false,
+            "product_type": "historical-fixture",
+            "clips_music_attribution_info": {
+              "artist_name": "historical-fixture",
+              "song_name": "historical-fixture",
+              "uses_original_audio": true,
+              "should_mute_audio": false,
+              "should_mute_audio_reason": "historical-fixture",
+              "audio_id": "historical-fixture"
+            }
+          }
+        },
+        {
+          "node": {
+            "__typename": "GraphSidecar",
+            "id": "700046",
+            "shortcode": "HISTORICAL47",
+            "dimensions": {
+              "height": 1350,
+              "width": 1080
+            },
+            "display_url": "https://media.example.org/historical-89.jpg",
+            "edge_media_to_tagged_user": {
+              "edges": []
+            },
+            "fact_check_overall_rating": null,
+            "fact_check_information": null,
+            "gating_info": null,
+            "sharing_friction_info": {
+              "should_have_sharing_friction": false,
+              "bloks_app_url": null
+            },
+            "media_overlay_info": null,
+            "media_preview": null,
+            "owner": {
+              "id": "700000",
+              "username": "fixture_shop"
+            },
+            "is_video": false,
+            "has_upcoming_event": false,
+            "accessibility_caption": null,
+            "edge_media_to_caption": {
+              "edges": [
+                {
+                  "node": {
+                    "text": "Historical fictional caption"
+                  }
+                }
+              ]
+            },
+            "edge_media_to_comment": {
+              "count": 3
+            },
+            "comments_disabled": false,
+            "taken_at_timestamp": 1791897511,
+            "edge_liked_by": {
+              "count": 24
+            },
+            "edge_media_preview_like": {
+              "count": 24
+            },
+            "location": {
+              "id": "700048",
+              "has_public_page": true,
+              "name": "historical-fixture",
+              "slug": "historical-fixture"
+            },
+            "nft_asset_info": null,
+            "thumbnail_src": "https://media.example.org/historical-90.jpg",
+            "thumbnail_tall_src": "https://media.example.org/historical-91.jpg",
+            "thumbnail_resources": [
+              {
+                "src": "https://media.example.org/historical-92.jpg",
+                "config_width": 150,
+                "config_height": 150
+              },
+              {
+                "src": "https://media.example.org/historical-93.jpg",
+                "config_width": 240,
+                "config_height": 240
+              },
+              {
+                "src": "https://media.example.org/historical-94.jpg",
+                "config_width": 320,
+                "config_height": 320
+              },
+              {
+                "src": "https://media.example.org/historical-95.jpg",
+                "config_width": 480,
+                "config_height": 480
+              },
+              {
+                "src": "https://media.example.org/historical-96.jpg",
+                "config_width": 640,
+                "config_height": 640
+              }
+            ],
+            "tall_profile_grid_crop": null,
+            "profile_grid_thumbnail_fitting_style": "historical-fixture",
+            "coauthor_producers": [],
+            "pinned_for_users": [],
+            "viewer_can_reshare": true,
+            "like_and_view_counts_disabled": false,
+            "edge_sidecar_to_children": {
+              "edges": [
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700049",
+                    "shortcode": "HISTORICAL50",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-89.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                },
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700051",
+                    "shortcode": "HISTORICAL52",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-97.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                },
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700053",
+                    "shortcode": "HISTORICAL54",
+                    "dimensions": {
+                      "height": 1349,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-98.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "node": {
+            "__typename": "GraphVideo",
+            "id": "700055",
+            "shortcode": "HISTORICAL56",
+            "dimensions": {
+              "height": 1920,
+              "width": 1080
+            },
+            "display_url": "https://media.example.org/historical-99.jpg",
+            "edge_media_to_tagged_user": {
+              "edges": []
+            },
+            "fact_check_overall_rating": null,
+            "fact_check_information": null,
+            "gating_info": null,
+            "sharing_friction_info": {
+              "should_have_sharing_friction": false,
+              "bloks_app_url": null
+            },
+            "media_overlay_info": null,
+            "media_preview": "historical-fixture",
+            "owner": {
+              "id": "700000",
+              "username": "fixture_shop"
+            },
+            "is_video": true,
+            "has_upcoming_event": false,
+            "accessibility_caption": null,
+            "dash_info": {
+              "is_dash_eligible": false,
+              "video_dash_manifest": null,
+              "number_of_qualities": 0
+            },
+            "has_audio": false,
+            "tracking_token": "historical-fixture",
+            "video_url": "https://media.example.org/historical-100.mp4",
+            "video_view_count": 1444,
+            "edge_media_to_caption": {
+              "edges": [
+                {
+                  "node": {
+                    "text": "Historical fictional caption"
+                  }
+                }
+              ]
+            },
+            "edge_media_to_comment": {
+              "count": 0
+            },
+            "comments_disabled": false,
+            "taken_at_timestamp": 1791553970,
+            "edge_liked_by": {
+              "count": 45
+            },
+            "edge_media_preview_like": {
+              "count": 45
+            },
+            "location": {
+              "id": "700036",
+              "has_public_page": true,
+              "name": "historical-fixture",
+              "slug": "historical-fixture"
+            },
+            "nft_asset_info": null,
+            "thumbnail_src": "https://media.example.org/historical-101.jpg",
+            "thumbnail_tall_src": "https://media.example.org/historical-102.jpg",
+            "thumbnail_resources": [
+              {
+                "src": "https://media.example.org/historical-103.jpg",
+                "config_width": 150,
+                "config_height": 150
+              },
+              {
+                "src": "https://media.example.org/historical-104.jpg",
+                "config_width": 240,
+                "config_height": 240
+              },
+              {
+                "src": "https://media.example.org/historical-105.jpg",
+                "config_width": 320,
+                "config_height": 320
+              },
+              {
+                "src": "https://media.example.org/historical-106.jpg",
+                "config_width": 480,
+                "config_height": 480
+              },
+              {
+                "src": "https://media.example.org/historical-107.jpg",
+                "config_width": 640,
+                "config_height": 640
+              }
+            ],
+            "felix_profile_grid_crop": null,
+            "tall_profile_grid_crop": null,
+            "profile_grid_thumbnail_fitting_style": "historical-fixture",
+            "coauthor_producers": [],
+            "pinned_for_users": [],
+            "viewer_can_reshare": true,
+            "like_and_view_counts_disabled": false,
+            "product_type": "historical-fixture",
+            "clips_music_attribution_info": {
+              "artist_name": "historical-fixture",
+              "song_name": "historical-fixture",
+              "uses_original_audio": true,
+              "should_mute_audio": false,
+              "should_mute_audio_reason": "historical-fixture",
+              "audio_id": "historical-fixture"
+            }
+          }
+        },
+        {
+          "node": {
+            "__typename": "GraphImage",
+            "id": "700057",
+            "shortcode": "HISTORICAL58",
+            "dimensions": {
+              "height": 1350,
+              "width": 1080
+            },
+            "display_url": "https://media.example.org/historical-108.jpg",
+            "edge_media_to_tagged_user": {
+              "edges": []
+            },
+            "fact_check_overall_rating": null,
+            "fact_check_information": null,
+            "gating_info": null,
+            "sharing_friction_info": {
+              "should_have_sharing_friction": false,
+              "bloks_app_url": null
+            },
+            "media_overlay_info": null,
+            "media_preview": "historical-fixture",
+            "owner": {
+              "id": "700000",
+              "username": "fixture_shop"
+            },
+            "is_video": false,
+            "has_upcoming_event": false,
+            "accessibility_caption": null,
+            "edge_media_to_caption": {
+              "edges": [
+                {
+                  "node": {
+                    "text": "Historical fictional caption"
+                  }
+                }
+              ]
+            },
+            "edge_media_to_comment": {
+              "count": 2
+            },
+            "comments_disabled": false,
+            "taken_at_timestamp": 1791355426,
+            "edge_liked_by": {
+              "count": 8
+            },
+            "edge_media_preview_like": {
+              "count": 8
+            },
+            "location": {
+              "id": "700059",
+              "has_public_page": true,
+              "name": "historical-fixture",
+              "slug": "historical-fixture"
+            },
+            "nft_asset_info": null,
+            "thumbnail_src": "https://media.example.org/historical-109.jpg",
+            "thumbnail_tall_src": "https://media.example.org/historical-110.jpg",
+            "thumbnail_resources": [
+              {
+                "src": "https://media.example.org/historical-111.jpg",
+                "config_width": 150,
+                "config_height": 150
+              },
+              {
+                "src": "https://media.example.org/historical-112.jpg",
+                "config_width": 240,
+                "config_height": 240
+              },
+              {
+                "src": "https://media.example.org/historical-113.jpg",
+                "config_width": 320,
+                "config_height": 320
+              },
+              {
+                "src": "https://media.example.org/historical-114.jpg",
+                "config_width": 480,
+                "config_height": 480
+              },
+              {
+                "src": "https://media.example.org/historical-115.jpg",
+                "config_width": 640,
+                "config_height": 640
+              }
+            ],
+            "tall_profile_grid_crop": null,
+            "profile_grid_thumbnail_fitting_style": "historical-fixture",
+            "coauthor_producers": [],
+            "pinned_for_users": [],
+            "viewer_can_reshare": true,
+            "like_and_view_counts_disabled": false
+          }
+        },
+        {
+          "node": {
+            "__typename": "GraphSidecar",
+            "id": "700060",
+            "shortcode": "HISTORICAL61",
+            "dimensions": {
+              "height": 1350,
+              "width": 1080
+            },
+            "display_url": "https://media.example.org/historical-116.jpg",
+            "edge_media_to_tagged_user": {
+              "edges": []
+            },
+            "fact_check_overall_rating": null,
+            "fact_check_information": null,
+            "gating_info": null,
+            "sharing_friction_info": {
+              "should_have_sharing_friction": false,
+              "bloks_app_url": null
+            },
+            "media_overlay_info": null,
+            "media_preview": null,
+            "owner": {
+              "id": "700000",
+              "username": "fixture_shop"
+            },
+            "is_video": false,
+            "has_upcoming_event": false,
+            "accessibility_caption": null,
+            "edge_media_to_caption": {
+              "edges": [
+                {
+                  "node": {
+                    "text": "Historical fictional caption"
+                  }
+                }
+              ]
+            },
+            "edge_media_to_comment": {
+              "count": 4
+            },
+            "comments_disabled": false,
+            "taken_at_timestamp": 1790955969,
+            "edge_liked_by": {
+              "count": 29
+            },
+            "edge_media_preview_like": {
+              "count": 253
+            },
+            "location": null,
+            "nft_asset_info": null,
+            "thumbnail_src": "https://media.example.org/historical-117.jpg",
+            "thumbnail_tall_src": "https://media.example.org/historical-118.jpg",
+            "thumbnail_resources": [
+              {
+                "src": "https://media.example.org/historical-119.jpg",
+                "config_width": 150,
+                "config_height": 150
+              },
+              {
+                "src": "https://media.example.org/historical-120.jpg",
+                "config_width": 240,
+                "config_height": 240
+              },
+              {
+                "src": "https://media.example.org/historical-121.jpg",
+                "config_width": 320,
+                "config_height": 320
+              },
+              {
+                "src": "https://media.example.org/historical-122.jpg",
+                "config_width": 480,
+                "config_height": 480
+              },
+              {
+                "src": "https://media.example.org/historical-123.jpg",
+                "config_width": 640,
+                "config_height": 640
+              }
+            ],
+            "tall_profile_grid_crop": null,
+            "profile_grid_thumbnail_fitting_style": "historical-fixture",
+            "coauthor_producers": [],
+            "pinned_for_users": [],
+            "viewer_can_reshare": true,
+            "like_and_view_counts_disabled": false,
+            "edge_sidecar_to_children": {
+              "edges": [
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700062",
+                    "shortcode": "HISTORICAL63",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-116.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                },
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700064",
+                    "shortcode": "HISTORICAL65",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-124.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                },
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700066",
+                    "shortcode": "HISTORICAL67",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-125.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                },
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700068",
+                    "shortcode": "HISTORICAL69",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-126.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                },
+                {
+                  "node": {
+                    "__typename": "GraphImage",
+                    "id": "700070",
+                    "shortcode": "HISTORICAL71",
+                    "dimensions": {
+                      "height": 1350,
+                      "width": 1080
+                    },
+                    "display_url": "https://media.example.org/historical-127.jpg",
+                    "edge_media_to_tagged_user": {
+                      "edges": []
+                    },
+                    "fact_check_overall_rating": null,
+                    "fact_check_information": null,
+                    "gating_info": null,
+                    "sharing_friction_info": {
+                      "should_have_sharing_friction": false,
+                      "bloks_app_url": null
+                    },
+                    "media_overlay_info": null,
+                    "media_preview": "historical-fixture",
+                    "owner": {
+                      "id": "700000",
+                      "username": "fixture_shop"
+                    },
+                    "is_video": false,
+                    "has_upcoming_event": false,
+                    "accessibility_caption": null
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "attempts": "historical-fixture"
+  }
+}

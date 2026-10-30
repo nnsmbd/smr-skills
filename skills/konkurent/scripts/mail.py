@@ -86,6 +86,10 @@ def fetch(project, flow_id, since, allowed_hosts, limit=20):
         raise ValueError("--since requires a timezone")
     for host in allowed_hosts:
         require_permission(config, "confirm_email", "https://" + host, flow_id)
+    from research import action_scope, reserve, finish
+    competitor, module, source = action_scope(project, "mail_read", mail["imap_host"], flow_id)
+    request_key, _, fresh = reserve(project, competitor, module, source, {"flow": flow_id, "since": since, "limit": limit, "allowed_hosts": sorted(allowed_hosts)})
+    if not fresh: raise ValueError("Mailbox step already attempted; inspect local evidence")
     fetched = []
     with imaplib.IMAP4_SSL(mail["imap_host"], int(mail.get("imap_port", 993)), ssl_context=ssl.create_default_context(), timeout=30) as client:
         client.login(username, password)
@@ -117,6 +121,7 @@ def fetch(project, flow_id, since, allowed_hosts, limit=20):
             write_json(private_path, {"uid": uid.decode(), **parsed, "evidence_id": record["id"]})
             fetched.append({"uid": uid.decode(), "evidence_id": record["id"], "private_file": str(private_path),
                             "verification_links": len(parsed["verification_urls"]), "codes": len(parsed["codes"])})
+    finish(project, request_key, "ok", matched=len(fetched))
     append_event(project, {"type": "mail_read", "flow_id": flow_id, "matched_messages": len(fetched)})
     return {"matched": fetched, "account_created": False, "links_followed": False}
 
@@ -149,7 +154,7 @@ def main():
     parser.add_argument("--project", required=True)
     sub = parser.add_subparsers(dest="command", required=True)
     p = sub.add_parser("read"); p.add_argument("--flow", required=True); p.add_argument("--since", required=True); p.add_argument("--link-host", action="append", default=[]); p.add_argument("--limit", type=int, default=20)
-    p = sub.add_parser("send-report"); p.add_argument("--report", required=True); p.add_argument("--subject", default="Конкурентная разведка: 3 идеи и планы внедрения")
+    p = sub.add_parser("send-report"); p.add_argument("--report", required=True); p.add_argument("--subject", default="Конкурентная разведка: результаты исследования")
     args = parser.parse_args()
     try:
         result = fetch(args.project, args.flow, args.since, args.link_host, args.limit) if args.command == "read" else send_report(args.project, args.report, args.subject)
