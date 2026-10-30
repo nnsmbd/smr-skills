@@ -71,6 +71,7 @@ def load_config(project):
     issues = validate(config)
     if issues:
         raise ValueError("Invalid recipient config: " + "; ".join(issues))
+    config["_project_root"] = str(project_root(project))
     return config
 
 def safe_url(url):
@@ -105,14 +106,21 @@ def require_permission(config, action, target, flow_id=None):
         if grant.get("flow_ids") and flow_id not in grant["flow_ids"]:
             continue
         if any(target_matches(target, allowed) for allowed in grant.get("targets", [])):
+            if config.get("_project_root") and action not in {"deliver_email", "deliver_telegram", "implement"}:
+                from research import action_scope
+                action_scope(config["_project_root"], action, target, flow_id)
             return grant["id"]
+    if action == "browse" and config.get("_project_root"):
+        from research import action_scope, current
+        action_scope(config["_project_root"], action, target, flow_id)
+        return "research-read-v" + str(current(config["_project_root"])["version"])
     raise ValueError(f"No current recorded authorization for {action} on this target/flow")
 
 def evidence(project, content, kind, source_url, note="", filename=None):
     data = content if isinstance(content, bytes) else content.encode("utf-8")
     digest = hashlib.sha256(data).hexdigest()
     evidence_id = "ev-" + uuid.uuid4().hex[:20]
-    suffix = {"screenshot": ".png", "html": ".html", "email": ".eml"}.get(kind, ".txt")
+    suffix = {"screenshot": ".png", "html": ".html", "email": ".eml", "json": ".json", "media": ".bin", "image": ".png", "video_frame": ".png", "audio": ".wav"}.get(kind, ".txt")
     blob = confined(project, "evidence/" + evidence_id + suffix)
     if not blob.exists():
         blob.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -121,9 +129,11 @@ def evidence(project, content, kind, source_url, note="", filename=None):
     record = {"id": evidence_id, "sha256": digest, "kind": kind, "path": str(blob.relative_to(store(project))),
               "source_url": safe_url(source_url) if source_url else None, "observed_at": now(), "note": note}
     index = confined(project, "evidence/index.json")
-    records = read_json(index) if index.exists() else {}
-    records[evidence_id] = record
-    write_json(index, records)
+    from research import locked
+    with locked(project):
+        records = read_json(index) if index.exists() else {}
+        records[evidence_id] = record
+        write_json(index, records)
     return record
 
 def verify_evidence(project, evidence_id):
@@ -143,15 +153,21 @@ def append_event(project, event):
         stream.write(json.dumps(event, ensure_ascii=False) + "\n")
     path.chmod(0o600)
 
-def start_flow(project, flow_id, competitor_id, url):
+def start_flow(project, flow_id, competitor_id, url, module="funnel"):
     path = confined(project, "flows/" + slug(flow_id) + ".json")
     if path.exists():
         raise ValueError("Flow already exists; resume it, do not overwrite its history")
     config = load_config(project)
-    require_permission(config, "browse", url, flow_id)
+    from research import scope
+    scope(project, competitor_id, module, "browser")
     safe_url(url)
-    flow = {"id": flow_id, "competitor_id": slug(competitor_id), "entry_url": safe_url(url), "state": "planned", "history": [], "registration_verified": False}
+    flow = {"id": flow_id, "module": module, "competitor_id": slug(competitor_id), "entry_url": safe_url(url), "state": "planned", "history": [], "registration_verified": False}
     write_json(path, flow)
+    try:
+        require_permission(config, "browse", url, flow_id)
+    except Exception:
+        path.unlink()
+        raise
     return flow
 
 def transition(project, flow_id, new_state, evidence_id=None, reason=""):
@@ -213,10 +229,10 @@ def diff_snapshots(previous, current):
 
 def build_report(project, ideas, scope, limitations):
     config = load_config(project)
-    if len(ideas) != 3:
-        raise ValueError("Complete report requires 3 evidenced ideas; otherwise save a partial report explicitly")
-    if len({idea.get("title") for idea in ideas}) != 3:
-        raise ValueError("Provide 3 distinct ideas, not duplicates to fill the report")
+    from research import current
+    study = current(project)["plan"]["id"]
+    if len({idea.get("title") for idea in ideas}) != len(ideas):
+        raise ValueError("Ideas must be distinct; no fixed idea count")
     lines = ["# Конкурентная разведка", "", "Период и выборка: " + scope, "", "Получатель: " + config["business"]["name"], ""]
     required = {"title", "hypothesis", "why_for_business", "business_context", "evidence_ids", "implementation", "metric", "baseline", "target", "test_window", "cost", "risk"}
     for i, idea in enumerate(ideas, 1):
@@ -235,7 +251,12 @@ def build_report(project, ideas, scope, limitations):
                   "Стоимость: " + str(idea["cost"]), "Риск: " + idea["risk"], "",
                   "Статус: предложение. Внедрение ожидает отдельного разрешения владельца.", ""]
     lines += ["## Ограничения", "", limitations, "", "Просмотры и реакции не подтверждают выручку конкурента. Неизвестные результаты остаются неизвестными."]
-    path = confined(project, "reports/report-" + dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S%fZ") + ".md")
+    path = confined(project, "reports/" + study + "/REPORT.md")
+    if path.exists():
+        old = path.read_bytes()
+        history = path.parent / "history" / (hashlib.sha256(old).hexdigest() + ".md")
+        history.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        history.write_bytes(old); history.chmod(0o600)
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     path.chmod(0o600)
@@ -325,7 +346,7 @@ def main():
     sub.add_parser("init")
     sub.add_parser("validate")
     p = sub.add_parser("evidence"); p.add_argument("--file", required=True); p.add_argument("--kind", default="text"); p.add_argument("--url", default=""); p.add_argument("--note", default="")
-    p = sub.add_parser("flow-start"); p.add_argument("--id", required=True); p.add_argument("--competitor", required=True); p.add_argument("--url", required=True)
+    p = sub.add_parser("flow-start"); p.add_argument("--id", required=True); p.add_argument("--competitor", required=True); p.add_argument("--url", required=True); p.add_argument("--module", default="funnel", choices=["funnel","landing","social","market"])
     p = sub.add_parser("flow-state"); p.add_argument("--id", required=True); p.add_argument("--state", required=True); p.add_argument("--evidence"); p.add_argument("--reason", default="")
     p = sub.add_parser("snapshot"); p.add_argument("--competitor", required=True); p.add_argument("--file", required=True)
     p = sub.add_parser("report"); p.add_argument("--ideas", required=True); p.add_argument("--scope", required=True); p.add_argument("--limitations", required=True)
@@ -346,7 +367,7 @@ def main():
         elif args.command == "evidence":
             result = evidence(args.project, Path(args.file).read_bytes(), args.kind, args.url, args.note)
         elif args.command == "flow-start":
-            result = start_flow(args.project, args.id, args.competitor, args.url)
+            result = start_flow(args.project, args.id, args.competitor, args.url, args.module)
         elif args.command == "flow-state":
             result = transition(args.project, args.id, args.state, args.evidence, args.reason)
         elif args.command == "snapshot":

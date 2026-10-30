@@ -1,0 +1,37 @@
+{
+  "code": 200,
+  "request_id": "historical-fixture",
+  "message": "historical-fixture",
+  "message_zh": "historical-fixture",
+  "support": "historical-fixture",
+  "time": "historical-fixture",
+  "time_stamp": 1793259181,
+  "time_zone": "America/Los_Angeles",
+  "docs": "https://media.example.org/historical-128.jpg",
+  "cache_message": "historical-fixture",
+  "cache_message_zh": "historical-fixture",
+  "cache_url": "https://media.example.org/historical-129.jpg",
+  "router": "historical-fixture",
+  "params": {
+    "post_url": "https://media.example.org/historical-130.jpg"
+  },
+  "data": {
+    "data": {
+      "full_name": "Historical fixture brand",
+      "username": "fixture_shop",
+      "medias": [
+        {
+          "type": "video",
+          "link": "https://media.example.org/historical-131.mp4",
+          "img": "https://media.example.org/historical-132.jpg"
+        }
+      ],
+      "comment_count": 8,
+      "like_count": 66,
+      "taken_at_timestamp": 1792751163,
+      "caption": "Historical fictional caption"
+    },
+    "status": true,
+    "attempts": "historical-fixture"
+  }
+}

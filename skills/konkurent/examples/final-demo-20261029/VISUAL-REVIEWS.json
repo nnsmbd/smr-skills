@@ -1,0 +1,11 @@
+{
+  "reviewed_by": "Codex agent; local images opened with view_image in this implementation session. Identical files across three fictional projects verified by SHA256.",
+  "reviewed_at": "2026-10-29T09:47:46.590889+00:00",
+  "scope": "Two carousel images and three sampled video frames; full video and audio not reviewed",
+  "observations_by_sha256": {
+    "9cebe5edd9f4178dc7fbce985d0345dcca1de916db903c6603fc04f7090859d5": "На синем фоне белая скруглённая рамка. Крупный заголовок WHAT IS INCLUDED, ниже Choose a clear offer. Это видимый текст учебного слайда, не доказательство реальной комплектации.",
+    "fa999861bc99e5e8d42a0f8310ed56e0d10639108bbdb694d9bce64d52fe411d": "На коричневом фоне белая скруглённая рамка. Заголовок DELIVERY AND CONDITIONS, ниже Ask before ordering. Слайд отделяет условия от состава; конкретного срока доставки на нём нет.",
+    "f527835f530f9c545e3d143e1a07036be435b4ba20e07829aa75768fe359029b": "Выбранный кадр: фиолетовый фон, светлая скруглённая рамка, заголовок ASK BEFORE ORDERING и подзаголовок Check terms and next step. Полный видеоряд и звук не оценивались.",
+    "ca99c924f1ff91c3a62734ed0d7bb41503fef0e9d5d27071c5f0904e38f969a6": "Выбранный кадр повторяет фиолетовый фон, светлую рамку, ASK BEFORE ORDERING и Check terms and next step; текст остаётся на том же месте. Межкадровое движение и звук неизвестны."
+  }
+}

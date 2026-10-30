@@ -11,6 +11,7 @@ import threading
 from urllib.parse import parse_qs, urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import core
+from fixture_support import approved, plan as research_plan
 from browser import run
 from mail import parse_message
 
@@ -72,6 +73,7 @@ def main():
                        "authorization_ref":"Explicitly authorized local fixture only", "actions":["browse","form_fill","register","confirm_email"],
                        "targets":["127.0.0.1"], "flow_ids":["fixture-flow"]}]
     core.write_json(core.confined(project, "config.json"), config)
+    approved(project, research_plan(config["competitors"][0]["id"], config["competitors"][0]["urls"]))
     core.start_flow(project, "fixture-flow", "controlled-fixture", base+"/")
     start=core.confined(project,"plans/signup.json")
     core.write_json(start,{"flow_id":"fixture-flow", "steps":[
@@ -104,6 +106,7 @@ def main():
         # must never invent a registration merely because the flow completed.
         config["grants"].append({**config["grants"][0], "id":"fixture-public-only", "actions":["browse"], "flow_ids":["public-flow"]})
         core.write_json(core.confined(project,"config.json"),config)
+        approved(project, research_plan(config["competitors"][0]["id"], config["competitors"][0]["urls"]))
         core.start_flow(project,"public-flow","controlled-fixture",base+"/delayed")
         public_plan=core.confined(project,"plans/public.json")
         core.write_json(public_plan,{"flow_id":"public-flow","steps":[{"action":"navigate","url":base+"/delayed","success_selector":"#delayed-success","next_state":"completed"}]})

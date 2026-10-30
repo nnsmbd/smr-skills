@@ -1,0 +1,337 @@
+{
+  "schema_version": 2,
+  "coverage": [
+    {
+      "competitor": "fixture",
+      "module": "ads",
+      "status": "observed",
+      "detail": "Учебная пагинация исчерпана; полнота оригинальной Meta не проверялась",
+      "evidence_ids": [
+        "ev-4c0b1d15de1a4db68928",
+        "ev-9fc7b849609b4254972b",
+        "ev-d2457d3dcfa249c48d4f",
+        "ev-5d6d6197be01476a94e7",
+        "ev-78ab358c2e204f528427",
+        "ev-8f64970e1f0d4e7b8b28",
+        "ev-f5f7adac3e084632b77f",
+        "ev-a5d1059403c54be0b188",
+        "ev-efeab36e945b4221b289",
+        "ev-87aed28bb9b1477dab0c",
+        "ev-b9f730ff5be745ec976e",
+        "ev-dcd56e5e75d04f9b9c1f",
+        "ev-db0691de23a24ab396a0",
+        "ev-39638f7de58140289905"
+      ]
+    },
+    {
+      "competitor": "fixture",
+      "module": "social",
+      "status": "partial",
+      "detail": "Профиль, две публикации, детали карусели, один комментарий; не весь аккаунт",
+      "evidence_ids": [
+        "ev-4c0b1d15de1a4db68928",
+        "ev-9fc7b849609b4254972b",
+        "ev-d2457d3dcfa249c48d4f",
+        "ev-5d6d6197be01476a94e7",
+        "ev-78ab358c2e204f528427",
+        "ev-8f64970e1f0d4e7b8b28",
+        "ev-f5f7adac3e084632b77f",
+        "ev-a5d1059403c54be0b188",
+        "ev-efeab36e945b4221b289",
+        "ev-87aed28bb9b1477dab0c",
+        "ev-b9f730ff5be745ec976e",
+        "ev-dcd56e5e75d04f9b9c1f",
+        "ev-db0691de23a24ab396a0",
+        "ev-39638f7de58140289905"
+      ]
+    },
+    {
+      "competitor": "fixture",
+      "module": "creative",
+      "status": "partial",
+      "detail": "Два изображения карусели и три кадра видео действительно открыты. Полный ролик и звук не оценивались",
+      "evidence_ids": [
+        "ev-4c0b1d15de1a4db68928",
+        "ev-9fc7b849609b4254972b",
+        "ev-d2457d3dcfa249c48d4f",
+        "ev-5d6d6197be01476a94e7",
+        "ev-78ab358c2e204f528427",
+        "ev-8f64970e1f0d4e7b8b28",
+        "ev-f5f7adac3e084632b77f",
+        "ev-a5d1059403c54be0b188",
+        "ev-efeab36e945b4221b289",
+        "ev-87aed28bb9b1477dab0c",
+        "ev-b9f730ff5be745ec976e",
+        "ev-dcd56e5e75d04f9b9c1f",
+        "ev-db0691de23a24ab396a0",
+        "ev-39638f7de58140289905"
+      ]
+    },
+    {
+      "competitor": "fixture",
+      "module": "landing",
+      "status": "observed",
+      "detail": "Два шага локального браузера; сообщение и контакт видны, форма не отправлялась",
+      "evidence_ids": [
+        "ev-4c0b1d15de1a4db68928",
+        "ev-9fc7b849609b4254972b",
+        "ev-d2457d3dcfa249c48d4f",
+        "ev-5d6d6197be01476a94e7",
+        "ev-78ab358c2e204f528427",
+        "ev-8f64970e1f0d4e7b8b28",
+        "ev-f5f7adac3e084632b77f",
+        "ev-a5d1059403c54be0b188",
+        "ev-efeab36e945b4221b289",
+        "ev-87aed28bb9b1477dab0c",
+        "ev-b9f730ff5be745ec976e",
+        "ev-dcd56e5e75d04f9b9c1f",
+        "ev-db0691de23a24ab396a0",
+        "ev-39638f7de58140289905"
+      ]
+    },
+    {
+      "competitor": "indirect",
+      "module": "ads",
+      "status": "observed",
+      "detail": "Учебная пагинация исчерпана; полнота оригинальной Meta не проверялась",
+      "evidence_ids": [
+        "ev-1337dd5b439245769c98"
+      ]
+    },
+    {
+      "competitor": "foreign",
+      "module": "ads",
+      "status": "observed",
+      "detail": "Учебная пагинация исчерпана; полнота оригинальной Meta не проверялась",
+      "evidence_ids": [
+        "ev-4e3e99ffde4942538fa1"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "competitor": "fixture",
+      "title": "Потребность из сообщения встречается и в вопросе пользователя",
+      "observation": "Реклама: «Подарочный набор 250 000 сум. Состав и доставка завтра до заказа». В публичной выборке комментарий: «Можно ли выбрать состав и успеть к пятнице?». Посадочная повторяет обещание в заголовке.",
+      "interpretation": "Это согласуется с потребностью «Успеть с подходящим подарком к событию». Один комментарий не устанавливает распространённость проблемы.",
+      "business_meaning": "Сравнить способы объяснить состав, цену и срок до заказа. Учитывать ограничение: Доставка только в одном городе; персональная сборка не подтверждена",
+      "evidence_ids": [
+        "ev-39638f7de58140289905",
+        "ev-4c0b1d15de1a4db68928",
+        "ev-9fc7b849609b4254972b",
+        "ev-54adefdff0b249a9ae2e",
+        "ev-c020810ba1154b8691d1",
+        "ev-8f03ba8f25674a61bddf"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-39638f7de58140289905",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Подарочный набор 250 000 сум. Состав и доставка завтра до заказа"
+        },
+        {
+          "evidence_id": "ev-4c0b1d15de1a4db68928",
+          "pointer": "/data/comments/0/text",
+          "quote": "Можно ли выбрать состав и успеть к пятнице?"
+        },
+        {
+          "evidence_id": "ev-9fc7b849609b4254972b",
+          "quote": "Подарочный набор 250 000 сум. Состав и доставка завтра до заказа"
+        }
+      ],
+      "confidence": "medium",
+      "unknowns": [
+        "Распространённость потребности и влияние на конверсию неизвестны"
+      ],
+      "ad_ids": [
+        "21001"
+      ],
+      "landing_match": {
+        "ad_id": "21001",
+        "country": "UZ",
+        "landing_evidence_id": "ev-9fc7b849609b4254972b"
+      }
+    }
+  ],
+  "creative_reviews": [
+    {
+      "competitor": "fixture",
+      "asset_id": "21001 + SYNTHCAR + SYNTHVIDEO",
+      "confidence": "medium",
+      "unknowns": [
+        "Фактический таргетинг, продажи и прибыльность неизвестны",
+        "Весь ролик не просмотрен, речь не исследована",
+        "Визуально рассмотрены Instagram-карусель и кадры Reels; файлы изображений Meta Ads отдельно не просмотрены"
+      ],
+      "evidence_ids": [
+        "ev-39638f7de58140289905",
+        "ev-4c0b1d15de1a4db68928",
+        "ev-9fc7b849609b4254972b",
+        "ev-54adefdff0b249a9ae2e",
+        "ev-c020810ba1154b8691d1",
+        "ev-8f03ba8f25674a61bddf"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-39638f7de58140289905",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Подарочный набор 250 000 сум. Состав и доставка завтра до заказа"
+        },
+        {
+          "evidence_id": "ev-4c0b1d15de1a4db68928",
+          "pointer": "/data/comments/0/text",
+          "quote": "Можно ли выбрать состав и успеть к пятнице?"
+        },
+        {
+          "evidence_id": "ev-9fc7b849609b4254972b",
+          "quote": "Подарочный набор 250 000 сум. Состав и доставка завтра до заказа"
+        },
+        {
+          "kind": "visual",
+          "request_key": "cd517d6d217af08faaebcce84684c5ad82bd7484a948e2bd053d9584e619d5d7",
+          "evidence_id": "ev-54adefdff0b249a9ae2e",
+          "detail": "На синем фоне белая скруглённая рамка. Крупный заголовок WHAT IS INCLUDED, ниже Choose a clear offer. Это видимый текст учебного слайда, не доказательство реальной комплектации.",
+          "view_scope": "image"
+        },
+        {
+          "kind": "visual",
+          "request_key": "8b804a27136856aa1e04553cce2646be2791ba0a77cba6ab95a4397e6cd70136",
+          "evidence_id": "ev-c020810ba1154b8691d1",
+          "detail": "На коричневом фоне белая скруглённая рамка. Заголовок DELIVERY AND CONDITIONS, ниже Ask before ordering. Слайд отделяет условия от состава; конкретного срока доставки на нём нет.",
+          "view_scope": "image"
+        },
+        {
+          "kind": "visual",
+          "request_key": "18d83b22930a7e1355871b3d04394872c330881f6d3655049a129a57230e481b",
+          "evidence_id": "ev-8f03ba8f25674a61bddf",
+          "detail": "Выбранный кадр: фиолетовый фон, светлая скруглённая рамка, заголовок ASK BEFORE ORDERING и подзаголовок Check terms and next step. Полный видеоряд и звук не оценивались.",
+          "view_scope": "sampled_frames"
+        }
+      ],
+      "audience_status": "interpretation",
+      "awareness_levels": [
+        "solution_aware",
+        "product_aware"
+      ],
+      "business_fit": "Сравнить способы объяснить состав, цену и срок до заказа. Доставка только в одном городе; персональная сборка не подтверждена",
+      "dimensions": {
+        "message": "Подарочный набор 250 000 сум. Состав и доставка завтра до заказа",
+        "product": "Наборы от 250 000 сум, доставка на следующий день в городе",
+        "hook": "В первых выбранных кадрах: ASK BEFORE ORDERING. Первые секунды непрерывно не просматривались.",
+        "segment": "Покупатель с конкретным получателем и датой",
+        "need": "Успеть с подходящим подарком к событию",
+        "offer": "Коммерческое обещание конкурента из цитаты; выполнение заказом не проверялось",
+        "price": "250 000 сум в учебной рекламе",
+        "format": "IMAGE, VIDEO и один DPA с двумя карточками; Instagram-карусель из двух изображений",
+        "cta": "Подробнее; уточнение условий до заказа",
+        "trust": "Конкретное обещание в тексте; внешняя проверка качества не проводилась",
+        "next_step": "Посадочная открыта локальным браузером; форму не отправляли",
+        "landing": "Ключевое сообщение рекламы повторено в заголовке посадочной",
+        "barrier": "Наличие формы/контакта наблюдаемо; влияние на конверсию неизвестно"
+      },
+      "landing_match": {
+        "ad_id": "21001",
+        "country": "UZ",
+        "landing_evidence_id": "ev-9fc7b849609b4254972b"
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "competitor": "fixture",
+      "criterion": "Как объясняется предложение до контакта",
+      "observation": "Подарочный набор 250 000 сум. Состав и доставка завтра до заказа",
+      "business_meaning": "Прямое сравнение условий в нашем GEO",
+      "confidence": "medium",
+      "unknowns": [
+        "Эффективность подхода неизвестна"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-39638f7de58140289905",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Подарочный набор 250 000 сум. Состав и доставка завтра до заказа"
+        }
+      ],
+      "evidence_ids": [
+        "ev-39638f7de58140289905"
+      ]
+    },
+    {
+      "competitor": "indirect",
+      "criterion": "Как объясняется предложение до контакта",
+      "observation": "Конструктор подарка от 220 000 сум",
+      "business_meaning": "Альтернативный способ закрыть потребность",
+      "confidence": "medium",
+      "unknowns": [
+        "Эффективность подхода неизвестна"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-1337dd5b439245769c98",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Конструктор подарка от 220 000 сум"
+        }
+      ],
+      "evidence_ids": [
+        "ev-1337dd5b439245769c98"
+      ]
+    },
+    {
+      "competitor": "foreign",
+      "criterion": "Как объясняется предложение до контакта",
+      "observation": "Gift box with scheduled delivery",
+      "business_meaning": "Идея структуры сообщения; цены и модель покупки другого рынка не переносим",
+      "confidence": "medium",
+      "unknowns": [
+        "Эффективность подхода неизвестна"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-4e3e99ffde4942538fa1",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Gift box with scheduled delivery"
+        }
+      ],
+      "evidence_ids": [
+        "ev-4e3e99ffde4942538fa1"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "competitor": "fixture",
+      "title": "Уточнить собственные условия до обращения",
+      "priority": 1,
+      "why_for_business": "Сравнить способы объяснить состав, цену и срок до заказа",
+      "test": "Маркетолог может отдельно проверить ясность собственного предложения; внедрение не выполнялось",
+      "evidence_ids": [
+        "ev-39638f7de58140289905",
+        "ev-4c0b1d15de1a4db68928"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-39638f7de58140289905",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Подарочный набор 250 000 сум. Состав и доставка завтра до заказа"
+        },
+        {
+          "evidence_id": "ev-4c0b1d15de1a4db68928",
+          "pointer": "/data/comments/0/text",
+          "quote": "Можно ли выбрать состав и успеть к пятнице?"
+        }
+      ],
+      "confidence": "low",
+      "unknowns": [
+        "Эффект проверки заранее неизвестен"
+      ]
+    }
+  ],
+  "limitations": [
+    "Все бизнесы, источники, Ad ID и комментарии вымышлены; API ответы подставлены в официальный SDK. Реальных расходов нет.",
+    "Бесплатный поиск конкурентов имитирован по учебным кандидатам, оригинальная Meta не открывалась.",
+    "Проверен сам локальный путь исполнения и защиты; это не новое live-подтверждение ScrapeCreators/TikHub.",
+    "Статус HTTP 200 и завершённый cursor не доказывают полноту реального источника.",
+    "Рассмотрены выбранные изображения и кадры. Речь, полный видеоряд и реальные потребительские действия неизвестны."
+  ]
+}

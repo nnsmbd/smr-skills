@@ -1,0 +1,97 @@
+{
+  "success": true,
+  "credits_remaining": 85,
+  "credits_charged": 1,
+  "adArchiveID": "700074",
+  "collationID": null,
+  "collationCount": null,
+  "pageID": "700075",
+  "snapshot": {
+    "branded_content": null,
+    "page_id": "700075",
+    "page_is_deleted": false,
+    "page_profile_uri": "https://media.example.org/historical-162.jpg",
+    "root_reshared_post": null,
+    "byline": null,
+    "disclaimer_label": null,
+    "page_name": "historical-fixture",
+    "page_profile_picture_url": "https://media.example.org/historical-163.jpg",
+    "event": null,
+    "caption": "Historical fictional caption",
+    "cta_text": "historical-fixture",
+    "cards": [],
+    "body": null,
+    "cta_type": "historical-fixture",
+    "display_format": "IMAGE",
+    "link_description": "historical-fixture",
+    "link_url": "https://media.example.org/historical-164.jpg",
+    "images": [
+      {
+        "image_crops": [],
+        "original_image_url": "https://media.example.org/historical-165.jpg",
+        "resized_image_url": "https://media.example.org/historical-166.jpg",
+        "watermarked_resized_image_url": "historical-fixture"
+      }
+    ],
+    "page_categories": [
+      "historical-fixture"
+    ],
+    "page_like_count": 23,
+    "title": "historical-fixture",
+    "videos": [],
+    "is_reshared": false,
+    "extra_links": [],
+    "extra_texts": [],
+    "extra_images": [],
+    "extra_videos": [],
+    "country_iso_code": null,
+    "brazil_tax_id": null,
+    "additional_info": null,
+    "ec_certificates": [],
+    "final_url": null
+  },
+  "isActive": true,
+  "hasUserReported": false,
+  "reportCount": null,
+  "menuItems": [],
+  "stateMediaRunLabel": null,
+  "pageIsDeleted": false,
+  "pageName": "historical-fixture",
+  "impressionsWithIndex": {
+    "impressionsText": null,
+    "impressionsIndex": -1
+  },
+  "gatedType": "historical-fixture",
+  "categories": [
+    "historical-fixture"
+  ],
+  "isAAAEligible": false,
+  "containsDigitallyCreatedMedia": false,
+  "reachEstimate": null,
+  "currency": "historical-fixture",
+  "spend": null,
+  "endDate": 1793170800,
+  "publisherPlatform": [
+    "facebook",
+    "instagram"
+  ],
+  "startDate": 1792479600,
+  "containsSensitiveContent": false,
+  "totalActiveTime": null,
+  "regionalRegulationData": {
+    "finserv": {
+      "is_deemed_finserv": false,
+      "is_limited_delivery": false
+    },
+    "tw_anti_scam": {
+      "is_limited_delivery": false
+    }
+  },
+  "hideDataStatus": "historical-fixture",
+  "fevInfo": null,
+  "adid": null,
+  "url": "https://media.example.org/historical-167.jpg",
+  "startDateString": "historical-fixture",
+  "endDateString": "historical-fixture",
+  "aaa_info": null
+}

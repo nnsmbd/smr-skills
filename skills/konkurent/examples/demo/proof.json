@@ -1,0 +1,13 @@
+{
+  "fixture_only": true,
+  "preapproval_blocked": true,
+  "unique_ad_ids": 3,
+  "card_records": 2,
+  "duplicate_occurrences": 1,
+  "api_pages": 2,
+  "pagination_complete": true,
+  "simulated_credits": 2,
+  "real_paid_calls": 0,
+  "real_credits": 0,
+  "report_verified": true
+}

@@ -12,6 +12,7 @@ OUTPUT=Path(a.output).resolve()
 OUTPUT.mkdir(parents=True,exist_ok=False)
 sys.path.insert(0,str(PACKAGE/'scripts'))
 import core,browser
+from fixture_support import approved, plan as research_plan
 
 class Redirects(BaseHTTPRequestHandler):
     received=[]
@@ -59,6 +60,8 @@ try:
         config['browser']['headed']=False
         config['grants']=[{'id':'source-only','approved_by':'Local fixture owner','approved_at':core.now(),'expires_at':(dt.datetime.now(dt.timezone.utc)+dt.timedelta(hours=1)).isoformat(),'authorization_ref':'User-authorized local fixture only','actions':['browse','form_fill','register'],'targets':['127.0.0.1'],'flow_ids':[flow_id]}]
         core.write_json(core.confined(project,'config.json'),config)
+        approved(project, research_plan(config["competitors"][0]["id"], config["competitors"][0]["urls"]))
+        approved(project, research_plan('local', [base]))
         core.start_flow(project,flow_id,'local',url)
         steps=[{'action':'navigate','url':url}]
         if flow_id in ('r307','r308'):

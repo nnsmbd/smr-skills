@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "country": "UZ",
+  "status_filter": "ACTIVE",
+  "observed_at": null,
+  "reviewer": null,
+  "approximate_meta_count": null,
+  "rows": [
+    {
+      "ad_id": "replace",
+      "meta_url": "https://www.facebook.com/ads/library/?id=replace",
+      "api_present": null,
+      "original_present": null,
+      "status_match": "not_checked",
+      "start_date_match": "not_checked",
+      "body_match": "not_checked",
+      "media_match": "not_checked",
+      "original_evidence_id": null,
+      "api_evidence_id": null,
+      "note": "",
+      "original_status": null,
+      "original_start_date": null,
+      "original_body": null,
+      "media_review_evidence_id": null
+    }
+  ],
+  "id_match_definition": "matched independently confirmed control IDs / number of independently confirmed control IDs; not population recall"
+}

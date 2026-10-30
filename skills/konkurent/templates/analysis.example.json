@@ -1,0 +1,117 @@
+{
+  "schema_version": 2,
+  "coverage": [
+    {
+      "competitor": "competitor-id",
+      "module": "ads",
+      "status": "partial",
+      "detail": "Указать реальный охват/страницы/ограничение",
+      "evidence_ids": [
+        "ev-replace"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "competitor": "competitor-id",
+      "observation": "Конкретная фраза, кадр или шаг с Ad ID",
+      "interpretation": "Что это может означать; уверенность и альтернативы",
+      "business_meaning": "Значение для конкретного предложения и аудитории из брифа",
+      "evidence_ids": [
+        "ev-replace"
+      ],
+      "ad_ids": [],
+      "title": "Конкретный смысл наблюдения",
+      "confidence": "medium",
+      "unknowns": [
+        "Указать существенную неизвестность"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-replace",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Точная цитата из исходного поля"
+        }
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "competitor": "competitor-id",
+      "title": "Проверяемая гипотеза",
+      "priority": 1,
+      "why_for_business": "Связь с брифом",
+      "test": "Небольшая проверка в собственном маркетинге без обещания эффекта",
+      "evidence_ids": [
+        "ev-replace"
+      ],
+      "confidence": "medium",
+      "unknowns": [
+        "Указать существенную неизвестность"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-replace",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Точная цитата из исходного поля"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Что недоступно/не проверено; границы периода, GEO, источника"
+  ],
+  "creative_reviews": [
+    {
+      "competitor": "competitor-id",
+      "asset_id": "observed-ad-id-or-shortcode",
+      "dimensions": {
+        "message": "Наблюдаемый посыл с цитатой",
+        "segment": "Предполагаемый контекст покупки; основание и альтернатива",
+        "need": "Предполагаемая потребность",
+        "cta": "Доступный призыв, без выдуманного next step"
+      },
+      "awareness_levels": [
+        "solution_aware"
+      ],
+      "audience_status": "interpretation",
+      "business_fit": "Связь с изученным брифом и ограничениями нашего продукта",
+      "confidence": "medium",
+      "unknowns": [
+        "Таргетинг и прибыльность неизвестны"
+      ],
+      "evidence_ids": [
+        "ev-replace"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-replace",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Точная цитата из исходного поля"
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "competitor": "competitor-id",
+      "criterion": "Единый критерий для сравнения конкурентов",
+      "observation": "Фактическое наблюдение",
+      "business_meaning": "Отличие и релевантность для нас",
+      "confidence": "medium",
+      "unknowns": [
+        "Известное ограничение сравнения"
+      ],
+      "evidence_ids": [
+        "ev-replace"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-replace",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Точная цитата из исходного поля"
+        }
+      ]
+    }
+  ]
+}

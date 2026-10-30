@@ -1,0 +1,204 @@
+{
+  "schema_version": 2,
+  "id": "demo-commerce",
+  "mode": "deep",
+  "fixture_only": true,
+  "brief": {
+    "business": "Учебная лавка подарков",
+    "audience": "Покупатели подарка к определённой дате",
+    "offer": "Наборы от 250 000 сум, доставка на следующий день в городе",
+    "goal": "Сравнить способы объяснить состав, цену и срок до заказа",
+    "limitations": "Доставка только в одном городе; персональная сборка не подтверждена"
+  },
+  "geo": [
+    "UZ"
+  ],
+  "period": {
+    "label": "Учебный снимок на дату запуска"
+  },
+  "budget": {
+    "expected_credits": 4,
+    "max_credits": 6,
+    "expected_usd": "0.004",
+    "max_usd": "0.005"
+  },
+  "sources": {
+    "scrapecreators": {
+      "docs_checked_at": "2026-10-29",
+      "docs_url": "https://docs.scrapecreators.com/v1/facebook/adlibrary/company/ads/",
+      "request_credit_ceiling": 1
+    },
+    "tikhub": {
+      "docs_checked_at": "2026-10-29",
+      "docs_url": "https://github.com/TikHub/TikHub-API-Python-SDK",
+      "sdk_version": "2.2.0",
+      "max_request_usd": {
+        "profile": "0.001",
+        "posts": "0.001",
+        "reels": "0.001",
+        "details": "0.001",
+        "comments": "0.001"
+      }
+    }
+  },
+  "deliverable": "Один REPORT.md с примерами, гипотезами и границами проверки",
+  "competitors": [
+    {
+      "id": "fixture",
+      "name": "Пример commerce — прямой",
+      "type": "прямой",
+      "reason": "Совпадают продукт, контекст покупки и GEO; идентичность учебная",
+      "identity": {
+        "confidence": "confirmed",
+        "verification_ref": "synthetic-control",
+        "urls": [
+          "https://example.org/",
+          "http://127.0.0.1:63134/"
+        ],
+        "page_id": "10001",
+        "expected_handles": [
+          "fixture_shop"
+        ],
+        "queries": [
+          "Учебный конкурент"
+        ],
+        "instagram_username": "fixture_shop"
+      },
+      "targets": [
+        "127.0.0.1",
+        "example.org"
+      ],
+      "modules": {
+        "ads": {
+          "depth": "scan",
+          "sources": [
+            "scrapecreators"
+          ],
+          "max_units": 8,
+          "max_pages": 4,
+          "operations": [
+            "companies",
+            "company_ads",
+            "details"
+          ]
+        },
+        "social": {
+          "depth": "profile and selected public posts/comments",
+          "sources": [
+            "tikhub"
+          ],
+          "max_units": 12,
+          "operations": [
+            "profile",
+            "posts",
+            "reels",
+            "details",
+            "comments"
+          ],
+          "max_pages": 3,
+          "page_size": 2,
+          "max_posts": 2,
+          "max_comments": 2,
+          "comment_sort": "popular"
+        },
+        "creative": {
+          "depth": "два слайда и три кадра видео",
+          "sources": [
+            "media"
+          ],
+          "max_units": 4,
+          "media_hosts": [
+            "media.example.org"
+          ],
+          "max_bytes": 2000000,
+          "max_video_seconds": 5
+        },
+        "landing": {
+          "depth": "одна посадочная без отправки формы",
+          "sources": [
+            "browser"
+          ],
+          "max_units": 1
+        }
+      }
+    },
+    {
+      "id": "indirect",
+      "name": "Пример commerce — косвенный",
+      "type": "косвенный",
+      "reason": "Иной способ удовлетворить потребность",
+      "identity": {
+        "confidence": "confirmed",
+        "verification_ref": "synthetic-control",
+        "urls": [
+          "https://indirect.example.org/"
+        ],
+        "page_id": "10002",
+        "expected_handles": [
+          "fixture_shop"
+        ],
+        "queries": [
+          "Учебный конкурент"
+        ],
+        "instagram_username": "fixture_shop"
+      },
+      "targets": [
+        "indirect.example.org"
+      ],
+      "modules": {
+        "ads": {
+          "depth": "scan",
+          "sources": [
+            "scrapecreators"
+          ],
+          "max_units": 8,
+          "max_pages": 4,
+          "operations": [
+            "companies",
+            "company_ads",
+            "details"
+          ]
+        }
+      }
+    },
+    {
+      "id": "foreign",
+      "name": "Пример commerce — зарубежный референс",
+      "type": "зарубежный референс",
+      "reason": "Референс сообщения из другого рынка, не локальный ценовой конкурент",
+      "identity": {
+        "confidence": "confirmed",
+        "verification_ref": "synthetic-control",
+        "urls": [
+          "https://foreign.example.org/"
+        ],
+        "page_id": "10003",
+        "expected_handles": [
+          "fixture_shop"
+        ],
+        "queries": [
+          "Учебный конкурент"
+        ],
+        "instagram_username": "fixture_shop"
+      },
+      "targets": [
+        "foreign.example.org"
+      ],
+      "modules": {
+        "ads": {
+          "depth": "scan",
+          "sources": [
+            "scrapecreators"
+          ],
+          "max_units": 8,
+          "max_pages": 4,
+          "operations": [
+            "companies",
+            "company_ads",
+            "details"
+          ]
+        }
+      }
+    }
+  ]
+}

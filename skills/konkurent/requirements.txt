@@ -1,4 +1,7 @@
-# Optional browser and Telegram adapters; tested versions on 06.10.2026.
-# Core/mail/offline tests use Python stdlib.
+# Full research environment: Python 3.11+; validated with 3.12.14.
+# Core/mail/Ads remain stdlib on Python 3.10+. No live requests during installation.
 playwright==1.63.0
 Telethon==1.45.0
+tikhub==2.2.0
+Pillow==13.0.0
+# Optional system tools ffmpeg + ffprobe enable local video/frame/audio extraction.

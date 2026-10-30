@@ -62,6 +62,10 @@ def run(project, plan_path, interactive_human=False):
     flow_id = slug(plan["flow_id"])
     flow_path = confined(project, "flows/" + flow_id + ".json")
     flow = read_json(flow_path)
+    from research import action_scope, reserve
+    competitor, module, source = action_scope(project, "browse", flow["entry_url"], flow_id)
+    if not 1 <= len(plan.get("steps", [])) <= 20:
+        raise ValueError("One browser run supports 1–20 declared steps")
     if flow["state"] == "completed":
         raise ValueError("Completed flow cannot be silently replayed")
     if interactive_human and (not sys.stdin.isatty() or not config["browser"].get("headed", True)):
@@ -72,6 +76,9 @@ def run(project, plan_path, interactive_human=False):
         from playwright.sync_api import sync_playwright
     except ImportError as exc:
         raise ValueError("Install requirements in an isolated venv, then python -m playwright install chromium") from exc
+    request_key, _, fresh = reserve(project, competitor, module, source, {"flow": flow_id, "steps_digest": hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()})
+    if not fresh:
+        raise ValueError("Browser plan already attempted; inspect history before planning continuation")
     profile = confined(project, "browser-profile")
     profile.mkdir(parents=True, exist_ok=True, mode=0o700)
     lock = confined(project, "browser.lock")
@@ -90,8 +97,11 @@ def run(project, plan_path, interactive_human=False):
             active_action = ["browse"]
             denied_requests = []
             pending_navigation = []
-            allowed_hosts = {urlparse(url).hostname for competitor in config.get("competitors", []) for url in competitor.get("urls", [])}
-            allowed_hosts.update(config["browser"].get("allowed_resource_hosts", []))
+            from research import scope
+            _, approved_competitor, approved_module = scope(project, competitor, module, source)
+            allowed_hosts = {urlparse(url).hostname for url in approved_competitor["identity"]["urls"]}
+            allowed_hosts.update(approved_competitor.get("targets", []))
+            allowed_hosts.update(approved_module.get("resource_hosts", []))
             # Same dedicated context for browser restarts; no copying or CDP attachment to personal profiles.
             def validate_destination(url, method, navigation):
                     parsed = urlparse(url)
@@ -307,6 +317,8 @@ def run(project, plan_path, interactive_human=False):
                 finally:
                     context.close()
     finally:
+        from research import finish
+        finish(project, request_key, "error" if sys.exc_info()[0] else ("blocked" if read_json(flow_path)["state"] == "blocked" else "ok"), 0)
         lock.unlink(missing_ok=True)
 
 def main():

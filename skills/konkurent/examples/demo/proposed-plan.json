@@ -1,0 +1,80 @@
+{
+  "schema_version": 2,
+  "id": "fixture-study",
+  "mode": "adaptive",
+  "fixture_only": true,
+  "brief": {
+    "business": "Учебная лавка",
+    "audience": "Покупатели подарков",
+    "offer": "Подарочные наборы",
+    "goal": "Понять, как объяснять состав и доставку"
+  },
+  "geo": [
+    "UZ"
+  ],
+  "period": {
+    "label": "Учебный снимок на дату запуска"
+  },
+  "budget": {
+    "expected_credits": 2,
+    "max_credits": 3
+  },
+  "sources": {
+    "scrapecreators": {
+      "docs_checked_at": "2026-10-29",
+      "docs_url": "https://docs.scrapecreators.com/v1/facebook/adlibrary/company/ads/",
+      "request_credit_ceiling": 1
+    }
+  },
+  "deliverable": "Один REPORT.md с примерами, гипотезами и границами проверки",
+  "competitors": [
+    {
+      "id": "fixture",
+      "name": "Лавка Пример",
+      "type": "прямой",
+      "reason": "Те же подарочные наборы и локальная доставка; нужен разбор ясности предложения",
+      "identity": {
+        "confidence": "confirmed",
+        "verification_ref": "synthetic-control",
+        "urls": [
+          "https://example.org/"
+        ],
+        "page_id": "10001",
+        "expected_handles": [
+          "fixture_shop"
+        ],
+        "queries": [
+          "Учебный конкурент"
+        ]
+      },
+      "targets": [
+        "example.org",
+        "imap.example.org",
+        "127.0.0.1",
+        "@fixture"
+      ],
+      "modules": {
+        "ads": {
+          "depth": "scan",
+          "sources": [
+            "scrapecreators"
+          ],
+          "max_units": 8,
+          "max_pages": 4,
+          "operations": [
+            "companies",
+            "company_ads",
+            "details"
+          ]
+        },
+        "creative": {
+          "depth": "два характерных сообщения; медиа без загрузки",
+          "sources": [
+            "manual"
+          ],
+          "max_units": 2
+        }
+      }
+    }
+  ]
+}

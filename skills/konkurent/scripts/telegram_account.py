@@ -18,6 +18,22 @@ async def operate(args):
     api_id, api_hash = os.getenv(settings["api_id_env"]), os.getenv(settings["api_hash_env"])
     if not api_id or not api_hash:
         raise ValueError("Telegram API environment credentials are missing")
+    request_key = None
+    if args.command in {"read", "join", "message"}:
+        permission = {"read": "telegram_read", "join": "telegram_join", "message": "telegram_message"}[args.command]
+        require_permission(config, permission, args.peer, args.flow)
+        if args.peer not in settings.get("funnel_peers", []):
+            raise ValueError("Unlisted research peer")
+        from research import action_scope, reserve
+        competitor, module, source = action_scope(args.project, permission, args.peer, args.flow)
+        request = {"action": args.command, "peer": args.peer, "flow": args.flow, "limit": getattr(args, "limit", None)}
+        if args.command == "message":
+            message_path = Path(args.message_file).resolve()
+            if not message_path.is_relative_to(confined(args.project, "planned-messages")):
+                raise ValueError("Message must belong to this project's reviewed planned-messages")
+            request["message_sha256"] = hashlib.sha256(message_path.read_bytes()).hexdigest()
+        request_key, _, fresh = reserve(args.project, competitor, module, source, request)
+        if not fresh: raise ValueError("Telegram step already attempted; inspect local receipt")
     try:
         from telethon import TelegramClient
         from telethon.tl.functions.channels import JoinChannelRequest
@@ -57,7 +73,7 @@ async def operate(args):
             report = Path(args.report).resolve()
             accepted = verify_report(args.project, report)
             # One document preserves a long, evidenced implementation plan without truncated text.
-            sent = await client.send_file(peer, str(report), caption="Конкурентная разведка: 3 идеи с доказательствами и планами внедрения")
+            sent = await client.send_file(peer, str(report), caption="Конкурентная разведка: результаты и доказательства")
             receipt = {"type": "report_telegram", "message_id": sent.id, "report_sha256": accepted["sha256"], "provider_accepted": True, "recipient_read": "unverified", "at": now()}
             append_event(args.project, receipt)
             return receipt
@@ -92,6 +108,8 @@ async def operate(args):
                 record = evidence(args.project, message.message, "text", source, "Authorized dedicated Telegram funnel; public/private visibility must be described")
                 messages.append({"message_id": message.id, "date": message.date.isoformat(), "evidence_id": record["id"]})
             result = {"messages": messages, "attachments_downloaded": False}
+        from research import finish
+        finish(args.project, request_key, "ok")
         append_event(args.project, {"type": "telegram_" + args.command, "flow_id": args.flow, **result})
         return result
     finally:
