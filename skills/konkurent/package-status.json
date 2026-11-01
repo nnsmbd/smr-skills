@@ -1,6 +1,6 @@
 {
   "name": "konkurent",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "purpose": "Adaptive evidence-backed competitor research for performance marketers",
   "recipient_values_in_template": false,
   "author_personal_data_in_package": false,
@@ -29,7 +29,9 @@
     "skill_validator": "passed",
     "fixture_only": true,
     "test_environment": "Full isolated environment; includes official SDK, Pillow and local ffmpeg",
-    "functional_tests": 98
+    "functional_tests": 130,
+    "staged_and_field_regression_tests": 21,
+    "gate_mutation_checks": "5 of 5 detected (checkpoint block, stage order, observed-with-errors, pattern anchors, completeness)"
   },
   "controlled_browser_fixture": {
     "passed": true,
@@ -135,21 +137,32 @@
     "usd_decimal_cumulative_budget": true,
     "raw_and_metric_provenance": true,
     "bounded_pagination_and_selected_item_limits": true,
-    "cloudflare_bypass": false
+    "cloudflare_bypass": false,
+    "posts_route": "instagram_v2.fetch_user_posts (pagination_token)",
+    "comments_route": "instagram_v2.fetch_post_comments (code_or_url, pagination_token)",
+    "reels_cursor": "paging_info",
+    "collab_posts_indexed": true,
+    "period_bounded_listing": true,
+    "play_count_and_ig_play_count_kept": true,
+    "max_comments_per_post": true,
+    "errors_reported_with_http_status": true
   },
   "installed_user_copy_note": "Not modified in this final implementation task; previous copy is not this local candidate.",
   "media_verification": {
     "fixture_only": true,
     "actual_png_decode": true,
     "actual_mp4_full_stream_decode": true,
-    "sampled_frames": 3,
+    "sampled_frames": "3 by default; creative.max_frames up to 60, ≥2 s apart",
     "agent_opened_selected_local_images_frames": true,
     "full_video_visually_reviewed": false,
     "actual_wav_extraction": true,
     "audio_transcribed_or_listened": false,
     "external_vision_provider": false,
     "corrupt_image_metadata_only": true,
-    "all_selected_carousel_images_required": true
+    "all_selected_carousel_images_required": true,
+    "contact_sheet": true,
+    "local_asr": "optional whisper.cpp, explicit language, asr_approximate; no paid ASR",
+    "expired_cdn_link_refused_before_reservation": true
   },
   "analysis": {
     "source_bound_exact_quotes": true,
@@ -215,5 +228,45 @@
     "publication_receipt": "GitHub commit and pull request records",
     "implementation_test_snapshot_date": "2026-10-29",
     "live_api_verification_added": false
+  },
+  "staged_research": {
+    "implemented": true,
+    "stages": [
+      "plan",
+      "own brand & audience",
+      "competitor selection",
+      "Meta Ads",
+      "Instagram & consumers",
+      "comparison & final report"
+    ],
+    "one_study_id_per_brand": true,
+    "checkpoint_blocks_requests_until_owner_decision": true,
+    "no_stage_skipping_without_recorded_reason": true,
+    "stage_collect_and_operations_enforced_before_network": true,
+    "stage_report_includes_ledger_errors": true
+  },
+  "final_report_v3": {
+    "finding_scheme": "fact → source → interpretation → alternative → business meaning → confidence",
+    "kinds": [
+      "pattern",
+      "observation",
+      "opportunity",
+      "own_problem"
+    ],
+    "hypotheses_separate": true,
+    "pattern_needs_two_anchors_and_frequency": true,
+    "consumer_signal_needs_comment_or_review": true,
+    "tag_only_comments_rejected": true,
+    "absence_needs_complete_error_free_collection": true,
+    "observed_coverage_rejected_when_requests_failed": true,
+    "sample_accounting_checked_against_collected": true,
+    "required_blocks_derived_from_collected_data": true,
+    "research_complete_only_at_stage_6_with_all_blocks_verified": true,
+    "legacy_multi_study_synthesis_kept": true
+  },
+  "field_validation": {
+    "source": "first real staged FMCG study (2026-10/11), private data not bundled; anonymized synthetic shapes in tests",
+    "legacy_synthesis_rerendered_on_real_project": "passed (read-only; output outside the project)",
+    "new_check_found_real_gap": "observed coverage with failed TikHub requests now rejected"
   }
 }

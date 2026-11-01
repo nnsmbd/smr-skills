@@ -10,7 +10,13 @@ import research
 
 AWARENESS = {"unaware", "problem_aware", "solution_aware", "product_aware", "most_aware"}
 CONFIDENCE = {"high", "medium", "low"}
-DIMENSIONS = {"message", "product", "hook", "segment", "need", "awareness", "offer", "price", "format", "cta", "trust", "next_step", "positioning", "landing", "barrier"}
+DIMENSIONS = {"message", "product", "hook", "segment", "need", "awareness", "offer", "price", "format", "cta", "trust", "next_step", "positioning", "landing", "barrier",
+              "scenario", "product_moment", "sensory", "speech", "on_screen_text", "emotion", "comments"}
+# schema_version 3: one evidence-checked final report per staged study.
+KINDS = {"pattern": "Подтверждённые паттерны", "observation": "Наблюдения", "opportunity": "Возможности", "own_problem": "Проблемы нашего бренда"}
+BLOCKS = {"own": "Наш бренд", "audience": "Аудитория и сегменты", "competitors": "Конкуренты и соответствие продукту", "ads": "Meta Ads", "landing": "Посадочные и путь покупки",
+          "instagram": "Instagram", "video": "Видео", "consumers": "Потребительские сигналы", "comparison": "Сравнение"}
+UNITS = {"ads", "posts", "videos", "creatives", "comments"}
 
 
 def pointer(value, path):
@@ -60,9 +66,18 @@ def check_anchor(project, competitor, anchor):
         row = research.ledger(project)["requests"][key]
         if row["competitor"] != competitor: raise ValueError("Visual belongs to another competitor")
         saved = media.verified_review(project, key)
-        if eid not in saved["evidence_ids"]: raise ValueError("Visual evidence was not reviewed")
+        if eid not in saved["covered_evidence_ids"]: raise ValueError("Visual evidence was not reviewed")
         if not anchor.get("detail"): raise ValueError("Specify actual visible element/frame")
         if saved["view_scope"] == "sampled_frames" and anchor.get("view_scope") != "sampled_frames": raise ValueError("Frames are not proof of full-video viewing")
+        return verify_evidence(project, eid)
+    if anchor.get("kind") == "transcript":
+        import media
+        row = research.ledger(project)["requests"][anchor["request_key"]]
+        if row["competitor"] != competitor: raise ValueError("Transcript belongs to another competitor")
+        saved = media.verified_transcript(project, anchor["request_key"])
+        if saved["evidence_id"] != eid: raise ValueError("Quote the transcript saved for this media file")
+        text = confined(project, verify_evidence(project, eid)["path"]).read_text(encoding="utf-8")
+        if not anchor.get("quote") or anchor["quote"] not in text: raise ValueError("Exact quote missing from the transcript")
         return verify_evidence(project, eid)
     if eid not in bound_evidence(project, competitor): raise ValueError("Evidence is not bound to this competitor and study")
     ref = verify_evidence(project, eid)
@@ -126,10 +141,102 @@ def check_owner(project, competitor, evidence_id):
         raise ValueError("Evidence was collected for another competitor or study: " + evidence_id)
 
 
+def evidence_operation(project, evidence_id):
+    """Which collection produced this evidence: an API operation, media, manual page or browser flow."""
+    for row in research.ledger(project)["requests"].values():
+        inspection = row.get("inspection") or {}
+        if evidence_id in {row.get("evidence_id"), inspection.get("image_evidence_id"), inspection.get("sheet_evidence_id"), *row.get("evidence_ids", []), *inspection.get("frame_evidence_ids", [])}:
+            return row["request"].get("operation") or row["source"]
+    return "flow"
+
+
+def anchor_identity(anchor):
+    return (anchor.get("request_key") or anchor["evidence_id"], anchor.get("pointer", ""), anchor.get("detail", ""))
+
+
+def check_absence(project, competitor, absence):
+    """«No ads» is a finding only after a complete, error-free collection for that GEO."""
+    import ads
+    record = research.current(project)
+    if absence.get("module") != "ads" or absence.get("country") not in record["plan"]["geo"]: raise ValueError("Absence claims are supported for Ads in an approved GEO")
+    path = confined(project, f"research/ads/{record['plan']['id']}-{competitor}-{absence['country']}.json")
+    if not path.is_file(): raise ValueError("No collection for this GEO: absence is unknown, not observed")
+    data = ads.verify_summary(project, read_json(path))
+    failed = [r for r in research.ledger(project)["requests"].values() if r["study"] == record["plan"]["id"] and r["competitor"] == competitor and r["module"] == "ads" and r["status"] != "ok"]
+    if data["unique_ads"] != 0 or not data["pagination_complete"] or failed:
+        raise ValueError("Absence needs zero ads, complete pagination and no failed Ads requests")
+
+
+def check_v3_finding(project, analysis, item, roles):
+    if item.get("kind") not in KINDS or item.get("block") not in BLOCKS:
+        raise ValueError("v3 finding needs kind (pattern/observation/opportunity/own_problem) and block")
+    if any(not item.get(k) for k in ("title", "observation", "interpretation", "alternative", "business_meaning")):
+        raise ValueError("v3 finding: fact → source → interpretation → alternative → business meaning → confidence")
+    if item["kind"] == "own_problem" and roles.get(item["competitor"]) != "own": raise ValueError("own_problem is about our own brand")
+    anchors = item["anchors"]
+    if item["kind"] == "pattern":
+        sample = item.get("sample") or {}
+        if len({anchor_identity(a) for a in anchors}) < 2: raise ValueError("A pattern needs at least two distinct anchored examples")
+        if not all(isinstance(sample.get(k), int) and not isinstance(sample.get(k), bool) for k in ("matched", "of")) or not sample.get("unit") or not 2 <= sample["matched"] <= sample["of"]:
+            raise ValueError("A pattern states how often it occurs: sample.matched of sample.of units")
+    if item["block"] == "consumers":
+        import instagram
+        voices = [a for a in anchors if evidence_operation(project, a["evidence_id"]) in {"comments", "manual", "flow"}]
+        if not voices: raise ValueError("A consumer signal must cite comments or reviews, not brand content")
+        if all(evidence_operation(project, a["evidence_id"]) == "comments" and instagram.comment_signal(a.get("quote", "")) != "text" for a in voices):
+            raise ValueError("Tag-only or emoji-only comments are not consumer signals")
+    if item["block"] == "video" and not any(a.get("kind") in {"visual", "transcript"} for a in anchors):
+        raise ValueError("A video finding cites reviewed frames or a transcript")
+    if item.get("absence"): check_absence(project, item["competitor"], item["absence"])
+
+
+def check_samples(project, analysis):
+    """Every collected source states population, selection, what was reviewed and how it was chosen."""
+    import instagram, media, ads
+    record = research.current(project)
+    plan = record["plan"]
+    rows = [r for r in research.ledger(project)["requests"].values() if r["study"] == plan["id"] and r["status"] == "ok"]
+    samples = {(s.get("competitor"), s.get("unit")): s for s in analysis.get("samples", [])}
+    collected = {}
+    for c in plan["competitors"]:
+        mine = [r for r in rows if r["competitor"] == c["id"]]
+        if any(r["module"] == "ads" for r in mine):
+            files = [confined(project, f"research/ads/{plan['id']}-{c['id']}-{g}.json") for g in plan["geo"]]
+            collected[(c["id"], "ads")] = sum(ads.verify_summary(project, read_json(f))["unique_ads"] for f in files if f.is_file())
+        if any(r["source"] == "tikhub" for r in mine):
+            index = instagram.summary(project, c["id"])
+            collected[(c["id"], "posts")] = len(index["posts"])
+            if index["comments"]: collected[(c["id"], "comments")] = len(index["comments"])
+        reviews = videos = 0
+        for key, r in research.ledger(project)["requests"].items():
+            if r["study"] != plan["id"] or r["competitor"] != c["id"] or r["source"] != "media" or r["status"] != "ok": continue
+            try: media.verified_review(project, key)
+            except (ValueError, KeyError, OSError): continue
+            reviews += 1; videos += r.get("inspection", {}).get("kind") == "video"
+        if reviews: collected[(c["id"], "creatives")] = reviews
+        if videos: collected[(c["id"], "videos")] = videos
+    for (cid, unit) in collected:
+        # Reviewed videos are a subset of creatives; one of the two descriptions is enough.
+        if unit == "creatives" and (cid, "videos") in samples: continue
+        if unit == "videos" and (cid, "creatives") in samples: continue
+        if (cid, unit) not in samples: raise ValueError(f"Describe the {unit} sample for {cid}: population, selected, reviewed, method, strata")
+    for (cid, unit), sample in samples.items():
+        if unit not in UNITS or not sample.get("method") or not sample.get("strata"): raise ValueError("Sample needs a unit, selection method and strata")
+        values = [sample.get(k) for k in ("population", "selected", "reviewed")]
+        if not all(isinstance(v, int) and not isinstance(v, bool) and v >= 0 for v in values) or not values[2] <= values[1] <= values[0]:
+            raise ValueError("Sample counts: reviewed ≤ selected ≤ population")
+        have = collected.get((cid, unit), 0)
+        if unit in {"ads", "posts", "comments"} and sample["selected"] > have: raise ValueError(f"{cid}: {sample['selected']} {unit} selected but only {have} collected")
+        if unit in {"videos", "creatives"} and sample["reviewed"] > have: raise ValueError(f"{cid}: {sample['reviewed']} {unit} reviewed but only {have} verified media reviews")
+        sample["collected_by_tool"] = have
+    return collected
+
+
 def validate(project, analysis):
     refs = {}
     # Rich analysis is optional for legacy dossier imports, explicit in new research templates.
-    strict = analysis.get("schema_version") == 2
+    strict = analysis.get("schema_version") in (2, 3)
+    v3 = analysis.get("schema_version") == 3
     claims = list(analysis.get("creative_reviews", [])) + list(analysis.get("comparisons", []))
     if strict: claims += analysis.get("findings", []) + analysis.get("hypotheses", [])
     for claim in claims:
@@ -144,8 +251,13 @@ def validate(project, analysis):
             if not set(a["evidence_id"] for a in claim["anchors"]) <= set(claim.get("evidence_ids", [])):
                 raise ValueError("Anchor IDs must appear in the claim evidence list")
             if claim.get("landing_match"): check_landing_match(project,cid,claim["landing_match"])
-            if claim.get("actual_targeting") or claim.get("performance_verified"):
-                raise ValueError("Public research does not establish targeting/performance")
+            if claim.get("actual_targeting") or claim.get("performance_verified") or claim.get("sales_verified"):
+                raise ValueError("Public research does not establish targeting, performance or sales")
+    if v3:
+        for item in analysis.get("findings", []):
+            with claim_scope(project, analysis, item):
+                check_v3_finding(project, analysis, item, {c["id"]: c.get("role") for c in research.current(project)["plan"]["competitors"]})
+        if not analysis.get("studies"): check_samples(project, analysis)
     for item in analysis.get("creative_reviews", []):
         if not item.get("asset_id") or not item.get("dimensions") or not item.get("business_fit"):
             raise ValueError("Creative review needs asset, dimensions and own-business fit")
@@ -239,6 +351,7 @@ def main():
         else: result = {"validated_evidence": len(validate(args.project, read_json(args.file)))}
         print(json.dumps(result)); return 0
     except (ValueError, KeyError, OSError, StopIteration) as exc:
-        print(json.dumps({"stopped": True, "error_type": type(exc).__name__, "detail": "Check source bindings, exact anchors and review scope"})); return 1
+        # The failing check is named so the agent fixes the claim instead of guessing.
+        print(json.dumps({"stopped": True, "error_type": type(exc).__name__, "detail": "Check source bindings, exact anchors and review scope: " + str(exc)[:300]}, ensure_ascii=False)); return 1
 
 if __name__ == "__main__": raise SystemExit(main())

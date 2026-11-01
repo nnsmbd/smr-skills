@@ -9,6 +9,13 @@ python3 scripts/research.py --project <проект> propose --file <план.js
 python3 scripts/research.py --project <проект> status
 ```
 
+Поэтапное исследование ([research-process.md](research-process.md)): после работы этапа закрой его отчётом и остановись. Затем запиши решение владельца по хешу показанного отчёта:
+
+```bash
+python3 scripts/research.py --project <проект> checkpoint --summary <отчёт-этапа.md>
+python3 scripts/research.py --project <проект> accept-stage --stage <N> --digest <хеш-отчёта> --actor <владелец> --authorization-ref <сообщение-владельца>
+```
+
 Покажи PROPOSAL пользователю и дождись решения. Только затем запиши его реальные имя и источник сообщения, версию и digest показанного плана:
 
 ```bash
@@ -44,6 +51,12 @@ python3 scripts/research.py --project <проект> authorize --competitor <id>
 
 ```bash
 python3 scripts/research.py --project <проект> complete --request-key <ключ> --evidence <ev-id>
+```
+
+Локальная приблизительная расшифровка извлечённого звука (whisper.cpp, язык обязателен):
+
+```bash
+python3 scripts/media.py transcribe --project <проект> --request-key <ключ-медиа> --language uz --model <путь-к-ggml-модели>
 ```
 
 Медиа требует creative/media scope и точный media_hosts. authorize резервирует одно адресное ручное наблюдение, не разрешает платные API или внешние действия.

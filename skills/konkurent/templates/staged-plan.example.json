@@ -1,0 +1,119 @@
+{
+  "schema_version": 2,
+  "id": "brand-2026-11",
+  "mode": "adaptive",
+  "fixture_only": false,
+  "brief": {
+    "business": "",
+    "audience": "",
+    "offer": "",
+    "goal": ""
+  },
+  "geo": [
+    "UZ"
+  ],
+  "period": {
+    "label": "Instagram: публикации за 6 месяцев; реклама — активная на дату сбора",
+    "start_date": "YYYY-MM-DD",
+    "end_date": "YYYY-MM-DD"
+  },
+  "budget": {
+    "expected_credits": 0,
+    "max_credits": 0,
+    "expected_usd": "0",
+    "max_usd": "0"
+  },
+  "sources": {
+    "tikhub": {
+      "docs_checked_at": "YYYY-MM-DD",
+      "docs_url": "https://docs.tikhub.io/",
+      "sdk_version": "2.2.0",
+      "max_request_usd": {
+        "profile": "0.002",
+        "posts": "0.002",
+        "comments": "0.002"
+      }
+    }
+  },
+  "deliverable": "Отчёт этапа 2 и остановка; итог исследования — один REPORT.md на этапе 6",
+  "stage": {
+    "number": 2,
+    "collect": [
+      "social",
+      "ads"
+    ]
+  },
+  "roadmap": [
+    {
+      "stage": 3,
+      "intent": "подтвердить 4–8 конкурентов и 2–4 зарубежных ориентира: профиль, Page ID, сайт",
+      "expected": "профили по 0.002 USD"
+    },
+    {
+      "stage": 4,
+      "intent": "Meta Ads ключевых и второстепенных конкурентов, полная пагинация по GEO",
+      "expected": "по 1 кредиту за страницу"
+    },
+    {
+      "stage": 5,
+      "intent": "Instagram за период, 20–35 видео ключевых видео-аккаунтов, комментарии к разным публикациям",
+      "expected": "уточнится после этапа 3"
+    },
+    {
+      "stage": 6,
+      "intent": "сравнение и итоговый REPORT.md без нового сбора",
+      "expected": "0"
+    }
+  ],
+  "competitors": [
+    {
+      "id": "own-brand",
+      "name": "Наш бренд",
+      "type": "наш бренд",
+      "role": "own",
+      "reason": "Исходная точка сравнения",
+      "identity": {
+        "confidence": "confirmed",
+        "verification_ref": "ссылка владельца",
+        "urls": [
+          "https://example.org/"
+        ],
+        "instagram_username": "replace_with_handle",
+        "page_id": "0"
+      },
+      "targets": [],
+      "modules": {
+        "social": {
+          "depth": "все публикации периода; комментарии к разным типам публикаций",
+          "sources": [
+            "tikhub"
+          ],
+          "max_units": 30,
+          "operations": [
+            "profile",
+            "posts",
+            "comments"
+          ],
+          "max_pages": 20,
+          "page_size": 12,
+          "max_posts": 300,
+          "max_comments": 200,
+          "max_comments_per_post": 20,
+          "comment_sort": "popular"
+        },
+        "ads": {
+          "depth": "вся активная выдача по GEO",
+          "sources": [
+            "scrapecreators"
+          ],
+          "max_units": 6,
+          "max_pages": 5,
+          "operations": [
+            "company_ads"
+          ]
+        }
+      }
+    }
+  ],
+  "_note_for_stage_3": "С этапа 3 добавь конкурентов: role direct/indirect/foreign и relevance {priority key/secondary/reference, why, product_fit}. Не меняй id исследования."
+}

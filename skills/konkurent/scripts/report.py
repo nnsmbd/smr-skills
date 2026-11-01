@@ -83,6 +83,19 @@ def build(project, analysis):
             for eid in item.get("evidence_ids", []):
                 refs[eid] = verify_evidence(project, eid)
                 grounding.check_owner(project, item["competitor"], eid)
+            study = research.current(project)["plan"]["id"]
+            failed = [r for r in research.ledger(project)["requests"].values() if r["study"] == study and r["competitor"] == item["competitor"] and r["module"] == item["module"] and r["status"] != "ok"]
+            # An API error is a coverage gap: it cannot be reported as a fully observed source.
+            if failed and item["status"] == "observed":
+                raise ValueError(f"{item['competitor']}/{item['module']}: {len(failed)} failed requests; mark coverage partial and name the gap")
+    import instagram
+    for item in findings:
+        with scoped(project, analysis, item):
+            codes = set(instagram.summary(project, item["competitor"])["posts"]) if item.get("post_codes") else set()
+            if set(item.get("post_codes", [])) - codes: raise ValueError("Example post codes must be collected posts of this competitor")
+    v3 = analysis.get("schema_version") == 3
+    from report_sections import completeness, findings_v3, stage_history, profiles, samples_table
+    status = completeness(project, analysis, records, synthesis) if v3 else None
     report_id = analysis["synthesis_id"] if synthesis else plan["id"]
     root = confined(project, "reports/" + report_id)
     path = root / "REPORT.md"
@@ -92,9 +105,12 @@ def build(project, analysis):
         lines = ["# Конкурентное исследование: " + plan["brief"]["business"], "", "Дата подготовки: " + now(), ""]
     if plan.get("fixture_only"):
         lines += ["**Учебный пример. Все компании, объявления и наблюдения фиктивны. Реальных запросов и расходов API нет.**", ""]
+    if status:
+        lines += ["**Статус: " + ("полное исследование — все обязательные блоки подтверждены доказательствами.**" if status["complete"] else "частичное исследование.** " + "; ".join(status["reasons"]) + "."), ""]
     lines += ["## Главное", ""]
-    for item in findings[:4]:
-        lines.append(f"- {names[item['competitor']]}: {item['observation']} Для нашего бизнеса: {item['business_meaning']} [{', '.join(item['evidence_ids'])}]")
+    for item in (sorted(findings, key=lambda f: list(grounding.KINDS).index(f["kind"])) if v3 else findings)[:8 if v3 else 4]:
+        prefix = f"**{item['title']}** ({names[item['competitor']]}, {grounding.KINDS[item['kind']].lower()})" if v3 else names[item['competitor']]
+        lines.append(f"- {prefix}: {item['observation']} Для нашего бизнеса: {item['business_meaning']} [{', '.join(item['evidence_ids'])}]")
     if not findings: lines.append(analysis["no_findings_reason"])
     lines += ["", "## Что и зачем исследовали", "", f"Бизнес: {plan['brief']['business']}. Предложение: {plan['brief']['offer']}. Аудитория: {plan['brief']['audience']}.", f"Цель: {plan['brief']['goal']}"]
     for version, record in records.items():
@@ -104,6 +120,11 @@ def build(project, analysis):
         lines += [f"GEO: {', '.join(p['geo'])}. Период: {p['period']['label']}. Режим: {mode_labels[p['mode']]}.", f"Утверждённый план: версия {version}; результат: {p['deliverable']}", ""]
         for c in p["competitors"]:
             lines.append(f"- **{c['name']}** — {c['type']}; {c['reason']}. Подтверждение: {confidence_labels.get(c['identity']['confidence'], c['identity']['confidence'])}. Страницы: {', '.join(c['identity']['urls'])}.")
+    if v3:
+        lines += stage_history(project, plan)
+        lines += profiles(plan)
+        lines += samples_table(analysis, names)
+        lines += status["table"]
     lines += ["", "## Охват и ограничения сбора", "", "| Конкурент | Направление | Состояние | Что проверено |", "|---|---|---|---|"]
     status_labels = {"observed": "проверено в указанной выборке", "partial": "частично", "unavailable": "недоступно", "not_checked": "не проверено"}
     for item in coverage:
@@ -118,7 +139,7 @@ def build(project, analysis):
                 if "ads" not in c["modules"] or not ads_path.is_file(): continue
                 ads = read_json(ads_path)
                 # Numbers are computed by collection code, not inferred from copy or card count.
-                lines += ["", f"**{c['name']}, {country}:** {ads['unique_ads']} уникальных Ad ID; получено страниц: {len(ads['page_requests'])}; повторы: {ads['duplicate_occurrences']}. Пагинация: {'завершена в API' if ads['pagination_complete'] else 'не завершена'}. Числа API по страницам: {ads['api_counts_by_page']}. Полнота относительно оригинальной Meta: {'не установлена' if ads['coverage_vs_original_meta'] == 'unverified' else ads['coverage_vs_original_meta']}."]
+                lines += ["", f"**{c['name']}, {country}:** {ads['unique_ads']} уникальных Ad ID; получено страниц: {len(ads['page_requests'])}; повторы: {ads['duplicate_occurrences']}. Пагинация: {'завершена в API' if ads['pagination_complete'] else 'не завершена' + (' — ' + ads['stop_reason'] if ads.get('stop_reason') else '')}. Числа API по страницам: {ads['api_counts_by_page']}. Полнота относительно оригинальной Meta: {'не установлена' if ads['coverage_vs_original_meta'] == 'unverified' else ads['coverage_vs_original_meta']}."]
                 quality_path = ads_path.with_suffix(".quality.json")
                 if quality_path.is_file():
                     quality = read_json(quality_path)
@@ -139,8 +160,9 @@ def build(project, analysis):
             lines += sections(project, part, refs, include_business=index == 0)
     if analysis.get("schema_version") != 2:
         lines += ["Импорт прежнего формата: точные якоря цитат/кадров в этой версии анализа не проверялись. Доказательства проверены по SHA256.", ""]
-    lines += ["", "## Наблюдения и значение для бизнеса", ""]
-    for item in findings:
+    if v3: lines += findings_v3(findings, names)
+    lines += ["", "## Наблюдения и значение для бизнеса", ""] if not v3 else []
+    for item in ([] if v3 else findings):
         lines += [f"### {item.get('title', names[item['competitor']])}", "", "Наблюдение: " + item["observation"], "", "Интерпретация: " + item["interpretation"], "", "Значение для нашего бизнеса: " + item["business_meaning"], "", "Основание: " + ", ".join(item["evidence_ids"]) + "." + (f" Исследование: {records[item['study_version']]['plan']['id']} (v{item['study_version']})." if synthesis else ""), ""]
         if item.get("confidence"):
             labels = {"high":"высокая", "medium":"средняя", "low":"низкая"}
@@ -148,7 +170,7 @@ def build(project, analysis):
         if item.get("ad_ids"):
             lines += ["Примеры в оригинальной Meta Ads Library: " + ", ".join(f"[Ad {identifier}](https://www.facebook.com/ads/library/?id={identifier})" for identifier in item["ad_ids"][:5]) + ".", ""]
     if hypotheses:
-        lines += ["## Приоритетные гипотезы", ""]
+        lines += ["## Непроверенные гипотезы" if v3 else "## Приоритетные гипотезы", ""]
         for item in hypotheses:
             lines += [f"### {item['priority']}. {item['title']}", "", "Почему подходит: " + item["why_for_business"], "Проверка в собственном маркетинге: " + item["test"], "Основание: " + ", ".join(item["evidence_ids"]) + ".", "Статус: предложение; внедрение ожидает отдельного разрешения владельца.", ""]
     else:
@@ -175,7 +197,7 @@ def build(project, analysis):
     index = confined(project, "reports/index.json")
     records_index = read_json(index) if index.exists() else {}
     relative = str(path.relative_to(store(project)))
-    records_index[relative] = {"path": relative, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "created_at": now(), "complete": True, "research_complete": all(i["status"] == "observed" for i in coverage), "plan_version": sorted(records) if synthesis else latest["version"], "evidence_ids": sorted(refs)}
+    records_index[relative] = {"path": relative, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "created_at": now(), "complete": True, "research_complete": status["complete"] if status else all(i["status"] == "observed" for i in coverage), "blocks": status["blocks"] if status else None, "stage": plan.get("stage", {}).get("number"), "plan_version": sorted(records) if synthesis else latest["version"], "evidence_ids": sorted(refs)}
     write_json(index, records_index)
     write_json(root / "analysis.json", analysis)
     return path

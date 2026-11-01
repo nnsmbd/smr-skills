@@ -16,7 +16,7 @@ SDK_VERSION = "2.2.0"
 METHODS = {"profile": "fetch_user_info_by_username_v2", "posts": "fetch_user_posts", "reels": "fetch_user_reels", "details": "fetch_post_by_url_v2", "comments": "fetch_post_comments"}
 # instagram_v1.fetch_post_comments_v2 returned HTTP 400 even for the provider's documented demo parameters (2026-10-30);
 # comments use the official instagram_v2 route, addressed by an observed post shortcode.
-# instagram_v1.fetch_user_posts_v2 returned HTTP 400 for specific accounts (e.g. strobaruz) while instagram_v2 worked (2026-10-30).
+# instagram_v1.fetch_user_posts_v2 returned HTTP 400 for some accounts while instagram_v2 worked (2026-10-30).
 RESOURCES = {**{operation: "instagram_v1" for operation in METHODS}, "comments": "instagram_v2", "posts": "instagram_v2"}
 CURSOR_PARAM = {"posts": "pagination_token", "reels": "max_id", "comments": "pagination_token"}
 
@@ -145,6 +145,8 @@ def verify_index(project, competitor):
             for key in ("id","shortcode","caption","taken_at_timestamp","media","format_reported","is_video"):
                 if item.get(key) != expected.get(key): raise ValueError("Post index differs from original: " + key)
             for key in expected["metrics"]:
+                # Indexes written before ig_plays existed simply lack that metric; they are not rewritten.
+                if key == "ig_plays" and key not in item["metrics"]: continue
                 if item["metrics"][key]["value"] != expected["metrics"][key]["value"] or item["metrics"][key]["evidence_id"] != row["evidence_id"]: raise ValueError("Metric index differs from original")
     for versions in index["comments"].values():
         for item in versions:
@@ -237,7 +239,7 @@ def normalize_post(node, receipt, fallback=None):
     if text is None: text = "\n".join(e.get("node", {}).get("text", "") for e in node.get("edge_media_to_caption", {}).get("edges", [])) or None
     owner = node.get("owner", node.get("user", {}))
     owner = owner if isinstance(owner, dict) else {}
-    metrics = {"likes": count(node.get("like_count", node.get("edge_liked_by", node.get("edge_media_preview_like")))), "comments": count(node.get("comment_count", node.get("edge_media_to_comment"))), "views": count(node.get("video_view_count", node.get("view_count"))), "plays": count(node.get("play_count"))}
+    metrics = {"likes": count(node.get("like_count", node.get("edge_liked_by", node.get("edge_media_preview_like")))), "comments": count(node.get("comment_count", node.get("edge_media_to_comment"))), "views": count(node.get("video_view_count", node.get("view_count"))), "plays": count(node.get("play_count")), "ig_plays": count(node.get("ig_play_count"))}
     media = list(node.get("medias") or [])
     for key, role in (("video_url", "video"), ("display_url", "image"), ("thumbnail_src", "thumbnail")):
         if node.get(key): media.append({"type": role, "link": node[key]})
@@ -314,10 +316,35 @@ def _index_response(project, competitor, operation, params, payload, receipt):
             if key not in index["comments"] and len(index["comments"]) >= spec.get("max_comments", 30):
                 if "Approved comment sample reached; raw contains unselected records" not in index["warnings"]: index["warnings"].append("Approved comment sample reached; raw contains unselected records")
                 continue
+            if key not in index["comments"] and spec.get("max_comments_per_post") and comments_for(index, params["code_or_url"]) >= spec["max_comments_per_post"]: continue
             entry = {"id": identifier, "post_code": str(params["code_or_url"]), "text": node["text"], "created_at": node.get("created_at"), "like_count": count(node.get("comment_like_count", node.get("like_count"))), "source_request": receipt["request_key"], "evidence_id": receipt["evidence_id"], "observed_at": receipt["finished_at"]}
             index["comments"].setdefault(key, []).append(entry)
     write_json(summary_path(project, competitor, record["plan"]["id"]), index)
     return index
+
+
+def comments_for(index, code):
+    return sum(1 for key in index["comments"] if key.split(":", 1)[0] == str(code))
+
+
+def comment_signal(text):
+    """Separate tag-only/emoji-only replies (giveaways, greetings) from comments that can carry a consumer signal."""
+    words = [w for w in re.split(r"\s+", text.strip()) if w]
+    if not words: return "empty"
+    if all(w.startswith("@") for w in words): return "tag_only"
+    if not re.search(r"[^\W\d_]", re.sub(r"@\S+", "", text)): return "emoji_or_symbols"
+    return "text"
+
+
+def page_older_than_period(payload, operation, plan):
+    """Feeds are newest first; once the oldest item on a page predates the period, later pages are outside it.
+    The last item is used because pinned posts sit at the top regardless of date."""
+    start = plan["period"].get("start_date")
+    items = nodes(payload, operation)
+    if not start or not items: return False
+    stamp = items[-1].get("taken_at_timestamp", items[-1].get("taken_at"))
+    try: return dt.datetime.fromtimestamp(float(stamp), dt.timezone.utc).date().isoformat() < start
+    except (ValueError, TypeError, OverflowError, OSError): return False
 
 
 def in_period(post, plan):
@@ -384,8 +411,11 @@ def request(project, competitor, operation, params, live=False, sdk_factory=None
     except Exception as exc:
         if research.ledger(project)["requests"][key]["status"] == "pending":
             cost = "0" if fields.get("http_status") and fields["http_status"] != 200 else None
-            research.finish(project, key, "error", 0, charged_usd=cost, error_type=type(exc).__name__, elapsed_seconds=time.monotonic()-started, http_requests=len(calls), **fields)
-        raise ValueError("TikHub stopped; inspect local receipt/raw; provider text and keys are not printed. " + type(exc).__name__) from None
+            research.finish(project, key, "error", 0, charged_usd=cost, error_type=type(exc).__name__, error_detail=str(exc)[:200] if isinstance(exc, ValueError) else None, elapsed_seconds=time.monotonic()-started, http_requests=len(calls), **fields)
+        status = fields.get("http_status")
+        reason = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
+        # Keep the real reason visible: an API error is a gap in coverage, never an observed absence.
+        raise ValueError(f"TikHub {operation} stopped: {reason}" + (f"; HTTP {status}" if status else "") + (f"; request_id {fields['request_id']}" if fields.get("request_id") else "") + f"; receipt {key[:12]}. Provider text and keys are not printed; no automatic retry") from None
     finally:
         if client is not None: client.close()
 
@@ -430,9 +460,13 @@ def collect(project, competitor, operation, media_id=None, live=False, sdk_facto
             pages.append(response["request_key"])
             cursor = next_cursor(response["payload"], operation)
             if not cursor: complete = True; break
+            if operation in {"posts", "reels"} and page_older_than_period(response["payload"], operation, record["plan"]):
+                complete = True; stop = "Period start reached; older pages are outside the approved period"; break
             selected = summary(project, competitor)
             if len(selected["comments"] if operation == "comments" else selected["posts"]) >= spec.get("max_comments" if operation == "comments" else "max_posts", 30 if operation == "comments" else 24):
                 stop = "Approved item sample reached; API continuation remains"; break
+            if operation == "comments" and spec.get("max_comments_per_post") and comments_for(selected, params["code_or_url"]) >= spec["max_comments_per_post"]:
+                stop = "Approved per-post comment sample reached; API continuation remains"; break
             if cursor in seen: raise ValueError("Repeated cursor")
             seen.add(cursor); params = {**params, cursor_key: cursor}
         if not complete and not stop: stop = "Approved page ceiling reached or repeated cursor"
@@ -458,6 +492,7 @@ def main():
         else: result = collect(args.project, args.competitor, args.command, getattr(args, "media_id", None), args.live)
         print(json.dumps({k:v for k,v in result.items() if k != "payload"}, ensure_ascii=False, indent=2)); return 0
     except Exception as exc:
-        print(json.dumps({"stopped": True, "error_type": type(exc).__name__, "detail": "Check approved business/scope/budget and local receipts. No automatic retry."})); return 1
+        detail = str(exc) if isinstance(exc, ValueError) else "Check approved business/scope/budget and local receipts"
+        print(json.dumps({"stopped": True, "error_type": type(exc).__name__, "detail": detail + ". No automatic retry."}, ensure_ascii=False)); return 1
 
 if __name__ == "__main__": raise SystemExit(main())

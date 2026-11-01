@@ -1,13 +1,15 @@
-"""Download one approved observed creative asset; verify bytes, never transcribe."""
+"""Download one approved observed creative asset; verify bytes, sample frames, optionally transcribe locally."""
 from __future__ import annotations
 import argparse
 import hashlib
 import json
 import io
+import os
 import subprocess
 import shutil
+import time
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 from urllib.request import Request, build_opener
 from ads import NoRedirect
 from core import confined, evidence, read_json, slug, write_json
@@ -33,6 +35,12 @@ def file_type(data):
     if data[:4] == b'RIFF' and data[8:12] == b'WEBP': return "webp"
     raise ValueError("Media URL returned unsupported/non-media bytes")
 
+def expired(url, at=None):
+    """Signed Meta/Instagram CDN links carry a hex expiry (oe=); an expired link would fail, not prove a missing asset."""
+    value = parse_qs(urlparse(url).query).get("oe", [None])[0]
+    try: return value is not None and int(value, 16) < (at or time.time())
+    except ValueError: return False
+
 def download(project, competitor, country, ad_id, url, live=False, transport=None, source="ads"):
     record, c, spec = research.scope(project, competitor, "creative", "media")
     if country not in record["plan"]["geo"]: raise ValueError("Unapproved media GEO context")
@@ -45,6 +53,7 @@ def download(project, competitor, country, ad_id, url, live=False, transport=Non
         raise ValueError("Approve the exact public CDN hostname in creative.media_hosts first")
     limit = spec.get("max_bytes", 20_000_000)
     if not isinstance(limit,int) or not 1 <= limit <= 50_000_000: raise ValueError("Choose a 1–50 MB media ceiling")
+    if expired(url): raise ValueError("Signed CDN link has expired; download media right after collection, or record the asset as unavailable")
     if not live and transport is None: return {"dry_run":True,"ad_id":ad_id,"max_bytes":limit,"network_called":False}
     key, receipt, fresh = research.reserve(project,competitor,"creative","media",{"origin":source,"ad_id":str(ad_id),"country":country,"url_sha256":hashlib.sha256(url.encode()).hexdigest()})
     if not fresh:
@@ -67,8 +76,9 @@ def download(project, competitor, country, ad_id, url, live=False, transport=Non
         receipt=research.finish(project,key,"ok",0,origin=source,asset_id=str(ad_id),inspection=inspection,media_path=str(target.relative_to(confined(project,"."))),sha256=hashlib.sha256(data).hexdigest(),bytes=len(data),file_type=extension,evidence_id=ev["id"],decoder_verified=inspection["decoder_verified"],visual_review_verified=False)
         return receipt
     except Exception as exc:
-        research.finish(project,key,"error",0,error_type=type(exc).__name__)
-        raise ValueError("Media check failed; inspect receipt. No automatic retry") from None
+        detail=str(exc)[:200]
+        research.finish(project,key,"error",0,error_type=type(exc).__name__,error_detail=detail)
+        raise ValueError(f"Media check failed: {type(exc).__name__}: {detail}; receipt {key[:12]}. No automatic retry") from None
 
 def verified_origin(project, competitor, country, asset_id, url, source):
     from core import verify_evidence
@@ -165,7 +175,7 @@ def inspect_asset(project, path, key, spec, role):
             subprocess.run([ffmpeg, "-v", "error", "-protocol_whitelist", "file,pipe", "-i", str(path), "-map", "0:v:0", "-f", "null", "-"], capture_output=True, check=True, timeout=60)
             folder = confined(project, "research/media/" + key + "-inspection")
             folder.mkdir(parents=True, exist_ok=True, mode=0o700)
-            timestamps = sorted({0.0, round(video_duration/2, 3), max(0.0, round(video_duration-min(0.5, video_duration/4), 3))})
+            timestamps = frame_times(video_duration, spec.get("max_frames", 3))
             frames = []
             for i, timestamp in enumerate(timestamps):
                 frame = folder / f"frame-{i}.png"
@@ -174,6 +184,7 @@ def inspect_asset(project, path, key, spec, role):
                 frame.chmod(0o600)
                 ev = evidence(project, frame.read_bytes(), "video_frame", "", "Video frame at " + str(timestamp) + "s; not yet visually reviewed")
                 frames.append(ev["id"])
+            if len(frames) > 3: base["sheet_evidence_id"] = contact_sheet(project, folder, timestamps)
             has_audio = any(v.get("codec_type") == "audio" for v in meta["streams"])
             if has_audio:
                 audio = folder / "audio.wav"
@@ -186,6 +197,67 @@ def inspect_asset(project, path, key, spec, role):
     return base
 
 
+def frame_times(duration, max_frames=3):
+    """Start, end and evenly spaced frames at least two seconds apart, up to the approved max_frames."""
+    end = max(0.0, round(duration - min(0.5, duration / 4), 3))
+    count = max(3, min(max_frames, int(duration // 2) + 1))
+    return sorted({round(end * i / (count - 1), 3) for i in range(count)})
+
+def contact_sheet(project, folder, timestamps):
+    """One labelled grid of every sampled frame, so the reviewer actually sees them all in one view."""
+    from PIL import Image, ImageDraw
+    frames = [Image.open(folder / f"frame-{i}.png").convert("RGB") for i in range(len(timestamps))]
+    width = 240; height = max(int(f.height * width / f.width) for f in frames)
+    columns = 6; rows = -(-len(frames) // columns)
+    sheet = Image.new("RGB", (columns * width, rows * (height + 18)), "white")
+    draw = ImageDraw.Draw(sheet)
+    for i, (frame, timestamp) in enumerate(zip(frames, timestamps)):
+        x, y = i % columns * width, i // columns * (height + 18)
+        sheet.paste(frame.resize((width, int(frame.height * width / frame.width))), (x, y + 18))
+        draw.text((x + 4, y + 2), f"{i}: {timestamp:.1f}s", fill="black")
+    output = io.BytesIO(); sheet.save(output, format="PNG")
+    (folder / "sheet.png").write_bytes(output.getvalue()); (folder / "sheet.png").chmod(0o600)
+    return evidence(project, output.getvalue(), "video_frame", "", f"Contact sheet of {len(frames)} sampled frames; not yet visually reviewed")["id"]
+
+def reviewed_frames(inspection, evidence_ids):
+    """A review that opened the contact sheet covers each frame on it; otherwise every frame must be listed."""
+    frames = inspection.get("frame_evidence_ids") or [inspection.get("image_evidence_id")]
+    sheet = inspection.get("sheet_evidence_id")
+    if set(evidence_ids) == set(frames) or sheet and set(evidence_ids) == {sheet}: return set(frames) | ({sheet} if sheet else set())
+    raise ValueError("Review must account for every selected image/frame (or the contact sheet of all frames)")
+
+def whisper_binary():
+    return os.environ.get("KONKURENT_WHISPER_BIN") or shutil.which("whisper-cli") or shutil.which("whisper-cpp")
+
+def transcribe(project, request_key, language, model=None):
+    """Free local ASR (whisper.cpp) of the extracted WAV; the result is an approximate transcript, never proof of listening."""
+    row = research.ledger(project)["requests"][request_key]
+    record, _, _ = research.scope(project, row["competitor"], "creative", "media")
+    if row["study"] != record["plan"]["id"] or row["status"] != "ok" or row["source"] != "media": raise ValueError("Unscoped media receipt")
+    inspection = row.get("inspection", {})
+    if inspection.get("audio_state") != "extracted_not_transcribed": raise ValueError("No extracted audio track to transcribe")
+    if not language or not language.isalpha() or len(language) > 3: raise ValueError("Set the spoken language explicitly (e.g. uz, ru, en); auto-detection mislabels Uzbek")
+    binary, model = whisper_binary(), model or os.environ.get("KONKURENT_WHISPER_MODEL")
+    if not binary or not model or not Path(model).is_file(): raise ValueError("Local whisper.cpp binary and model file are required; no paid ASR is used")
+    audio = confined(project, inspection["audio_path"])
+    folder = audio.parent; base = folder / f"transcript-{language}"
+    subprocess.run([binary, "-m", model, "-l", language, "-f", str(audio), "-otxt", "-of", str(base), "-np"], capture_output=True, check=True, timeout=600)
+    text = (folder / f"transcript-{language}.txt").read_text(encoding="utf-8").strip()
+    ev = evidence(project, text or "[пусто]", "text", "", f"Automatic local transcript ({Path(binary).name}, {Path(model).name}, language {language}); approximate, verify important words")
+    saved = {"request_key": request_key, "competitor": row["competitor"], "study_id": record["plan"]["id"], "language": language, "engine": Path(binary).name, "model": Path(model).name, "evidence_id": ev["id"], "audio_sha256": hashlib.sha256(audio.read_bytes()).hexdigest(), "empty": not text, "status": "asr_approximate", "created_at": __import__("core").now()}
+    write_json(confined(project, "research/media/transcripts/" + request_key + ".json"), saved)
+    return saved
+
+def verified_transcript(project, request_key):
+    from core import verify_evidence
+    row = research.ledger(project)["requests"][request_key]
+    saved = read_json(confined(project, "research/media/transcripts/" + request_key + ".json"))
+    if saved.get("study_id") != research.current(project)["plan"]["id"] or saved.get("competitor") != row.get("competitor"): raise ValueError("Transcript binding changed")
+    audio = confined(project, row["inspection"]["audio_path"])
+    if hashlib.sha256(audio.read_bytes()).hexdigest() != saved["audio_sha256"]: raise ValueError("Transcribed audio changed")
+    verify_evidence(project, saved["evidence_id"])
+    return saved
+
 def review(project, request_key, observation):
     """Record the agent's actual local image/frame review with exact evidence bindings."""
     from core import verify_evidence
@@ -197,13 +269,12 @@ def review(project, request_key, observation):
     if hashlib.sha256(path.read_bytes()).hexdigest() != row["sha256"]: raise ValueError("Media changed after download")
     inspection = row.get("inspection", {})
     if not inspection.get("decoder_verified") or inspection.get("media_state") not in {"full_media", "thumbnail_only"}: raise ValueError("Metadata/failed decoder cannot support a visual review")
-    ids = inspection.get("frame_evidence_ids") or [inspection.get("image_evidence_id")]
-    if set(observation.get("evidence_ids", [])) != set(ids) or not observation.get("reviewed_by") or not observation.get("observations"):
+    ids = reviewed_frames(inspection, observation.get("evidence_ids", []))
+    if not observation.get("reviewed_by") or not observation.get("observations"):
         raise ValueError("Review must account for every selected image/frame with reviewer and observations")
     if inspection["kind"] == "video" and observation.get("view_scope") != "sampled_frames": raise ValueError("Extracted frames do not establish full video viewing")
     if inspection["kind"] == "image" and observation.get("view_scope") != "image": raise ValueError("Image scope required")
-    if observation.get("audio_claims") and not observation.get("audio_evidence_ids"): raise ValueError("Extracted audio is not a transcript or proof of listening")
-    if observation.get("audio_claims"): raise ValueError("Audio semantics require a separately reviewed evidence path; unavailable in this adapter")
+    check_audio_claims(project, request_key, observation)
     for eid in ids: verify_evidence(project, eid)
     output = confined(project, "research/media/reviews/" + request_key + ".json")
     review_record = {**observation, "request_key": request_key, "competitor": row["competitor"], "study_id": record["plan"]["id"], "media_state": inspection["media_state"], "reviewed_at": __import__("core").now(), "sha256": row["sha256"]}
@@ -214,6 +285,13 @@ def review(project, request_key, observation):
     write_json(output, review_record)
     return review_record
 
+
+def check_audio_claims(project, request_key, observation):
+    """Speech claims are allowed only against a saved local transcript of this file, labelled approximate."""
+    if not observation.get("audio_claims"): return
+    if observation.get("audio_scope") != "asr_transcript": raise ValueError("Extracted audio is not a transcript or proof of listening")
+    if observation.get("audio_evidence_ids") != [verified_transcript(project, request_key)["evidence_id"]]:
+        raise ValueError("Audio claims must cite this file's local transcript")
 
 def verified_review(project, request_key):
     row = research.ledger(project)["requests"][request_key]
@@ -226,13 +304,14 @@ def verified_review(project, request_key):
     from core import verify_evidence
     if hashlib.sha256(confined(project, row["media_path"]).read_bytes()).hexdigest() != row["sha256"]: raise ValueError("Reviewed media changed")
     inspection = row.get("inspection", {})
-    expected = inspection.get("frame_evidence_ids") or [inspection.get("image_evidence_id")]
-    if not inspection.get("decoder_verified") or set(saved.get("evidence_ids", [])) != set(expected) or not saved.get("observations") or not saved.get("reviewed_by"):
+    if not inspection.get("decoder_verified") or not saved.get("observations") or not saved.get("reviewed_by"):
         raise ValueError("Invalid visual review")
-    if saved.get("view_scope") != ("sampled_frames" if inspection.get("kind") == "video" else "image") or saved.get("audio_claims"):
+    covered = reviewed_frames(inspection, saved.get("evidence_ids", []))
+    if saved.get("view_scope") != ("sampled_frames" if inspection.get("kind") == "video" else "image"):
         raise ValueError("Unsupported review scope")
-    for eid in expected: verify_evidence(project, eid)
-    return saved
+    check_audio_claims(project, request_key, saved)
+    for eid in covered: verify_evidence(project, eid)
+    return {**saved, "covered_evidence_ids": sorted(covered)}
 
 
 def group_review(project, competitor, asset_id):
@@ -254,6 +333,15 @@ def group_review(project, competitor, asset_id):
 
 def main():
     import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "transcribe":
+        p = argparse.ArgumentParser(description="Local approximate transcript of an extracted audio track")
+        p.add_argument("--project", required=True); p.add_argument("--request-key", required=True); p.add_argument("--language", required=True); p.add_argument("--model")
+        args = p.parse_args(sys.argv[2:])
+        try:
+            saved = transcribe(args.project, args.request_key, args.language, args.model)
+            print(json.dumps({"saved": True, "evidence_id": saved["evidence_id"], "status": saved["status"], "empty": saved["empty"]})); return 0
+        except (ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
+            print(json.dumps({"stopped": True, "detail": str(exc)[:300]}, ensure_ascii=False)); return 1
     if len(sys.argv) > 1 and sys.argv[1] == "review":
         p = argparse.ArgumentParser(description="Record actual local image/frame viewing")
         p.add_argument("--project", required=True); p.add_argument("--request-key", required=True); p.add_argument("--file", required=True)
@@ -261,14 +349,15 @@ def main():
         try:
             saved = review(args.project, args.request_key, read_json(args.file))
             print(json.dumps({"saved": True, "view_scope": saved["view_scope"]})); return 0
-        except (ValueError, KeyError, OSError):
-            print(json.dumps({"stopped": True, "detail": "Review requires verified files, all selected frames and exact scope"})); return 1
+        except (ValueError, KeyError, OSError) as exc:
+            print(json.dumps({"stopped": True, "detail": "Review requires verified files, all selected frames and exact scope: " + str(exc)[:200]}, ensure_ascii=False)); return 1
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--project",required=True);p.add_argument("--competitor",required=True);p.add_argument("--country",required=True);p.add_argument("--ad-id",required=True);p.add_argument("--url-file",required=True);p.add_argument("--live",action="store_true");p.add_argument("--source",choices=["ads","instagram"],default="ads")
     args=p.parse_args()
     try:
         result=download(args.project,args.competitor,args.country,args.ad_id,Path(args.url_file).read_text().strip(),args.live,source=args.source)
         print(json.dumps(result,ensure_ascii=False,indent=2));return 0
     except Exception as exc:
-        print(json.dumps({"stopped":True,"error_type":type(exc).__name__,"detail":"Check approved creative/media scope, observed asset and local receipt."}));return 1
+        detail=str(exc) if isinstance(exc,ValueError) else "Check approved creative/media scope, observed asset and local receipt"
+        print(json.dumps({"stopped":True,"error_type":type(exc).__name__,"detail":detail},ensure_ascii=False));return 1
 
 if __name__ == "__main__":raise SystemExit(main())

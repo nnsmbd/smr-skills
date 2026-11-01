@@ -5,3 +5,4 @@ Telethon==1.45.0
 tikhub==2.2.0
 Pillow==13.0.0
 # Optional system tools ffmpeg + ffprobe enable local video/frame/audio extraction.
+# Optional whisper.cpp (whisper-cli + a ggml model, e.g. large-v3-turbo) enables free local approximate transcripts.
