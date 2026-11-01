@@ -16,14 +16,26 @@
       "competitor": "competitor-id",
       "unit": "videos",
       "population": 81,
-      "selected": 30,
-      "reviewed": 30,
-      "method": "по ig_play_count: топ, медиана, нижняя часть; каждая рубрика хотя бы раз",
+      "selected": 81,
+      "reviewed": 79,
+      "unavailable": 2,
+      "unavailable_reason": "ссылки CDN истекли до загрузки; ошибка записана в ledger",
+      "method": "все видео аккаунта за период",
       "strata": [
-        "top",
-        "median",
-        "low",
-        "рубрики"
+        "все"
+      ]
+    },
+    {
+      "competitor": "competitor-id",
+      "unit": "comments",
+      "population": 2400,
+      "selected": 300,
+      "reviewed": 300,
+      "method": "popular, до 20 на публикацию, все типы публикаций",
+      "strata": [
+        "вопросы",
+        "отзывы",
+        "розыгрыши исключены"
       ]
     }
   ],

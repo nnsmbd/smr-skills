@@ -51,8 +51,8 @@ def download(project, competitor, country, ad_id, url, live=False, transport=Non
     parsed = urlparse(url)
     if parsed.scheme != "https" or parsed.username or parsed.password or parsed.port not in (None,443) or parsed.hostname not in spec.get("media_hosts", []):
         raise ValueError("Approve the exact public CDN hostname in creative.media_hosts first")
-    limit = spec.get("max_bytes", 20_000_000)
-    if not isinstance(limit,int) or not 1 <= limit <= 50_000_000: raise ValueError("Choose a 1–50 MB media ceiling")
+    limit = spec.get("max_bytes", 200_000_000)
+    if not isinstance(limit,int) or not 1 <= limit <= 500_000_000: raise ValueError("Choose a 1–500 MB media ceiling")
     if expired(url): raise ValueError("Signed CDN link has expired; download media right after collection, or record the asset as unavailable")
     if not live and transport is None: return {"dry_run":True,"ad_id":ad_id,"max_bytes":limit,"network_called":False}
     key, receipt, fresh = research.reserve(project,competitor,"creative","media",{"origin":source,"ad_id":str(ad_id),"country":country,"url_sha256":hashlib.sha256(url.encode()).hexdigest()})
@@ -170,12 +170,12 @@ def inspect_asset(project, path, key, spec, role):
             duration = float(meta["format"].get("duration", video.get("duration", 0)))
             # Container duration can exceed the video stream (longer audio); seek inside the video stream.
             video_duration = float(video.get("duration") or duration)
-            if not 0 < duration <= spec.get("max_video_seconds", 120) or video["width"] * video["height"] > 20_000_000:
+            if not 0 < duration <= spec.get("max_video_seconds", 900) or video["width"] * video["height"] > 20_000_000:
                 raise ValueError("Video duration/dimensions exceed approved local ceiling")
             subprocess.run([ffmpeg, "-v", "error", "-protocol_whitelist", "file,pipe", "-i", str(path), "-map", "0:v:0", "-f", "null", "-"], capture_output=True, check=True, timeout=60)
             folder = confined(project, "research/media/" + key + "-inspection")
             folder.mkdir(parents=True, exist_ok=True, mode=0o700)
-            timestamps = frame_times(video_duration, spec.get("max_frames", 3))
+            timestamps = frame_times(video_duration, spec.get("max_frames", DEFAULT_MAX_FRAMES))
             frames = []
             for i, timestamp in enumerate(timestamps):
                 frame = folder / f"frame-{i}.png"
@@ -197,8 +197,10 @@ def inspect_asset(project, path, key, spec, role):
     return base
 
 
-def frame_times(duration, max_frames=3):
-    """Start, end and evenly spaced frames at least two seconds apart, up to the approved max_frames."""
+DEFAULT_MAX_FRAMES = 600  # by default the whole video is sampled every ~2 s; a plan may lower it only for a reason
+
+def frame_times(duration, max_frames=DEFAULT_MAX_FRAMES):
+    """Start, end and evenly spaced frames about two seconds apart (the whole video), up to max_frames."""
     end = max(0.0, round(duration - min(0.5, duration / 4), 3))
     count = max(3, min(max_frames, int(duration // 2) + 1))
     return sorted({round(end * i / (count - 1), 3) for i in range(count)})

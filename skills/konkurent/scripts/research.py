@@ -139,7 +139,7 @@ def validate_plan(plan):
             if module == "social" and "tikhub" in spec["sources"]:
                 if not spec.get("operations") or not set(spec["operations"]) <= {"profile", "posts", "reels", "details", "comments"}:
                     raise ValueError("Select explicit TikHub operations")
-                for field, ceiling in (("max_pages", 100), ("page_size", 100), ("max_posts", 1000), ("max_comments", 1000)):
+                for field, ceiling in (("max_pages", 1000), ("page_size", 100), ("max_posts", 10000), ("max_comments", 10000)):
                     if not isinstance(spec.get(field), int) or isinstance(spec[field], bool) or not 1 <= spec[field] <= ceiling:
                         raise ValueError("TikHub needs bounded pages, page size, posts and comments")
                 if "max_comments_per_post" in spec and (not isinstance(spec["max_comments_per_post"], int) or isinstance(spec["max_comments_per_post"], bool) or not 1 <= spec["max_comments_per_post"] <= spec["max_comments"]):
@@ -151,8 +151,8 @@ def validate_plan(plan):
                 if not isinstance(spec.get("max_pages"), int) or isinstance(spec["max_pages"], bool) or spec["max_pages"] < 1:
                     raise ValueError("Ads needs a pagination ceiling")
             if module == "creative" and "max_frames" in spec:
-                if not isinstance(spec["max_frames"], int) or isinstance(spec["max_frames"], bool) or not 3 <= spec["max_frames"] <= 60:
-                    raise ValueError("creative.max_frames must be 3–60")
+                if not isinstance(spec["max_frames"], int) or isinstance(spec["max_frames"], bool) or not 3 <= spec["max_frames"] <= 600:
+                    raise ValueError("creative.max_frames must be 3–600")
     if "stage" in plan: validate_stage(plan)
     return plan
 
@@ -169,6 +169,8 @@ def validate_stage(plan):
             raise ValueError("stage.operations narrows modules listed in stage.collect")
     for item in stage.get("skipped", []):
         if item.get("number") not in STAGES or not item.get("reason"): raise ValueError("A skipped stage needs its number and reason")
+    if "reopen" in stage and (not isinstance(stage["reopen"], dict) or not str(stage["reopen"].get("reason", "")).strip()):
+        raise ValueError("Reopening an accepted stage needs stage.reopen.reason shown to the owner")
     roles = {c["id"]: c.get("role") for c in plan["competitors"]}
     if not any(role == "own" for role in roles.values()): raise ValueError("A staged study includes our own brand with role=own")
     for c in plan["competitors"]:
@@ -187,18 +189,41 @@ def stage_receipt(project, study, number):
     path = stage_path(project, study, number)
     return read_json(path) if path.is_file() else None
 
+def latest_approved_stage_version(project, study, number):
+    """Newest approved plan version that executes this stage; its report is the one that must be accepted."""
+    versions = []
+    for path in confined(project, "research/approvals").glob("*.json"):
+        try: record = read_json(confined(project, f"research/plans/{path.stem}.json"))
+        except (OSError, ValueError): continue
+        receipt = read_json(path)
+        if receipt.get("decision") == "approved" and receipt.get("digest") == record["digest"] and record["plan"]["id"] == study and record["plan"].get("stage", {}).get("number") == number:
+            versions.append(record["version"])
+    return max(versions, default=None)
+
+def stage_accepted(project, study, number):
+    """Accepted means: the owner accepted the report of the newest approved version of this stage."""
+    receipt = stage_receipt(project, study, number) or {}
+    return bool(receipt.get("accepted_by")) and receipt.get("plan_version") == latest_approved_stage_version(project, study, number)
+
 def check_stage_transition(project, plan, previous):
-    """Stages advance one at a time and only after the owner accepted the previous stage report."""
+    """Stages advance one at a time and only after the owner accepted the previous stage report.
+    An accepted stage is reopened only by an explicit stage.reopen.reason that the owner approves."""
     number = plan["stage"]["number"]
     skipped = {item["number"] for item in plan["stage"].get("skipped", [])}
     earlier = previous["plan"].get("stage", {}).get("number") if previous and previous["plan"]["id"] == plan["id"] else None
+    accepted = (stage_receipt(project, plan["id"], number) or {}).get("accepted_by")
+    if plan["stage"].get("reopen"):
+        if not accepted or (earlier is not None and number != earlier):
+            raise ValueError("Only the latest accepted stage can be reopened; otherwise revise the stage or propose the next one")
+        return
+    if accepted: raise ValueError(f"Stage {number} is accepted; propose the next stage or reopen it with stage.reopen.reason")
     if earlier is None:
-        missing = [n for n in range(2, number) if n not in skipped and not (stage_receipt(project, plan["id"], n) or {}).get("accepted_by")]
+        missing = [n for n in range(2, number) if n not in skipped and not stage_accepted(project, plan["id"], n)]
         if missing: raise ValueError("Start the staged study at stage 2 or record skipped stages with reasons: " + ", ".join(map(str, missing)))
         return
     if number < earlier or number > earlier + 1 + len({n for n in skipped if earlier < n < number}):
         raise ValueError("Stages advance one at a time; revise the current stage or propose the next one")
-    if number > earlier and not (stage_receipt(project, plan["id"], earlier) or {}).get("accepted_by"):
+    if number > earlier and not stage_accepted(project, plan["id"], earlier):
         raise ValueError(f"Stage {earlier} report is not accepted by the owner yet; stop and wait")
 
 def check_stage_request(record, competitor, module, request):
@@ -341,6 +366,8 @@ def reserve(project, competitor, module, source, request, credits=0, usd="0"):
         reported = stage_receipt(project, record["plan"]["id"], stage) if stage else None
         if reported and reported["plan_version"] == record["version"]:
             raise ValueError(f"Stage {stage} is reported; wait for the owner's decision before more requests")
+        if reported and reported.get("accepted_by") and not record["plan"]["stage"].get("reopen"):
+            raise ValueError(f"Stage {stage} is accepted; collection reopens only through an approved stage.reopen")
         used = sum(1 for row in book["requests"].values() if row["study"] == record["plan"]["id"] and row["competitor"] == competitor and row["module"] == module)
         if used >= spec["max_units"] or total(book) + credits > record["plan"]["budget"]["max_credits"] or usd_total(book) + usd > money(record["plan"]["budget"].get("max_usd", "0")):
             raise ValueError("Approved volume or cumulative project budget exhausted; keep partial result")
@@ -396,7 +423,9 @@ def checkpoint(project, summary_text):
         path = stage_path(project, study, number)
         if path.exists():
             old = read_json(path)
-            if old.get("accepted_by"): raise ValueError("This stage was already accepted; propose the next stage")
+            # A reopened stage closes again with a new report; the accepted one stays in history.
+            if old.get("accepted_by") and (old["plan_version"] == record["version"] or not stage.get("reopen")):
+                raise ValueError("This stage was already accepted; propose the next stage")
             write_json(path.parent / "history" / f"{number}-{old['summary_sha256']}.json", old)
         report.write_text(text, encoding="utf-8"); report.chmod(0o600)
         receipt = {"study": study, "stage": number, "name": STAGES[number], "plan_version": record["version"], "plan_digest": record["digest"], "report_path": str(report.relative_to(confined(project, "."))), "summary_sha256": hashlib.sha256(text.encode()).hexdigest(), "accounting": accounting, "reported_at": now()}
@@ -426,6 +455,7 @@ def proposal_text(record):
         stage = p["stage"]
         lines += ["", f"**Этап {stage['number']} из 6: {STAGES[stage['number']]}.** Исследование `{p['id']}`; данные прошлых этапов остаются в нём же.", "Собирает: " + (", ".join(stage["collect"]) or "ничего нового, только анализ сохранённого") + "." + ("".join(f" {m}: только {', '.join(ops)}." for m, ops in stage.get("operations", {}).items()))]
         lines += [f"- Пропущен этап {item['number']} ({STAGES[item['number']]}): {item['reason']}" for item in stage.get("skipped", [])]
+        if stage.get("reopen"): lines.append(f"- **Повторное открытие уже принятого этапа {stage['number']}.** Причина: {stage['reopen']['reason']}. Прежний отчёт сохранится в истории; этап закроется новым отчётом и новым решением владельца.")
         lines += ["После этапа будет отчёт и остановка до решения владельца."]
         for item in p.get("roadmap", []):
             lines.append(f"- Дальше, этап {item.get('stage')}: {item.get('intent', '')}; ориентир расходов {item.get('expected', 'уточнится')}")
@@ -495,7 +525,7 @@ def main():
             except (ValueError, OSError): approved = False
             stage = record["plan"].get("stage", {}).get("number")
             reported = stage_receipt(args.project, record["plan"]["id"], stage) if stage else None
-            stage_state = None if not stage else "accepted" if (reported or {}).get("accepted_by") else "reported_waiting_for_owner" if reported and reported["plan_version"] == record["version"] else "in_progress"
+            stage_state = None if not stage else "accepted" if (reported or {}).get("accepted_by") and reported["plan_version"] == record["version"] else "reopened" if record["plan"]["stage"].get("reopen") and (reported or {}).get("accepted_by") else "accepted" if (reported or {}).get("accepted_by") else "reported_waiting_for_owner" if reported and reported["plan_version"] == record["version"] else "in_progress"
             print(json.dumps({"study": record["plan"]["id"], "stage": stage, "stage_state": stage_state, "version": record["version"], "digest": record["digest"], "approved": approved, "spent_or_reserved": total(ledger(args.project)), "usd_spent_or_reserved": str(usd_total(ledger(args.project))), "requests": len(ledger(args.project)["requests"])}, ensure_ascii=False))
         return 0
     except (ValueError, OSError, KeyError, TypeError) as exc:

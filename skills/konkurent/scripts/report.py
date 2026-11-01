@@ -158,7 +158,7 @@ def build(project, analysis):
             lines += [f"# Материалы исследования {records[version]['plan']['id']} (v{version})", ""]
         with (research.pinned(project, version) if synthesis else nullcontext()):
             lines += sections(project, part, refs, include_business=index == 0)
-    if analysis.get("schema_version") != 2:
+    if analysis.get("schema_version") not in (2, 3):
         lines += ["Импорт прежнего формата: точные якоря цитат/кадров в этой версии анализа не проверялись. Доказательства проверены по SHA256.", ""]
     if v3: lines += findings_v3(findings, names)
     lines += ["", "## Наблюдения и значение для бизнеса", ""] if not v3 else []

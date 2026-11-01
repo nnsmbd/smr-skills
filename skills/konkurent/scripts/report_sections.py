@@ -123,22 +123,30 @@ def anchor_text(anchor):
 
 
 def completeness(project, analysis, records, synthesis):
-    """Which blocks a staged final report must prove, and whether it may be called complete."""
+    """Required blocks come from the approved plan (its companies and modules), not from what happened to be collected.
+    A planned direction that was not collected, or materials left unreviewed, keep the report partial."""
     import analysis as grounding
     latest = records[max(records)]; plan = latest["plan"]
     studies = {r["plan"]["id"] for r in records.values()}
     rows = [r for r in research.ledger(project)["requests"].values() if r["study"] in studies]
     ok = [r for r in rows if r["status"] == "ok"]
-    roles = {c["id"]: c.get("role") for r in records.values() for c in r["plan"]["competitors"]}
+    companies = {c["id"]: c for r in records.values() for c in r["plan"]["competitors"]}
+    roles = {cid: c.get("role") for cid, c in companies.items()}
     others = {cid for cid, role in roles.items() if role and role != "own"}
+    planned = lambda test: [cid for cid, c in companies.items() if any(test(m, spec) for m, spec in c["modules"].items())]
+    social = planned(lambda m, spec: m == "social")
     required = {}
     if "own" in roles.values(): required.update(own="наш бренд в плане", audience="наш бренд в плане")
     if others: required["competitors"] = "в плане есть конкуренты"
-    if any(r["module"] == "ads" for r in ok): required["ads"] = "собраны Meta Ads"
-    if any(r["module"] in {"landing", "funnel"} for r in ok): required["landing"] = "просмотрены посадочные"
-    if any(r["source"] == "tikhub" for r in ok): required["instagram"] = "собран Instagram"
-    if any(r["request"].get("operation") == "comments" for r in ok): required["consumers"] = "собраны комментарии"
-    if any((r.get("inspection") or {}).get("kind") == "video" for r in ok if r["source"] == "media"): required["video"] = "проверены видео"
+    if planned(lambda m, spec: m == "ads"): required["ads"] = "Meta Ads в плане"
+    if planned(lambda m, spec: m in {"landing", "funnel"}): required["landing"] = "посадочные в плане"
+    if social: required["instagram"] = "Instagram в плане"
+    if planned(lambda m, spec: m == "social" and "comments" in spec.get("operations", [])) or planned(lambda m, spec: m == "market"): required["consumers"] = "комментарии или отзывы в плане"
+    has_video = any((r.get("inspection") or {}).get("kind") == "video" for r in ok if r["source"] == "media")
+    for cid in social:
+        try: has_video = has_video or any(v[-1].get("is_video") for v in __import__("instagram").summary(project, cid)["posts"].values())
+        except (ValueError, KeyError, OSError): pass
+    if planned(lambda m, spec: m == "creative") and (has_video or social): required["video"] = "креативы и видео в плане"
     if len(others) >= 2: required["comparison"] = "два и более конкурента"
     found = {}
     for item in analysis.get("findings", []): found.setdefault(item["block"], []).append(item)
@@ -146,9 +154,18 @@ def completeness(project, analysis, records, synthesis):
     notes = analysis.get("block_notes", {})
     blocks = {block: "verified" if found.get(block) else "missing" for block in required}
     reasons = [f"блок «{grounding.BLOCKS[b]}» без подтверждённого вывода" + (f" ({notes[b]})" if notes.get(b) else "") for b, state in blocks.items() if state == "missing"]
+    for cid, c in companies.items():
+        for module in c["modules"]:
+            if not any(r["competitor"] == cid and r["module"] == module for r in ok):
+                reasons.append(f"{c['name']}: направление «{module}» в плане, но данных не собрано")
+    for sample in analysis.get("samples", []):
+        if sample["unit"] in grounding.FULL_REVIEW_UNITS and sample["reviewed"] + sample.get("unavailable", 0) < sample["population"]:
+            reasons.append(f"{companies[sample['competitor']]['name']}: разобрано {sample['reviewed']} из {sample['population']} ({UNITS[sample['unit']]})")
     stage = plan.get("stage", {}).get("number")
     if synthesis: reasons.append("сводка нескольких study ID (прежний формат), а не одно поэтапное исследование")
-    elif stage != 6: reasons.append("план не на этапе 6" if stage else "исследование без этапов")
+    elif stage != 6 and not (not stage and plan["mode"] == "quick"):
+        # A Quick Ads Scan is one plan by design; deeper research must reach stage 6.
+        reasons.append("план не на этапе 6" if stage else "глубокое исследование без этапов")
     gaps = [c for c in analysis.get("coverage", []) if c["status"] != "observed"]
     if gaps: reasons.append(f"неполный охват источников: {len(gaps)}")
     failed = [r for r in rows if r["status"] != "ok"]
@@ -156,7 +173,7 @@ def completeness(project, analysis, records, synthesis):
     table = ["", "## Проверенность блоков", "", "| Блок | Почему обязателен | Состояние | Выводов |", "|---|---|---|---|"]
     for block, why in required.items():
         table.append(f"| {grounding.BLOCKS[block]} | {why} | {'подтверждён доказательствами' if blocks[block] == 'verified' else 'не подтверждён'} | {len(found.get(block, []))} |")
-    table += ["", "Блок подтверждён, если в нём есть хотя бы один вывод, прошедший проверку точных якорей. Это проверяет связь с источником, а не истинность всех рассуждений.", ""]
+    table += ["", "Обязательные блоки определяются по утверждённому плану. Блок подтверждён, если в нём есть вывод, опирающийся на источник подходящего вида (реклама — на Ads, Instagram — на данные Instagram, потребители — на комментарии или отзывы, видео — на проверенные кадры или расшифровку). Это проверяет связь с источником, а не истинность рассуждений.", ""]
     return {"complete": not reasons, "reasons": reasons, "blocks": blocks, "table": table}
 
 
@@ -188,9 +205,10 @@ def profiles(plan):
 def samples_table(analysis, names):
     samples = analysis.get("samples", [])
     if not samples: return []
-    lines = ["", "## Выборка и её представительность", "", "| Компания | Единица | Всего | Собрано инструментом | Выбрано | Изучено | Как выбирали | Слои |", "|---|---|---|---|---|---|---|---|"]
+    lines = ["", "## Охват материалов", "", "Реклама, публикации, видео и креативы разбираются полностью; выборкой могут быть только комментарии.", "", "| Компания | Единица | Доступно | Собрано инструментом | Выбрано | Разобрано | Недоступно | Как выбирали | Слои |", "|---|---|---|---|---|---|---|---|---|"]
     for s in samples:
-        lines.append(f"| {names[s['competitor']]} | {UNITS[s['unit']]} | {s['population']} | {s.get('collected_by_tool', '—')} | {s['selected']} | {s['reviewed']} | {cell(s['method'])} | {cell(', '.join(s['strata']))} |")
+        gap = f"{s.get('unavailable', 0)} ({cell(s.get('unavailable_reason'))})" if s.get("unavailable") else "0"
+        lines.append(f"| {names[s['competitor']]} | {UNITS[s['unit']]} | {s['population']} | {s.get('collected_by_tool', '—')} | {s['selected']} | {s['reviewed']} | {gap} | {cell(s['method'])} | {cell(', '.join(s['strata']))} |")
     biased = [s for s in samples if set(s["strata"]) <= {"top", "viral", "топ"}]
     if biased: lines += ["", "Внимание: выборка " + ", ".join(f"{names[s['competitor']]} ({UNITS[s['unit']]})" for s in biased) + " составлена только из самых популярных материалов; выводы о типичном контенте по ней не делаются."]
     return lines + [""]

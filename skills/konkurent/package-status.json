@@ -29,9 +29,9 @@
     "skill_validator": "passed",
     "fixture_only": true,
     "test_environment": "Full isolated environment; includes official SDK, Pillow and local ffmpeg",
-    "functional_tests": 130,
-    "staged_and_field_regression_tests": 21,
-    "gate_mutation_checks": "5 of 5 detected (checkpoint block, stage order, observed-with-errors, pattern anchors, completeness)"
+    "functional_tests": 137,
+    "staged_and_field_regression_tests": 28,
+    "gate_mutation_checks": "10 of 11 detected; the 11th (reserve after acceptance) is a second layer behind propose and is unreachable alone"
   },
   "controlled_browser_fixture": {
     "passed": true,
@@ -152,7 +152,7 @@
     "fixture_only": true,
     "actual_png_decode": true,
     "actual_mp4_full_stream_decode": true,
-    "sampled_frames": "3 by default; creative.max_frames up to 60, ≥2 s apart",
+    "sampled_frames": "whole video ~every 2 s by default (up to 600); plan may lower only on owner request",
     "agent_opened_selected_local_images_frames": true,
     "full_video_visually_reviewed": false,
     "actual_wav_extraction": true,
@@ -243,7 +243,8 @@
     "checkpoint_blocks_requests_until_owner_decision": true,
     "no_stage_skipping_without_recorded_reason": true,
     "stage_collect_and_operations_enforced_before_network": true,
-    "stage_report_includes_ledger_errors": true
+    "stage_report_includes_ledger_errors": true,
+    "accepted_stage_reopens_only_with_explicit_stage_reopen": true
   },
   "final_report_v3": {
     "finding_scheme": "fact → source → interpretation → alternative → business meaning → confidence",
@@ -260,9 +261,13 @@
     "absence_needs_complete_error_free_collection": true,
     "observed_coverage_rejected_when_requests_failed": true,
     "sample_accounting_checked_against_collected": true,
-    "required_blocks_derived_from_collected_data": true,
+    "required_blocks_derived_from_collected_data": false,
     "research_complete_only_at_stage_6_with_all_blocks_verified": true,
-    "legacy_multi_study_synthesis_kept": true
+    "legacy_multi_study_synthesis_kept": true,
+    "required_blocks_derived_from_approved_plan": true,
+    "block_closed_only_by_matching_source_kind": true,
+    "full_review_of_posts_videos_ads_creatives": true,
+    "quick_ads_scan_without_stages_completable": true
   },
   "field_validation": {
     "source": "first real staged FMCG study (2026-10/11), private data not bundled; anonymized synthetic shapes in tests",

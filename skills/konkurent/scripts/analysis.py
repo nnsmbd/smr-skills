@@ -17,6 +17,7 @@ KINDS = {"pattern": "Подтверждённые паттерны", "observatio
 BLOCKS = {"own": "Наш бренд", "audience": "Аудитория и сегменты", "competitors": "Конкуренты и соответствие продукту", "ads": "Meta Ads", "landing": "Посадочные и путь покупки",
           "instagram": "Instagram", "video": "Видео", "consumers": "Потребительские сигналы", "comparison": "Сравнение"}
 UNITS = {"ads", "posts", "videos", "creatives", "comments"}
+FULL_REVIEW_UNITS = {"ads", "posts", "videos", "creatives"}  # analyse everything available; only comments are sampled
 
 
 def pointer(value, path):
@@ -141,13 +142,36 @@ def check_owner(project, competitor, evidence_id):
         raise ValueError("Evidence was collected for another competitor or study: " + evidence_id)
 
 
-def evidence_operation(project, evidence_id):
-    """Which collection produced this evidence: an API operation, media, manual page or browser flow."""
+def evidence_source(project, evidence_id):
+    """Which collection produced this evidence: source, API operation, media origin and kind (manual pages and flows included)."""
     for row in research.ledger(project)["requests"].values():
         inspection = row.get("inspection") or {}
         if evidence_id in {row.get("evidence_id"), inspection.get("image_evidence_id"), inspection.get("sheet_evidence_id"), *row.get("evidence_ids", []), *inspection.get("frame_evidence_ids", [])}:
-            return row["request"].get("operation") or row["source"]
-    return "flow"
+            return {"source": row["source"], "operation": row["request"].get("operation"), "origin": row.get("origin"), "kind": inspection.get("kind")}
+    try:
+        import media
+        for path in confined(project, "research/media/transcripts").glob("*.json"):
+            saved = read_json(path)
+            if saved.get("evidence_id") == evidence_id:
+                row = research.ledger(project)["requests"][saved["request_key"]]
+                return {"source": "transcript", "operation": None, "origin": row.get("origin"), "kind": "video"}
+    except OSError: pass
+    return {"source": "flow", "operation": None, "origin": None, "kind": None}
+
+
+def evidence_operation(project, evidence_id):
+    found = evidence_source(project, evidence_id)
+    return found["operation"] or found["source"]
+
+
+# Each analytical block is closed only by a source of the matching kind, never by any formally valid anchor.
+BLOCK_SOURCES = {
+    "ads": lambda s: s["source"] == "scrapecreators" or s["origin"] == "ads",
+    "instagram": lambda s: s["source"] == "tikhub" or s["origin"] == "instagram" or s["source"] == "manual",
+    "consumers": lambda s: s["operation"] == "comments" or s["source"] in {"manual", "flow"},
+    "video": lambda s: s["kind"] == "video",
+    "landing": lambda s: s["source"] in {"manual", "flow", "browser"},
+}
 
 
 def anchor_identity(anchor):
@@ -179,56 +203,64 @@ def check_v3_finding(project, analysis, item, roles):
         if len({anchor_identity(a) for a in anchors}) < 2: raise ValueError("A pattern needs at least two distinct anchored examples")
         if not all(isinstance(sample.get(k), int) and not isinstance(sample.get(k), bool) for k in ("matched", "of")) or not sample.get("unit") or not 2 <= sample["matched"] <= sample["of"]:
             raise ValueError("A pattern states how often it occurs: sample.matched of sample.of units")
+    fits = BLOCK_SOURCES.get(item["block"])
+    if fits and not any(fits(evidence_source(project, a["evidence_id"])) for a in anchors):
+        raise ValueError(f"A {item['block']} finding must cite {item['block']} evidence, not another source")
+    if item["block"] == "competitors" and roles.get(item["competitor"]) == "own": raise ValueError("The competitors block is about competitors")
+    if item["block"] == "own" and roles.get(item["competitor"]) != "own": raise ValueError("The own block is about our own brand")
     if item["block"] == "consumers":
         import instagram
         voices = [a for a in anchors if evidence_operation(project, a["evidence_id"]) in {"comments", "manual", "flow"}]
         if not voices: raise ValueError("A consumer signal must cite comments or reviews, not brand content")
         if all(evidence_operation(project, a["evidence_id"]) == "comments" and instagram.comment_signal(a.get("quote", "")) != "text" for a in voices):
             raise ValueError("Tag-only or emoji-only comments are not consumer signals")
-    if item["block"] == "video" and not any(a.get("kind") in {"visual", "transcript"} for a in anchors):
-        raise ValueError("A video finding cites reviewed frames or a transcript")
+    if item["block"] == "video" and not any(a.get("kind") in {"visual", "transcript"} and evidence_source(project, a["evidence_id"])["kind"] == "video" for a in anchors):
+        raise ValueError("A video finding cites reviewed video frames or a transcript")
     if item.get("absence"): check_absence(project, item["competitor"], item["absence"])
 
 
 def check_samples(project, analysis):
-    """Every collected source states population, selection, what was reviewed and how it was chosen."""
+    """Every collected source states what was available, selected, reviewed and unavailable, and how it was chosen.
+    Counts are checked against the collectors so a sample cannot be shrunk or inflated in the text."""
     import instagram, media, ads
     record = research.current(project)
     plan = record["plan"]
     rows = [r for r in research.ledger(project)["requests"].values() if r["study"] == plan["id"] and r["status"] == "ok"]
     samples = {(s.get("competitor"), s.get("unit")): s for s in analysis.get("samples", [])}
-    collected = {}
+    collected = {}  # (competitor, unit) -> (available according to the tool, verified reviews)
     for c in plan["competitors"]:
         mine = [r for r in rows if r["competitor"] == c["id"]]
-        if any(r["module"] == "ads" for r in mine):
-            files = [confined(project, f"research/ads/{plan['id']}-{c['id']}-{g}.json") for g in plan["geo"]]
-            collected[(c["id"], "ads")] = sum(ads.verify_summary(project, read_json(f))["unique_ads"] for f in files if f.is_file())
-        if any(r["source"] == "tikhub" for r in mine):
-            index = instagram.summary(project, c["id"])
-            collected[(c["id"], "posts")] = len(index["posts"])
-            if index["comments"]: collected[(c["id"], "comments")] = len(index["comments"])
-        reviews = videos = 0
+        reviewed = {"ads": 0, "instagram_video": 0}
         for key, r in research.ledger(project)["requests"].items():
             if r["study"] != plan["id"] or r["competitor"] != c["id"] or r["source"] != "media" or r["status"] != "ok": continue
             try: media.verified_review(project, key)
             except (ValueError, KeyError, OSError): continue
-            reviews += 1; videos += r.get("inspection", {}).get("kind") == "video"
-        if reviews: collected[(c["id"], "creatives")] = reviews
-        if videos: collected[(c["id"], "videos")] = videos
-    for (cid, unit) in collected:
-        # Reviewed videos are a subset of creatives; one of the two descriptions is enough.
-        if unit == "creatives" and (cid, "videos") in samples: continue
-        if unit == "videos" and (cid, "creatives") in samples: continue
-        if (cid, unit) not in samples: raise ValueError(f"Describe the {unit} sample for {cid}: population, selected, reviewed, method, strata")
+            if r.get("origin", "ads") == "ads": reviewed["ads"] += 1
+            elif (r.get("inspection") or {}).get("kind") == "video": reviewed["instagram_video"] += 1
+        if any(r["module"] == "ads" for r in mine):
+            files = [confined(project, f"research/ads/{plan['id']}-{c['id']}-{g}.json") for g in plan["geo"]]
+            unique = sum(ads.verify_summary(project, read_json(f))["unique_ads"] for f in files if f.is_file())
+            collected[(c["id"], "ads")] = (unique, None)
+            if "creative" in c["modules"] and unique: collected[(c["id"], "creatives")] = (unique, reviewed["ads"])
+        if any(r["source"] == "tikhub" for r in mine):
+            index = instagram.summary(project, c["id"])
+            collected[(c["id"], "posts")] = (len(index["posts"]), None)
+            videos = sum(1 for versions in index["posts"].values() if versions[-1].get("is_video"))
+            if videos: collected[(c["id"], "videos")] = (videos, reviewed["instagram_video"])
+            if index["comments"]: collected[(c["id"], "comments")] = (len(index["comments"]), None)
+    for key in collected:
+        if key not in samples: raise ValueError(f"Describe the {key[1]} sample for {key[0]}: population, selected, reviewed, method, strata")
     for (cid, unit), sample in samples.items():
         if unit not in UNITS or not sample.get("method") or not sample.get("strata"): raise ValueError("Sample needs a unit, selection method and strata")
-        values = [sample.get(k) for k in ("population", "selected", "reviewed")]
-        if not all(isinstance(v, int) and not isinstance(v, bool) and v >= 0 for v in values) or not values[2] <= values[1] <= values[0]:
-            raise ValueError("Sample counts: reviewed ≤ selected ≤ population")
-        have = collected.get((cid, unit), 0)
-        if unit in {"ads", "posts", "comments"} and sample["selected"] > have: raise ValueError(f"{cid}: {sample['selected']} {unit} selected but only {have} collected")
-        if unit in {"videos", "creatives"} and sample["reviewed"] > have: raise ValueError(f"{cid}: {sample['reviewed']} {unit} reviewed but only {have} verified media reviews")
-        sample["collected_by_tool"] = have
+        values = [sample.get(k) for k in ("population", "selected", "reviewed")] + [sample.get("unavailable", 0)]
+        if not all(isinstance(v, int) and not isinstance(v, bool) and v >= 0 for v in values) or not values[2] <= values[1] <= values[0] or values[2] + values[3] > values[0]:
+            raise ValueError("Sample counts: reviewed ≤ selected ≤ population and reviewed + unavailable ≤ population")
+        if values[3] and not sample.get("unavailable_reason"): raise ValueError("Say why materials were unavailable")
+        available, verified = collected.get((cid, unit), (0, None))
+        if sample["population"] < available: raise ValueError(f"{cid}: population of {unit} is {sample['population']}, but the tool collected {available}")
+        if unit in {"ads", "posts", "comments"} and sample["selected"] > available: raise ValueError(f"{cid}: {sample['selected']} {unit} selected but only {available} collected")
+        if verified is not None and sample["reviewed"] > verified: raise ValueError(f"{cid}: {sample['reviewed']} {unit} reviewed but only {verified} verified media reviews")
+        sample["collected_by_tool"] = available
     return collected
 
 

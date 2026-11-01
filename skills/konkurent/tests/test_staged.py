@@ -47,7 +47,7 @@ def stage_plan(number, collect, operations=None):
     competitors = [own]
     if number >= 3:
         direct = company("direct-bar", "Прямой батончик", "direct", "20002", "direct_bar")
-        direct["modules"]["creative"] = {"depth": "разные сценарии, не только вирусные", "sources": ["media"], "max_units": 4, "media_hosts": ["media.example.org"], "max_bytes": 5_000_000, "max_frames": 8}
+        direct["modules"]["creative"] = {"depth": "все креативы объявлений и все видео", "sources": ["media"], "max_units": 10, "media_hosts": ["media.example.org"], "max_bytes": 5_000_000, "max_frames": 8}
         competitors += [direct, company("foreign-bar", "Зарубежный батончик", "foreign", "30003", priority="reference")]
     p["competitors"] = competitors
     p["stage"] = {"number": number, "collect": collect, **({"operations": operations} if operations else {})}
@@ -178,14 +178,23 @@ class ControlScenario(unittest.TestCase):
         ev = {}
         self.stage(2, ["ads", "social"])
         ads.collect(self.project, "own-bar", "UZ", transport=lambda *_: (200, ads_page([ad(identifier="100011", page_id="10001", body="Протеиновый батончик без сахара")])))
-        instagram.collect(self.project, "own-bar", "posts", sdk_factory=tikhub("own_bar", [post("OWN1", "own_bar", caption="Перекус после спорта"), post("OWNOLD", "own_bar", stamp=OLD)]))
+        instagram.collect(self.project, "own-bar", "posts", sdk_factory=tikhub("own_bar", [post("OWN1", "own_bar", caption="Перекус после спорта", video=False), post("OWNOLD", "own_bar", stamp=OLD)]))
         self.accept()
         self.stage(3, ["social"], {"social": ["profile"]})
         instagram.request(self.project, "direct-bar", "profile", {"username": "direct_bar"}, sdk_factory=tikhub("direct_bar", []))
         self.accept()
-        self.stage(4, ["ads"])
+        self.stage(4, ["ads", "creative"])
         ads.collect(self.project, "direct-bar", "UZ", transport=lambda *_: (200, ads_page([ad(identifier="200021", page_id="20002", body="Без сахара. 20 г белка"), ad(identifier="200022", page_id="20002", body="Без сахара — вкус как десерт"), ad(identifier="200023", page_id="20002", body="Скидка 20% в Telegram")], count=3)))
         ads.collect(self.project, "foreign-bar", "UZ", transport=lambda *_: (200, ads_page([], count=0)))
+        import io
+        from PIL import Image
+        png = io.BytesIO(); Image.new("RGB", (40, 30), "yellow").save(png, format="PNG")
+        self.ad_media = {}
+        for ad_id in ("200021", "200022", "200023"):  # every ad creative is reviewed, not a sample
+            row = media.download(self.project, "direct-bar", "UZ", ad_id, "https://media.example.org/image.jpg?expires=fixture", transport=lambda *_: png.getvalue())
+            key = next(k for k, r in research.ledger(self.project)["requests"].items() if r["source"] == "media" and r.get("asset_id") == ad_id)
+            media.review(self.project, key, {"evidence_ids": [row["inspection"]["image_evidence_id"]], "reviewed_by": "agent", "view_scope": "image", "observations": ["Жёлтый фон, продукт по центру"]})
+            self.ad_media[ad_id] = (key, row["inspection"]["image_evidence_id"])
         self.accept()
         self.stage(5, ["social", "creative"])
         instagram.collect(self.project, "direct-bar", "posts", sdk_factory=tikhub("direct_bar", [post("DPOST1", "direct_bar"), post("DPOST2", "direct_bar", caption="Розыгрыш: отметь друга", video=False), post("DOLD", "direct_bar", stamp=OLD)]))
@@ -194,7 +203,7 @@ class ControlScenario(unittest.TestCase):
         clip = self.project / "clip.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=orange:s=96x64:d=6", "-f", "lavfi", "-i", "sine=frequency=330:duration=6", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", "-y", str(clip)], check=True, capture_output=True)
         row = media.download(self.project, "direct-bar", "UZ", "DPOST1", "https://media.example.org/DPOST1.mp4", source="instagram", transport=lambda *_: clip.read_bytes())
-        self.media_key = row["request_key"] if "request_key" in row else next(k for k, r in research.ledger(self.project)["requests"].items() if r["source"] == "media")
+        self.media_key = next(k for k, r in research.ledger(self.project)["requests"].items() if r["source"] == "media" and r.get("asset_id") == "DPOST1")
         old = dict(os.environ); os.environ.update(self.env)
         try: self.transcript = media.transcribe(self.project, self.media_key, "uz")
         finally: os.environ.clear(); os.environ.update(old)
@@ -238,7 +247,8 @@ class ControlScenario(unittest.TestCase):
                    {"competitor": "direct-bar", "unit": "ads", "population": 3, "selected": 3, "reviewed": 3, "method": "вся выдача", "strata": ["все"]},
                    {"competitor": "direct-bar", "unit": "posts", "population": 2, "selected": 2, "reviewed": 2, "method": "все публикации периода", "strata": ["видео", "фото"]},
                    {"competitor": "direct-bar", "unit": "comments", "population": 2, "selected": 2, "reviewed": 2, "method": "popular", "strata": ["текст", "отметки"]},
-                   {"competitor": "direct-bar", "unit": "videos", "population": 1, "selected": 1, "reviewed": 1, "method": "типичный ролик, не самый вирусный", "strata": ["медиана"]},
+                   {"competitor": "direct-bar", "unit": "videos", "population": 1, "selected": 1, "reviewed": 1, "method": "все видео периода", "strata": ["все"]},
+                   {"competitor": "direct-bar", "unit": "creatives", "population": 3, "selected": 3, "reviewed": 3, "method": "креативы всех объявлений", "strata": ["все"]},
                    {"competitor": "foreign-bar", "unit": "ads", "population": 0, "selected": 0, "reviewed": 0, "method": "вся выдача", "strata": ["все"]}]
         return {"schema_version": 3, "coverage": coverage, "findings": findings, "samples": samples, "hypotheses": [], "limitations": ["Учебная выборка; продажи конкурентов неизвестны"]}
 
@@ -252,9 +262,10 @@ class ControlScenario(unittest.TestCase):
         text = path.read_text()
         self.assertEqual(path.parent.name, "bar-study")
         self.assertIn("Статус: полное исследование", text)
-        for heading in ("## Этапы исследования", "## Кого и зачем исследовали", "## Выборка и её представительность", "## Проверенность блоков", "## Подтверждённые паттерны", "## Проблемы нашего бренда", "## Возможности", "**Альтернативное объяснение.**", "Встречается: 2 из 3", "автоматическая расшифровка, приблизительно", "ig_play_count", "только отметки друзей 1"):
+        for heading in ("## Этапы исследования", "## Кого и зачем исследовали", "## Охват материалов", "## Проверенность блоков", "## Подтверждённые паттерны", "## Проблемы нашего бренда", "## Возможности", "**Альтернативное объяснение.**", "Встречается: 2 из 3", "автоматическая расшифровка, приблизительно", "ig_play_count", "только отметки друзей 1"):
             self.assertIn(heading, text)
         self.assertNotIn("OWNOLD", text); self.assertNotIn("DOLD", text)  # outside the approved period
+        self.assertNotIn("Импорт прежнего формата", text)  # schema 3 anchors are checked; no legacy warning
         record = core.read_json(core.confined(self.project, "reports/index.json"))["reports/bar-study/REPORT.md"]
         self.assertTrue(record["research_complete"]); self.assertEqual(record["stage"], 6)
         self.assertEqual(set(record["blocks"]), {"own", "audience", "competitors", "ads", "instagram", "consumers", "video", "comparison"})
@@ -305,6 +316,101 @@ class ControlScenario(unittest.TestCase):
         own = self.receipt("own-bar", "company_ads")
         f["anchors"][1] = {"evidence_id": own, "pointer": "/results/0/snapshot/body/text", "quote": "без сахара"}; f["evidence_ids"].append(own)
         with self.assertRaises(ValueError): self.build(a)
+
+    def test_required_blocks_come_from_the_plan_not_from_what_was_collected(self):
+        # Instagram planned for the foreign reference but never collected: the report must show the gap.
+        p = stage_plan(6, []); p["competitors"][2]["identity"]["instagram_username"] = "foreign_bar"; p["competitors"][2]["modules"]["social"] = social()
+        record = research.propose(self.project, p); research.approve(self.project, record["version"], record["digest"], "Synthetic owner", "fixture-revision")
+        a = self.analysis(); a["coverage"].append({"competitor": "foreign-bar", "module": "social", "status": "not_checked", "detail": "Не собрано"})
+        text = self.build(a).read_text()
+        self.assertIn("частичное исследование", text); self.assertIn("Зарубежный батончик: направление «social» в плане, но данных не собрано", text)
+
+    def test_a_block_is_closed_only_by_evidence_of_its_kind(self):
+        ads_anchor = self.analysis()["findings"][4]["anchors"][:1]
+        key, image = self.ad_media["200021"]
+        for index, anchors in ((6, ads_anchor), (8, ads_anchor), (7, [{"kind": "visual", "request_key": key, "evidence_id": image, "detail": "Жёлтый фон", "view_scope": "image"}])):
+            a = self.analysis(); a["findings"][index]["anchors"] = anchors; a["findings"][index]["evidence_ids"] = sorted({x["evidence_id"] for x in anchors})
+            with self.assertRaises(ValueError): self.build(a)  # Instagram from Ads, consumers from Ads, video from an image
+        a = self.analysis(); a["findings"][4].update(kind="observation", anchors=self.analysis()["findings"][6]["anchors"], evidence_ids=self.analysis()["findings"][6]["evidence_ids"])
+        with self.assertRaisesRegex(ValueError, "ads evidence"): self.build(a)
+
+    def test_every_video_and_creative_is_accounted_for(self):
+        a = self.analysis(); a["samples"][5].update(reviewed=0)
+        text = self.build(a).read_text()
+        self.assertIn("разобрано 0 из 1 (видео)", text); self.assertIn("частичное исследование", text)
+        a = self.analysis(); a["samples"][5].update(population=30, selected=30, reviewed=1)  # agreed 30, reviewed only what exists in media reviews
+        self.assertIn("разобрано 1 из 30 (видео)", self.build(a).read_text())
+        a = self.analysis(); a["samples"][6].update(population=2, selected=2, reviewed=2)  # fewer creatives than ads collected
+        with self.assertRaisesRegex(ValueError, "the tool collected 3"): self.build(a)
+        a = self.analysis(); a["samples"][5].update(population=31, selected=31, reviewed=1, unavailable=30)
+        with self.assertRaisesRegex(ValueError, "unavailable"): self.build(a)
+        a["samples"][5]["unavailable_reason"] = "ссылки истекли"
+        self.assertIn("полное исследование", self.build(a).read_text())
+
+
+class Reopen(unittest.TestCase):
+    """An accepted stage is never reopened by an ordinary new plan version."""
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(); self.project = Path(self.temp.name)
+        prepare_business(self.project, stage_plan(2, ["ads", "social"]))
+        self.approve(stage_plan(2, ["ads", "social"]))
+        ads.collect(self.project, "own-bar", "UZ", transport=lambda *_: (200, ads_page([ad(identifier="100011", page_id="10001")])))
+        self.close()
+    def tearDown(self): self.temp.cleanup()
+    def approve(self, p):
+        record = research.propose(self.project, p)
+        research.approve(self.project, record["version"], record["digest"], "Synthetic owner", "fixture-decision")
+    def close(self):
+        receipt, _ = research.checkpoint(self.project, "## Сделано")
+        return research.accept_stage(self.project, receipt["stage"], receipt["summary_sha256"], "Synthetic owner", "fixture-stage-ok")
+
+    def test_accepted_stage_blocks_requests_and_ordinary_revisions(self):
+        with self.assertRaisesRegex(ValueError, "Stage 2 is"): research.reserve(self.project, "own-bar", "ads", "scrapecreators", {"operation": "company_ads", "params": {"x": 1}}, 1)
+        with self.assertRaisesRegex(ValueError, "accepted; propose the next stage or reopen"): research.propose(self.project, stage_plan(2, ["ads", "social"]))
+
+    def test_explicit_reopen_is_approved_closed_and_accepted_again_before_the_next_stage(self):
+        p = stage_plan(2, ["ads", "social"]); p["stage"]["reopen"] = {"reason": "Владелец попросил добавить второй GEO"}
+        record = research.propose(self.project, p)
+        self.assertIn("Повторное открытие уже принятого этапа 2", research.proposal_text(record))
+        research.approve(self.project, record["version"], record["digest"], "Synthetic owner", "fixture-reopen")
+        research.reserve(self.project, "own-bar", "ads", "scrapecreators", {"operation": "company_ads", "params": {"x": 2}}, 1)  # collection reopened
+        with self.assertRaisesRegex(ValueError, "not accepted"): research.propose(self.project, stage_plan(3, ["social"], {"social": ["profile"]}))
+        book = research.ledger(self.project)
+        for row in book["requests"].values():
+            if row["status"] == "pending": row.update(status="error", error_type="SyntheticStop")
+        core.write_json(core.confined(self.project, "research/ledger.json"), book)
+        self.close()
+        self.assertTrue(list(core.confined(self.project, "research/stages/bar-study/history").glob("2-*.json")))
+        self.approve(stage_plan(3, ["social"], {"social": ["profile"]}))
+
+    def test_reopen_needs_a_reason_and_only_the_latest_accepted_stage(self):
+        p = stage_plan(2, ["ads", "social"]); p["stage"]["reopen"] = {"reason": " "}
+        with self.assertRaises(ValueError): research.propose(self.project, p)
+        self.approve(stage_plan(3, ["social"], {"social": ["profile"]}))
+        p = stage_plan(2, ["ads", "social"]); p["stage"]["reopen"] = {"reason": "назад"}
+        with self.assertRaisesRegex(ValueError, "Only the latest accepted stage"): research.propose(self.project, p)
+        p = stage_plan(3, ["social"]); p["stage"]["reopen"] = {"reason": "не принят"}
+        with self.assertRaisesRegex(ValueError, "Only the latest accepted stage"): research.propose(self.project, p)
+
+
+class QuickScan(unittest.TestCase):
+    """A Quick Ads Scan without stages needs only the blocks of its own plan."""
+    def test_quick_ads_scan_does_not_require_instagram_or_video(self):
+        temp = tempfile.TemporaryDirectory(); project = Path(temp.name)
+        try:
+            p = plan(); p["mode"] = "quick"; p["competitors"][0]["modules"].pop("funnel")
+            prepare_business(project, p); record = research.propose(project, p); research.approve(project, record["version"], record["digest"], "Synthetic owner", "fixture-quick")
+            ads.collect(project, "fixture", "UZ", transport=lambda *_: (200, ads_page([ad(identifier="200021"), ad(identifier="200022")])))
+            eid = next(r["evidence_id"] for r in research.ledger(project)["requests"].values())
+            anchors = [{"evidence_id": eid, "pointer": f"/results/{i}/snapshot/body/text", "quote": "Состав набора"} for i in (0, 1)]
+            analysis = {"schema_version": 3, "coverage": [{"competitor": "fixture", "module": "ads", "status": "observed", "detail": "Вся выдача", "evidence_ids": [eid]}],
+                        "samples": [{"competitor": "fixture", "unit": "ads", "population": 2, "selected": 2, "reviewed": 2, "method": "вся выдача", "strata": ["все"]}],
+                        "findings": [{"competitor": "fixture", "block": "ads", "kind": "pattern", "title": "Состав в каждом объявлении", "observation": "Факт.", "interpretation": "И.", "alternative": "А.", "business_meaning": "З.", "confidence": "medium", "unknowns": ["Продажи"], "anchors": anchors, "evidence_ids": [eid], "sample": {"matched": 2, "of": 2, "unit": "объявления"}}],
+                        "hypotheses": [], "limitations": ["Только активная реклама"]}
+            text = report.build(project, analysis).read_text()
+            self.assertIn("Статус: полное исследование", text); self.assertIn("| Meta Ads |", text)
+            self.assertNotIn("| Instagram |", text); self.assertNotIn("| Видео |", text); self.assertNotIn("Импорт прежнего формата", text)
+        finally: temp.cleanup()
 
 
 if __name__ == "__main__": unittest.main()
