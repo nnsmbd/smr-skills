@@ -135,8 +135,8 @@ def validate_plan(plan):
             if module == "social" and "tikhub" in spec["sources"]:
                 if not spec.get("operations") or not set(spec["operations"]) <= {"profile", "posts", "reels", "details", "comments"}:
                     raise ValueError("Select explicit TikHub operations")
-                for field in ("max_pages", "page_size", "max_posts", "max_comments"):
-                    if not isinstance(spec.get(field), int) or isinstance(spec[field], bool) or not 1 <= spec[field] <= 100:
+                for field, ceiling in (("max_pages", 100), ("page_size", 100), ("max_posts", 1000), ("max_comments", 1000)):
+                    if not isinstance(spec.get(field), int) or isinstance(spec[field], bool) or not 1 <= spec[field] <= ceiling:
                         raise ValueError("TikHub needs bounded pages, page size, posts and comments")
                 if not identity.get("instagram_username"): raise ValueError("TikHub requires exact Instagram identity")
             if module == "ads":
@@ -150,6 +150,7 @@ def propose(project, plan):
     business = business_context(project)
     if any(plan.get("brief", {}).get(k) != business["brief"].get(k) for k in ("business", "audience", "offer", "goal")):
         raise ValueError("Plan brief differs from prepared business context")
+    if _PINNED: raise ValueError("Historical plan is read-only; propose outside synthesis checks")
     plan = {**plan, "business_context_digest": business["digest"]}
     validate_plan(plan)
     with locked(project):
@@ -161,7 +162,38 @@ def propose(project, plan):
         write_json(index, record)
     return record
 
+_PINNED = []  # approved historical plans opened read-only for synthesis checks
+
+def approved_record(project, version):
+    """An earlier approved plan version, with the same provenance checks as current()."""
+    if isinstance(version, bool) or not isinstance(version, int) or version < 1:
+        raise ValueError("Plan version must be a positive integer")
+    record = read_json(confined(project, f"research/plans/{version}.json"))
+    if record.get("version") != version or record["project"] != str(project_root(project)) or digest(record["plan"]) != record["digest"]:
+        raise ValueError("Plan modified or copied from another project; propose and approve again")
+    validate_plan(record["plan"])
+    receipt_path = confined(project, f"research/approvals/{version}.json")
+    receipt = read_json(receipt_path) if receipt_path.is_file() else {}
+    if receipt.get("digest") != record["digest"] or receipt.get("decision") != "approved" or receipt.get("project") != record["project"]:
+        raise ValueError("This exact plan version is not approved")
+    if not receipt.get("authorization_ref") or not receipt.get("approved_by"):
+        raise ValueError("Missing human authorization provenance")
+    return {**record, "authorization_ref": receipt["authorization_ref"],
+            "business_context_matches_current": record["plan"].get("business_context_digest") == business_context(project)["digest"]}
+
+@contextmanager
+def pinned(project, version):
+    """Read evidence through an earlier approved plan; requests and approvals stay blocked."""
+    _PINNED.append(approved_record(project, version))
+    try:
+        yield _PINNED[-1]
+    finally:
+        _PINNED.pop()
+
 def current(project, approved=True):
+    if _PINNED:
+        if not approved: raise ValueError("Historical plan is read-only; propose and approve through research/current.json")
+        return _PINNED[-1]
     record = read_json(confined(project, "research/current.json"))
     if record["project"] != str(project_root(project)) or digest(record["plan"]) != record["digest"]:
         raise ValueError("Plan modified or copied from another project; propose and approve again")
@@ -225,6 +257,7 @@ def action_scope(project, action, target, flow_id=None):
     return c["id"], module, source
 
 def reserve(project, competitor, module, source, request, credits=0, usd="0"):
+    if _PINNED: raise ValueError("Historical plan is read-only; no requests or reservations")
     if not number(credits): raise ValueError("Invalid reservation")
     usd = money(usd)
     with locked(project):
@@ -244,6 +277,7 @@ def reserve(project, competitor, module, source, request, credits=0, usd="0"):
         return key, row, True
 
 def finish(project, key, status, charged=None, charged_usd=None, **fields):
+    if _PINNED: raise ValueError("Historical plan is read-only; no requests or reservations")
     with locked(project):
         book = ledger(project)
         row = book["requests"][key]

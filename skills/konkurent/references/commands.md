@@ -57,6 +57,7 @@ python3 scripts/mail.py --project <проект> read --flow <flow> --since <ISO
 python3 scripts/telegram_account.py --project <проект> login
 python3 scripts/telegram_account.py --project <проект> read --flow <flow> --peer <peer> --limit 10
 python3 scripts/report.py --project <проект> --analysis <analysis.json>
+python3 scripts/report.py --project <проект> --analysis <analysis.json> --studies <v1,v2,...>   # сводный отчёт по утверждённым версиям
 ```
 
 Структуры browser/grants/account env и необязательная доставка/эксперименты остаются в `browser.md`/`accounts.md`. После конкретного разрешения доставка проверенного отчёта:

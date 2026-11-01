@@ -158,16 +158,19 @@ def inspect_asset(project, path, key, spec, role):
             meta = json.loads(subprocess.run([probe, "-v", "error", "-protocol_whitelist", "file,pipe", "-show_streams", "-show_format", "-of", "json", str(path)], capture_output=True, check=True, timeout=20).stdout)
             video = next(v for v in meta["streams"] if v.get("codec_type") == "video")
             duration = float(meta["format"].get("duration", video.get("duration", 0)))
+            # Container duration can exceed the video stream (longer audio); seek inside the video stream.
+            video_duration = float(video.get("duration") or duration)
             if not 0 < duration <= spec.get("max_video_seconds", 120) or video["width"] * video["height"] > 20_000_000:
                 raise ValueError("Video duration/dimensions exceed approved local ceiling")
             subprocess.run([ffmpeg, "-v", "error", "-protocol_whitelist", "file,pipe", "-i", str(path), "-map", "0:v:0", "-f", "null", "-"], capture_output=True, check=True, timeout=60)
             folder = confined(project, "research/media/" + key + "-inspection")
             folder.mkdir(parents=True, exist_ok=True, mode=0o700)
-            timestamps = sorted({0.0, round(duration/2, 3), max(0.0, round(duration-0.1, 3))})
+            timestamps = sorted({0.0, round(video_duration/2, 3), max(0.0, round(video_duration-min(0.5, video_duration/4), 3))})
             frames = []
             for i, timestamp in enumerate(timestamps):
                 frame = folder / f"frame-{i}.png"
                 subprocess.run([ffmpeg, "-v", "error", "-ss", str(timestamp), "-protocol_whitelist", "file,pipe", "-i", str(path), "-frames:v", "1", "-vf", "scale=640:-2", "-y", str(frame)], capture_output=True, check=True, timeout=20)
+                if not frame.is_file(): raise ValueError("Frame was not produced at " + str(timestamp) + "s")
                 frame.chmod(0o600)
                 ev = evidence(project, frame.read_bytes(), "video_frame", "", "Video frame at " + str(timestamp) + "s; not yet visually reviewed")
                 frames.append(ev["id"])

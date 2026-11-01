@@ -19,10 +19,10 @@
 ## Методы и порядок
 
 - profile → `instagram_v1.fetch_user_info_by_username_v2(username=...)`;
-- posts → `fetch_user_posts_v2(user_id=..., count=..., end_cursor=...)`;
-- reels → `fetch_user_reels(user_id=..., count=..., max_id=...)`;
+- posts → `instagram_v2.fetch_user_posts(username=..., user_id=..., pagination_token=...)` (v1 `fetch_user_posts_v2` 30.10.2026 отвечал HTTP 400 на части аккаунтов, напр. strobaruz; 12 публикаций на страницу, 0.002 USD);
+- reels → `fetch_user_reels(user_id=..., count=..., max_id=...)`; курсор и признак продолжения берутся из `paging_info`;
 - details → `fetch_post_by_url_v2(post_url=...)`;
-- comments → `fetch_post_comments_v2(media_id=..., sort_order=..., min_id=...)`.
+- comments → `instagram_v2.fetch_post_comments(code_or_url=<наблюдённый shortcode>, sort_by=..., pagination_token=...)`. Маршрут v1 `fetch_post_comments_v2` 30.10.2026 отвечал HTTP 400 даже на демо-параметры документации; CLI `comments --media-id` принимает shortcode или числовой ID наблюдённого поста. Цена v2 — 0.002 USD за запрос (OpenAPI TikHub).
 
 Сначала проверяется профиль, затем его выбранные публикации. Details/comments разрешены только для наблюдённых постов этого владельца. Курсор принимается только из предшествующего ответа той же операции/владельца/параметров. Нельзя придумывать shortcode/media ID. При details без стабильных ID дополнительно сверяются владелец, подпись и timestamp с уже найденным постом; несовпадение сохраняется как ошибка, а не подмена.
 

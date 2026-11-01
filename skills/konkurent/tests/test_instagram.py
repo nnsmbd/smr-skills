@@ -83,6 +83,14 @@ class Instagram(unittest.TestCase):
         index=instagram.summary(self.project,'fixture');self.assertFalse(index['posts'])
     def test_mixed_post_owner_stops(self):
         with self.assertRaises(ValueError):self.profile(profile_payload(items=[post(owner='other')]))
+    def test_collab_post_listing_competitor_as_coauthor_is_indexed(self):
+        node=post(owner='creator_partner');node['owner']['id']='80001';node['coauthor_producers']=[{'username':'fixture_shop','id':'70001'}]
+        self.profile(profile_payload(items=[node]))
+        saved=instagram.summary(self.project,'fixture')['posts']['SYNTHONE'][-1]
+        self.assertEqual(saved['collab_owner'],'creator_partner')
+    def test_foreign_post_with_other_coauthors_still_stops(self):
+        node=post(owner='creator_partner');node['coauthor_producers']=[{'username':'someone_else'}]
+        with self.assertRaises(ValueError):self.profile(profile_payload(items=[node]))
     def test_http_402_and_403_no_sdk_retries_and_safe_error(self):
         for status in (402,403):
             self.p['id']='fixture-'+str(status);approved(self.project,self.p)
@@ -105,7 +113,7 @@ class Instagram(unittest.TestCase):
         self.assertEqual(str(research.usd_total(research.ledger(self.project))),'0.001')
     def test_unknown_post_cannot_trigger_details_or_comments(self):
         self.profile()
-        for op,params in [('details',{'post_url':'https://www.instagram.com/p/UNKNOWN/'}),('comments',{'media_id':'9','sort_order':'popular'})]:
+        for op,params in [('details',{'post_url':'https://www.instagram.com/p/UNKNOWN/'}),('comments',{'code_or_url':'UNKNOWN','sort_by':'popular'})]:
             with self.assertRaises(ValueError):instagram.request(self.project,'fixture',op,params,sdk_factory=self.sdk())
         self.assertEqual(len(self.calls),1)
     def test_details_keep_metric_timestamps_and_carousel_media(self):
@@ -127,12 +135,14 @@ class Instagram(unittest.TestCase):
         def handler(request):
             self.calls.append(str(request.url.path))
             if request.url.path.endswith('fetch_user_info_by_username_v2'):payload=profile_payload()
-            elif request.url.path.endswith('fetch_user_posts_v2'):
-                next_page='end_cursor' in request.url.params
-                payload={'code':200,'data':{'edges':[{'node':post('SYNTHTWO','30002') if next_page else post()}],'page_info':{'has_next_page':not next_page,'end_cursor':None if next_page else 'cursor-next'}}}
+            elif request.url.path.endswith('fetch_user_posts'):
+                self.assertEqual(request.url.path,'/api/v1/instagram/v2/fetch_user_posts');self.assertEqual(request.url.params['username'],'fixture_shop')
+                next_page='pagination_token' in request.url.params
+                payload={'code':200,'data':{'data':{'items':[post('SYNTHTWO','30002') if next_page else post()],'user':{'username':'fixture_shop','id':'70001'}},'pagination_token':None if next_page else 'cursor-next'}}
             else:
-                next_page='min_id' in request.url.params
-                payload={'code':200,'data':{'comments':[{'pk':'80002' if next_page else '80001','text':'А доставка входит в цену?','comment_like_count':2}],'has_more_comments':not next_page,'next_min_id':None if next_page else 'comment-next'}}
+                next_page='pagination_token' in request.url.params
+                self.assertEqual(request.url.path,'/api/v1/instagram/v2/fetch_post_comments');self.assertEqual(request.url.params['code_or_url'],'SYNTHONE')
+                payload={'code':200,'data':{'data':{'items':[{'id':'80002' if next_page else '80001','text':'А доставка входит в цену?','comment_like_count':2}],'count':1},'pagination_token':None if next_page else 'comment-next'}}
             return httpx.Response(200,json=payload)
         backend=factory(handler)
         self.assertTrue(instagram.collect(self.project,'fixture','posts',sdk_factory=backend)['pagination_complete'])
@@ -142,9 +152,19 @@ class Instagram(unittest.TestCase):
         self.assertEqual(len(self.calls),5)
         self.assertTrue(instagram.collect(self.project,'fixture','comments',media_id='30001',sdk_factory=backend)['pagination_complete'])
         self.assertEqual(len(self.calls),5)
+    def test_reels_cursor_is_read_from_paging_info(self):
+        import httpx
+        def handler(request):
+            self.calls.append(request.url.path)
+            if request.url.path.endswith('fetch_user_info_by_username_v2'):return httpx.Response(200,json=profile_payload())
+            next_page='max_id' in request.url.params
+            node=post('SYNTHTWO','30002') if next_page else post()
+            return httpx.Response(200,json={'code':200,'data':{'items':[{'media':node}],'paging_info':{'max_id':None if next_page else 'reel-next','more_available':not next_page}}})
+        self.assertTrue(instagram.collect(self.project,'fixture','reels',sdk_factory=factory(handler))['pagination_complete'])
+        self.assertEqual(sum(1 for c in self.calls if c.endswith('fetch_user_reels')),2)
     def test_foreign_cursor_and_raw_tamper_are_rejected(self):
         res=self.profile()
-        with self.assertRaises(ValueError):instagram.request(self.project,'fixture','posts',{'user_id':'70001','count':2,'end_cursor':'invented'},sdk_factory=self.sdk())
+        with self.assertRaises(ValueError):instagram.request(self.project,'fixture','posts',{'username':'fixture_shop','user_id':'70001','pagination_token':'invented'},sdk_factory=self.sdk())
         core.confined(self.project,res['receipt']['raw_path']).write_text('{}')
         with self.assertRaises(ValueError):self.profile()
     def test_usd_budget_stops_pagination_and_reapproval_keeps_spend(self):
@@ -152,7 +172,7 @@ class Instagram(unittest.TestCase):
         self.p['budget'].update(expected_usd='0.002',max_usd='0.002');approved(self.project,self.p)
         def handler(request):
             self.calls.append(request.url.path)
-            payload=profile_payload() if request.url.path.endswith('fetch_user_info_by_username_v2') else {'code':200,'data':{'edges':[{'node':post('SYNTHTWO','30002')}],'page_info':{'has_next_page':True,'end_cursor':'next'}}}
+            payload=profile_payload() if request.url.path.endswith('fetch_user_info_by_username_v2') else {'code':200,'data':{'data':{'items':[post('SYNTHTWO','30002')]},'pagination_token':'next'}}
             return httpx.Response(200,json=payload)
         result=instagram.collect(self.project,'fixture','posts',sdk_factory=factory(handler))
         self.assertFalse(result['pagination_complete']);self.assertEqual(len(self.calls),2)

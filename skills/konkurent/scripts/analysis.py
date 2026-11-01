@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse
 import json
+from contextlib import nullcontext
 from pathlib import Path
 from urllib.parse import urlparse
 from core import confined, now, read_json, verify_evidence, write_json
@@ -100,25 +101,51 @@ def check_landing_match(project, competitor, match):
     raise ValueError("Observed page is not the ad destination or a verified redirect from it")
 
 
+def claim_scope(project, analysis, claim):
+    """In a synthesis each claim is checked inside the approved plan that collected its data."""
+    if not analysis.get("studies"): return nullcontext()
+    if claim.get("study_version") not in analysis["studies"]:
+        raise ValueError("Synthesis claim needs study_version from the selected studies")
+    return research.pinned(project, claim["study_version"])
+
+
+def evidence_owners(project, evidence_id):
+    """(study, competitor) pairs whose receipts produced this evidence; empty for owner/manual uploads."""
+    owners = set()
+    for row in research.ledger(project)["requests"].values():
+        if row.get("status") != "ok": continue
+        inspection = row.get("inspection") or {}
+        produced = {row.get("evidence_id"), inspection.get("image_evidence_id"), *row.get("evidence_ids", []), *inspection.get("frame_evidence_ids", [])}
+        if evidence_id in produced: owners.add((row["study"], row["competitor"]))
+    return owners
+
+
+def check_owner(project, competitor, evidence_id):
+    owners = evidence_owners(project, evidence_id)
+    if owners and (research.current(project)["plan"]["id"], competitor) not in owners:
+        raise ValueError("Evidence was collected for another competitor or study: " + evidence_id)
+
+
 def validate(project, analysis):
-    names = {c["id"] for c in research.current(project)["plan"]["competitors"]}
     refs = {}
     # Rich analysis is optional for legacy dossier imports, explicit in new research templates.
     strict = analysis.get("schema_version") == 2
     claims = list(analysis.get("creative_reviews", [])) + list(analysis.get("comparisons", []))
     if strict: claims += analysis.get("findings", []) + analysis.get("hypotheses", [])
     for claim in claims:
-        cid = claim.get("competitor")
-        if cid not in names or claim.get("confidence") not in CONFIDENCE or not claim.get("unknowns") or not claim.get("anchors"):
-            raise ValueError("Claims require scoped competitor, confidence, unknowns and exact anchors")
-        for anchor in claim["anchors"]:
-            ref = check_anchor(project, cid, anchor)
-            refs[ref["id"]] = ref
-        if not set(a["evidence_id"] for a in claim["anchors"]) <= set(claim.get("evidence_ids", [])):
-            raise ValueError("Anchor IDs must appear in the claim evidence list")
-        if claim.get("landing_match"): check_landing_match(project,cid,claim["landing_match"])
-        if claim.get("actual_targeting") or claim.get("performance_verified"):
-            raise ValueError("Public research does not establish targeting/performance")
+        with claim_scope(project, analysis, claim):
+            names = {c["id"] for c in research.current(project)["plan"]["competitors"]}
+            cid = claim.get("competitor")
+            if cid not in names or claim.get("confidence") not in CONFIDENCE or not claim.get("unknowns") or not claim.get("anchors"):
+                raise ValueError("Claims require scoped competitor, confidence, unknowns and exact anchors")
+            for anchor in claim["anchors"]:
+                ref = check_anchor(project, cid, anchor)
+                refs[ref["id"]] = ref
+            if not set(a["evidence_id"] for a in claim["anchors"]) <= set(claim.get("evidence_ids", [])):
+                raise ValueError("Anchor IDs must appear in the claim evidence list")
+            if claim.get("landing_match"): check_landing_match(project,cid,claim["landing_match"])
+            if claim.get("actual_targeting") or claim.get("performance_verified"):
+                raise ValueError("Public research does not establish targeting/performance")
     for item in analysis.get("creative_reviews", []):
         if not item.get("asset_id") or not item.get("dimensions") or not item.get("business_fit"):
             raise ValueError("Creative review needs asset, dimensions and own-business fit")

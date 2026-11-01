@@ -94,6 +94,13 @@ class AnalysisMedia(unittest.TestCase):
         with self.assertRaises(ValueError):media.review(self.project,key,saved)
         saved['view_scope']='sampled_frames';saved['audio_claims']=['voice promises delivery']
         with self.assertRaises(ValueError):media.review(self.project,key,saved)
+    @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'),'Local ffmpeg required')
+    def test_audio_longer_than_video_still_yields_all_frames(self):
+        self.profile();target=self.project/'synthetic-long-audio.mp4'
+        subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','color=c=blue:s=96x64:d=1','-f','lavfi','-i','sine=frequency=440:duration=1.3','-c:v','libx264','-pix_fmt','yuv420p','-c:a','aac','-y',str(target)],check=True,capture_output=True)
+        row=media.download(self.project,'fixture','UZ','SYNTHONE','https://media.example.org/fixture.mp4',source='instagram',transport=lambda *_:target.read_bytes())
+        self.assertTrue(row['inspection']['decoder_verified'],row['inspection'])
+        self.assertEqual(len(row['inspection']['frame_evidence_ids']),3)
     def test_quote_exact_field_and_competitor_binding(self):
         response=self.profile();eid=response['receipt']['evidence_id']
         anchor={'evidence_id':eid,'pointer':'/data/username','quote':'fixture_shop','value':'fixture_shop'}

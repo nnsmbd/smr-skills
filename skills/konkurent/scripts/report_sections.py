@@ -12,16 +12,16 @@ def cell(value):
     return str(value).replace("|", "\\|").replace("\n", " ")
 
 
-def sections(project, analysis, refs):
+def sections(project, analysis, refs, include_business=True):
     record = research.current(project); plan = record["plan"]
     names = {c["id"]:c["name"] for c in plan["competitors"]}
     labels = {"high":"высокая", "medium":"средняя", "low":"низкая"}
     lines = []; business = research.business_context(project)
     for eid in business["evidence_ids"]: refs[eid] = verify_evidence(project, eid)
-    lines += ["## Наш бизнес", "", f"**{plan['brief']['business']}**. {plan['brief']['offer']}", "", "Контекст покупки: " + plan['brief']['audience'], "Задача исследования: " + plan['brief']['goal'], ""]
+    if include_business: lines += ["## Наш бизнес", "", f"**{plan['brief']['business']}**. {plan['brief']['offer']}", "", "Контекст покупки: " + plan['brief']['audience'], "Задача исследования: " + plan['brief']['goal'], ""]
     for key, value in business["brief"].items():
-        if key not in {"business", "offer", "audience", "goal"}: lines.append(f"- { {'limitations':'Ограничения', 'products':'Продукты', 'prices':'Цены', 'geography':'География', 'positioning':'Позиционирование'}.get(key,key)}: {cell(value)}")
-    lines += ["", "Основание брифа: " + ", ".join(business["evidence_ids"]) + ". Неуказанные цены и условия собственного бизнеса не предполагаются.", ""]
+        if include_business and key not in {"business", "offer", "audience", "goal"}: lines.append(f"- { {'limitations':'Ограничения', 'products':'Продукты', 'prices':'Цены', 'geography':'География', 'positioning':'Позиционирование'}.get(key,key)}: {cell(value)}")
+    if include_business: lines += ["", "Основание брифа: " + ", ".join(business["evidence_ids"]) + ". Неуказанные цены и условия собственного бизнеса не предполагаются.", ""]
     for c in plan["competitors"]:
         rows = []
         for country in plan["geo"]:
@@ -58,7 +58,7 @@ def sections(project, analysis, refs):
                 lines += ["", "Метрики относятся к своим снимкам; отсутствующее значение не равно нулю. Возможное кэширование источником не исключено. Просмотры и реакции не показывают продажи.", ""]
                 for versions in list(index["comments"].values())[:10]:
                     comment = versions[-1]; refs[comment["evidence_id"]] = verify_evidence(project, comment["evidence_id"])
-                    lines += [f"- Комментарий {comment['id']} к media {comment['media_id']}: «{comment['text']}»; получен {comment['observed_at']}. [{comment['evidence_id']}]"]
+                    lines += [f"- Комментарий {comment['id']} к публикации {comment.get('media_id') or comment.get('post_code', 'неизвестно')}: «{comment['text']}»; получен {comment['observed_at']}. [{comment['evidence_id']}]"]
                 if index["comments"]: lines += ["", "Комментарии — ограниченная публичная выборка с сортировкой, модерацией и возможным смещением; авторы не считаются подтверждёнными покупателями.", ""]
                 for operation, state in index["pagination"].items(): lines.append(f"- {operation}: страниц {len(state['pages'])}; продолжение API исчерпано: {state['complete']}; остановка: {state['stop_reason'] or 'нет' }.")
                 for warning in index["warnings"]: lines.append("- Ограничение: " + warning)

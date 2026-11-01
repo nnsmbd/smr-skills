@@ -13,8 +13,16 @@ from core import confined, evidence, now, read_json, slug, verify_evidence, writ
 import research
 
 SDK_VERSION = "2.2.0"
-METHODS = {"profile": "fetch_user_info_by_username_v2", "posts": "fetch_user_posts_v2", "reels": "fetch_user_reels", "details": "fetch_post_by_url_v2", "comments": "fetch_post_comments_v2"}
-CURSOR_PARAM = {"posts": "end_cursor", "reels": "max_id", "comments": "min_id"}
+METHODS = {"profile": "fetch_user_info_by_username_v2", "posts": "fetch_user_posts", "reels": "fetch_user_reels", "details": "fetch_post_by_url_v2", "comments": "fetch_post_comments"}
+# instagram_v1.fetch_post_comments_v2 returned HTTP 400 even for the provider's documented demo parameters (2026-10-30);
+# comments use the official instagram_v2 route, addressed by an observed post shortcode.
+# instagram_v1.fetch_user_posts_v2 returned HTTP 400 for specific accounts (e.g. strobaruz) while instagram_v2 worked (2026-10-30).
+RESOURCES = {**{operation: "instagram_v1" for operation in METHODS}, "comments": "instagram_v2", "posts": "instagram_v2"}
+CURSOR_PARAM = {"posts": "pagination_token", "reels": "max_id", "comments": "pagination_token"}
+
+
+def route(operation):
+    return "/api/v1/" + RESOURCES[operation].replace("_", "/") + "/" + METHODS[operation]
 
 
 def unwrap(payload):
@@ -41,6 +49,8 @@ def nodes(payload, operation):
     if not isinstance(data, dict): raise ValueError("Expected object in response data")
     if operation == "comments":
         values = data.get("comments", data.get("items"))
+    elif isinstance(data.get("items"), list):
+        values = data["items"]
     else:
         edge = data.get("edge_owner_to_timeline_media", data.get("edge_felix_video_timeline", data))
         if isinstance(edge, dict) and isinstance(edge.get("edges"), list):
@@ -55,6 +65,17 @@ def nodes(payload, operation):
 
 
 def next_cursor(payload, operation):
+    if operation == "posts" and isinstance(payload, dict) and isinstance(payload.get("data"), dict) and "pagination_token" in payload["data"]:
+        if not nodes(payload, operation): return None
+        cursor = payload["data"]["pagination_token"]
+        if cursor is not None and not isinstance(cursor, str): raise ValueError("Invalid pagination cursor")
+        return cursor or None
+    if operation == "comments":
+        outer = payload.get("data") if isinstance(payload, dict) else None
+        if not isinstance(outer, dict) or not nodes(payload, operation): return None
+        cursor = outer.get("pagination_token")
+        if cursor is not None and not isinstance(cursor, str): raise ValueError("Invalid pagination cursor")
+        return cursor or None
     data = unwrap(payload)
     if not isinstance(data, dict): return None
     if operation == "posts":
@@ -63,7 +84,9 @@ def next_cursor(payload, operation):
         page = data.get("page_info", data)
         cursor = page.get("end_cursor")
         more = page.get("has_next_page", data.get("has_more"))
-    elif operation == "reels": cursor, more = data.get("next_max_id", data.get("max_id")), data.get("more_available", data.get("has_more"))
+    elif operation == "reels":
+        page = data["paging_info"] if isinstance(data.get("paging_info"), dict) else data
+        cursor, more = page.get("next_max_id", page.get("max_id")), page.get("more_available", page.get("has_more"))
     else: cursor, more = data.get("next_min_id", data.get("min_id")), data.get("has_more_comments", data.get("has_more_headload_comments", data.get("has_more")))
     if more is False: return None
     if more is True and not cursor: raise ValueError("Provider reports continuation without cursor")
@@ -127,7 +150,7 @@ def verify_index(project, competitor):
         for item in versions:
             row=sources[item["evidence_id"]]
             node=next(n for n in nodes(originals[item["evidence_id"]],"comments") if str(n.get("pk",n.get("id")))==item["id"])
-            if item["text"] != node["text"] or item["media_id"] != str(row["request"]["params"]["media_id"]): raise ValueError("Comment index differs from original")
+            if item["text"] != node["text"] or item["post_code"] != str(row["request"]["params"]["code_or_url"]): raise ValueError("Comment index differs from original")
     return index
 
 
@@ -175,7 +198,9 @@ def validate_request(project, competitor, operation, params):
         if not profiles: raise ValueError("Fetch and verify this advertiser's profile first")
         user = profile_object(cached_payload(project, profiles[-1]))
         user_id = str(user.get("id", user.get("pk")))
-        if operation in {"posts", "reels"}:
+        if operation == "posts":
+            if set(params) - {"username", "user_id", "pagination_token"} or params.get("user_id") != user_id or params.get("username") != username: raise ValueError("Wrong owner/list parameters")
+        elif operation == "reels":
             allowed = {"user_id", "count", CURSOR_PARAM[operation]}
             if set(params) - allowed or params.get("user_id") != user_id: raise ValueError("Wrong owner/list parameters")
             if not isinstance(params.get("count"), int) or isinstance(params["count"], bool) or not 1 <= params["count"] <= spec.get("page_size", 12): raise ValueError("Page count exceeds approved volume")
@@ -184,10 +209,9 @@ def validate_request(project, competitor, operation, params):
             if operation == "details":
                 if set(params) != {"post_url"} or public_post_url(params["post_url"]) not in observed: raise ValueError("Details need an observed post of this owner")
             else:
-                allowed = {"media_id", "sort_order", "min_id"}
-                ids = {str(n.get("pk", n.get("id", ""))).split("_")[0] for n in observed.values()}
-                if set(params) - allowed or str(params.get("media_id")) not in ids or params.get("sort_order") != spec.get("comment_sort", "popular"):
-                    raise ValueError("Comments need an observed scoped media ID and approved sort")
+                allowed = {"code_or_url", "sort_by", "pagination_token"}
+                if set(params) - allowed or str(params.get("code_or_url")) not in observed or params.get("sort_by") != spec.get("comment_sort", "popular"):
+                    raise ValueError("Comments need an observed scoped post and approved sort")
     if operation in CURSOR_PARAM:
         cursor_key = CURSOR_PARAM[operation]
         descriptor = {k:v for k,v in params.items() if k != cursor_key}
@@ -226,6 +250,13 @@ def normalize_post(node, receipt, fallback=None):
     return {"id": str(node.get("pk", node.get("id", fallback.get("id", "")))), "shortcode": code, "url": "https://www.instagram.com/p/" + code + "/" if code else None, "username": node.get("username", owner.get("username")), "format_reported": node.get("__typename", node.get("media_type", fallback.get("__typename"))), "is_video": node.get("is_video", node.get("media_type") == 2 if node.get("media_type") else fallback.get("is_video")), "caption": text, "taken_at_timestamp": node.get("taken_at_timestamp", node.get("taken_at")), "metrics": {k: {"value": v, "source_request": receipt["request_key"], "observed_at": receipt["finished_at"], "evidence_id": receipt["evidence_id"]} for k,v in metrics.items()}, "media": media, "media_status": "metadata_only", "raw_evidence_id": receipt["evidence_id"], "raw_path": receipt["raw_path"], "provider_cached": receipt.get("provider_cached"), "provider_cached_at": receipt.get("provider_cached_at")}
 
 
+def is_collab(node, owner, username):
+    """Instagram collab posts appear in each coauthor's feed; accept only if this competitor is a listed coauthor."""
+    if not owner.get("username") or owner["username"].lower() == username.lower(): return False
+    coauthors = {str(c.get("username", "")).lower() for c in node.get("coauthor_producers") or [] if isinstance(c, dict)}
+    return username.lower() in coauthors
+
+
 def index_response(project, competitor, operation, params, payload, receipt):
     with research.locked(project):
         return _index_response(project, competitor, operation, params, payload, receipt)
@@ -243,11 +274,13 @@ def _index_response(project, competitor, operation, params, payload, receipt):
         media_nodes = nodes(payload, operation)
         for node in media_nodes:
             owner = node.get("owner", node.get("user", {})) or {}
-            if owner.get("username") and owner["username"].lower() != username.lower(): raise ValueError("Provider mixed competitor posts")
+            collab = is_collab(node, owner, username)
+            if owner.get("username") and owner["username"].lower() != username.lower() and not collab: raise ValueError("Provider mixed competitor posts")
             user_profiles = index["profiles"]
-            if owner.get("id", owner.get("pk")) is not None and user_profiles and str(owner.get("id", owner.get("pk"))) != user_profiles[-1]["id"]:
+            if not collab and owner.get("id", owner.get("pk")) is not None and user_profiles and str(owner.get("id", owner.get("pk"))) != user_profiles[-1]["id"]:
                 raise ValueError("Post owner ID differs from verified profile")
             item = normalize_post(node, receipt)
+            if collab: item["collab_owner"] = owner["username"]
             if not item["shortcode"] or not item["id"]: raise ValueError("Post missing stable identifiers")
             if not owner.get("username") and owner.get("id", owner.get("pk")) is None:
                 raise ValueError("Post ownership unavailable; raw preserved, do not mix")
@@ -264,7 +297,8 @@ def _index_response(project, competitor, operation, params, payload, receipt):
         body = unwrap(payload)
         if not isinstance(body, dict): raise ValueError("Unknown details schema")
         if isinstance(body.get("items"), list) and body["items"]: body = body["items"][0]
-        if body.get("username", (body.get("owner") or body.get("user") or {}).get("username")) != username:
+        details_owner = body.get("owner") or body.get("user") or {}
+        if body.get("username", details_owner.get("username")) != username and not is_collab(body, details_owner, username):
             raise ValueError("Details owner was not confirmed")
         if shortcode(body) and shortcode(body) != code: raise ValueError("Details shortcode mismatch")
         item = normalize_post(body, receipt, known[code])
@@ -276,11 +310,11 @@ def _index_response(project, competitor, operation, params, payload, receipt):
         for node in nodes(payload, operation):
             identifier = str(node.get("pk", node.get("id", "")))
             if not identifier or not isinstance(node.get("text"), str): raise ValueError("Comment ID/text missing")
-            key = str(params["media_id"]) + ":" + identifier
+            key = str(params["code_or_url"]) + ":" + identifier
             if key not in index["comments"] and len(index["comments"]) >= spec.get("max_comments", 30):
                 if "Approved comment sample reached; raw contains unselected records" not in index["warnings"]: index["warnings"].append("Approved comment sample reached; raw contains unselected records")
                 continue
-            entry = {"id": identifier, "media_id": str(params["media_id"]), "text": node["text"], "created_at": node.get("created_at"), "like_count": count(node.get("comment_like_count", node.get("like_count"))), "source_request": receipt["request_key"], "evidence_id": receipt["evidence_id"], "observed_at": receipt["finished_at"]}
+            entry = {"id": identifier, "post_code": str(params["code_or_url"]), "text": node["text"], "created_at": node.get("created_at"), "like_count": count(node.get("comment_like_count", node.get("like_count"))), "source_request": receipt["request_key"], "evidence_id": receipt["evidence_id"], "observed_at": receipt["finished_at"]}
             index["comments"].setdefault(key, []).append(entry)
     write_json(summary_path(project, competitor, record["plan"]["id"]), index)
     return index
@@ -319,7 +353,7 @@ def request(project, competitor, operation, params, live=False, sdk_factory=None
             client = TikHub(api_key=secret, max_retries=0, timeout=45, parse_response=False)
         if client._retry_policy.max_retries != 0 or client._client.follow_redirects: raise ValueError("SDK retries/redirects must be disabled")
         def on_request(req):
-            if calls or req.method != "GET" or req.url.host != "api.tikhub.io" or req.url.path != "/api/v1/instagram/v1/" + METHODS[operation] or dict(req.url.params) != {k:str(v) for k,v in params.items()}:
+            if calls or req.method != "GET" or req.url.host != "api.tikhub.io" or req.url.path != route(operation) or dict(req.url.params) != {k:str(v) for k,v in params.items()}:
                 raise ValueError("SDK attempted an extra or out-of-scope request")
             calls.append({"method": req.method, "path": req.url.path})
         def on_response(res):
@@ -327,7 +361,7 @@ def request(project, competitor, operation, params, live=False, sdk_factory=None
         client._client.event_hooks["request"].append(on_request)
         client._client.event_hooks["response"].append(on_response)
         try:
-            payload = getattr(client.instagram_v1, METHODS[operation])(**params)
+            payload = getattr(getattr(client, RESOURCES[operation]), METHODS[operation])(**params)
         except Exception as exc:
             fields.update(exception_type=type(exc).__name__, http_status=getattr(exc, "status_code", fields.get("http_status")))
             body = getattr(exc, "response_body", None)
@@ -338,7 +372,7 @@ def request(project, competitor, operation, params, live=False, sdk_factory=None
         save_raw(project, key, payload, fields)
         if payload.get("code") not in (0, 200, "200", "0"): raise ValueError("API code is not success; raw preserved")
         fields.update(provider_cached=payload.get("cached"), provider_cached_at=payload.get("cached_at"))
-        ev = evidence(project, json.dumps(payload, ensure_ascii=False), "json", "https://api.tikhub.io/api/v1/instagram/v1/" + METHODS[operation], "TikHub official SDK response" + ("; synthetic fixture" if fixture else ""))
+        ev = evidence(project, json.dumps(payload, ensure_ascii=False), "json", "https://api.tikhub.io" + route(operation), "TikHub official SDK response" + ("; synthetic fixture" if fixture else ""))
         # Save the exact same serialized bytes for raw and evidence provenance.
         fields["evidence_id"] = ev["id"]
         fields["raw_sha256"] = ev["sha256"]
@@ -364,6 +398,15 @@ def save_raw(project, key, payload, fields):
     fields.update(raw_path=str(path.relative_to(confined(project, "."))), raw_sha256=hashlib.sha256(raw).hexdigest())
 
 
+def observed_code(project, record, competitor, post):
+    """Accept an observed shortcode or numeric media ID and return the observed post shortcode."""
+    observed = observed_posts(project, record, competitor)
+    if str(post) in observed: return str(post)
+    for code, node in observed.items():
+        if str(node.get("pk", node.get("id", ""))).split("_")[0] == str(post): return code
+    raise ValueError("Comments need an observed scoped post")
+
+
 def collect(project, competitor, operation, media_id=None, live=False, sdk_factory=None):
     if operation not in {"posts", "reels", "comments"}: raise ValueError("Collect posts, reels or comments")
     record, c, spec = research.scope(project, competitor, "social", "tikhub")
@@ -372,7 +415,8 @@ def collect(project, competitor, operation, media_id=None, live=False, sdk_facto
         if response.get("dry_run"): return response
         user = profile_object(response["payload"])
         params = {"user_id": str(user.get("id", user.get("pk"))), "count": spec.get("page_size", 12)}
-    else: params = {"media_id": str(media_id), "sort_order": spec.get("comment_sort", "popular")}
+        if operation == "posts": params = {"username": c["identity"]["instagram_username"], "user_id": params["user_id"]}
+    else: params = {"code_or_url": observed_code(project, record, competitor, media_id), "sort_by": spec.get("comment_sort", "popular")}
     cursor_key = CURSOR_PARAM[operation]
     pages, seen, stop = [], set(), None
     complete = False
