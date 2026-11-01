@@ -1,14 +1,14 @@
 {
   "name": "konkurent",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "files": {
     ".gitignore": {
       "bytes": 111,
       "sha256": "2fe709a147d0dc50808f86c775c145a7065e7f7817648f4e64aee321bc7aac82"
     },
     "AUTOPILOT.md": {
-      "bytes": 3539,
-      "sha256": "f4a950c81f12e6ff13eda11496de34115a07bdcf5d0359f55d304a237af008ce"
+      "bytes": 3953,
+      "sha256": "6a99c7fcbe7ece7adc6b2fe32af240b41641d57292364a57abf58daa6469ebbd"
     },
     "INSTALL-HERMES.md": {
       "bytes": 3606,
@@ -19,8 +19,8 @@
       "sha256": "0f0f4296a1882c17024f4bb232dfe769d90dca831ccd147bf00f1dfe31f8483e"
     },
     "SKILL.md": {
-      "bytes": 9845,
-      "sha256": "c3f3cd2d2e4a48f47f56317ae68090d5eba87167678bd5939d70bb6f3861dda3"
+      "bytes": 14516,
+      "sha256": "5c497c8ed357b850df59b737712486da3c41c78d88145c8784599935c30ce5a1"
     },
     "V2-IMPLEMENTATION-REPORT.md": {
       "bytes": 33171,
@@ -519,8 +519,8 @@
       "sha256": "06e2e82221ff73934d6a365085a26b93f23b5392ca169a1f1d0a2b09ddd36566"
     },
     "package-status.json": {
-      "bytes": 7704,
-      "sha256": "5eeccc20afecc0c2a6e4772f336b70d1157dd4fecbfb6115d70368800e80c482"
+      "bytes": 10452,
+      "sha256": "e490663629afa98315f73dd65d9d9376bfa939767c70c3a44b6ba5aceca58298"
     },
     "projects/README.md": {
       "bytes": 907,
@@ -531,28 +531,28 @@
       "sha256": "98e6461a2ac7c6b2a902e72d32ba9b6f1dda2738bbb46ff18e1eba80f3d136ab"
     },
     "references/ads.md": {
-      "bytes": 8702,
-      "sha256": "9c87d73d94d47c4f618870c769f4f8f1a405866824564ea0d42e6c7682c83bdf"
+      "bytes": 8872,
+      "sha256": "232ee400e4e39f09c683070b2026b5d45f2e85c7569d0a73c54807d822ca3752"
     },
     "references/analysis.md": {
-      "bytes": 6617,
-      "sha256": "e1c030a9600342d5dfd6d3a2f685399d46230e7d00554a19cb0b63ca253bbbfd"
+      "bytes": 11449,
+      "sha256": "3b5333ba0fb37dfaa5a071dae790faba26bb31699e150d70dcb2c38faa7650a8"
     },
     "references/browser.md": {
       "bytes": 7883,
       "sha256": "b6192776d156efc0cfaf8d02f0921ebd2c2d34389662cfe850a06d56e6154864"
     },
     "references/commands.md": {
-      "bytes": 8329,
-      "sha256": "fca11cd3ba7d094b9f9d49ed5b07f91444954a26a6ccc6991a4236de6ff438f1"
+      "bytes": 9429,
+      "sha256": "7f03d45900a1ba340ab38782a99814c9e41035d2a6d5909fb5e0aca7f54fa4ed"
     },
     "references/connections.md": {
       "bytes": 5381,
       "sha256": "6a30891bfb90fda0f14de28581c3d7f1861586178f9943bd0d88d4d3dd2fecf0"
     },
     "references/creative.md": {
-      "bytes": 6027,
-      "sha256": "467d3de5964583321a9286247c9c3289178f6e2c14d03660171b2027d60f1a24"
+      "bytes": 8394,
+      "sha256": "8bddb98ce63ea10a15aee6f425c4d82670096f9f8a9dceab2ba2bdd9e7e18ac6"
     },
     "references/funnel-v2.md": {
       "bytes": 3316,
@@ -563,36 +563,40 @@
       "sha256": "372dcd185bd27f56c0fcae0f9617883197235511063720f18efc6b95405a6576"
     },
     "references/instagram.md": {
-      "bytes": 7303,
-      "sha256": "e7c57c3d9b6c1100695bb2522ee0297474777e0fabcc1bc6cb2606d7257c84df"
+      "bytes": 9816,
+      "sha256": "e57cc983f4dcc05735cacf60740454e50b2dd73361bff34bdf4f0acfaed21b3a"
     },
     "references/project-memory.md": {
       "bytes": 7271,
       "sha256": "2c7d80fb529501a41462fff13198915f2555cbbc5b31706e88c2cdf7d985b5f8"
     },
     "references/reporting.md": {
-      "bytes": 7863,
-      "sha256": "b27e0fb0668ee3e00b08d88b8cf782f1b31fc248f9f849e280a115bef2f5d493"
+      "bytes": 15376,
+      "sha256": "a374acc9c8a434e94f7ee63ed5b52914601724eb72a57d557235a29b607deaa3"
     },
     "references/research-plan.md": {
-      "bytes": 9125,
-      "sha256": "250c5c1df3d325c9981bac2865dd0a6d3f4eaf57db829aaada0a02e9f8c0ae5d"
+      "bytes": 11660,
+      "sha256": "76686db14bfc273abad166b9bbc3e7e90f27abad1d5de3c462c228f8b53afd90"
+    },
+    "references/research-process.md": {
+      "bytes": 13717,
+      "sha256": "f9e60fe0c9cca327de3d08c576cd9c08f90d4ea3a44fcfa9507d39f0b7125e80"
     },
     "references/social-market.md": {
-      "bytes": 3667,
-      "sha256": "91c0dee9d90689ba1e311e794561ccd20c8206fbe72cc6da44a27c1a109c33ba"
+      "bytes": 3655,
+      "sha256": "b0b725e68d1d088f590c33d9ae20d37d1d3138d2a4e687c8228735c8a310d314"
     },
     "requirements.txt": {
-      "bytes": 301,
-      "sha256": "7c0ffcad47d91cc2a74d7dc8323fa03c77bd9af2c185f43aa912f842d535f368"
+      "bytes": 418,
+      "sha256": "37f301649690280c42d7fd722d9a5b67c61b11a2e53069289c5517838107a270"
     },
     "scripts/ads.py": {
       "bytes": 25279,
       "sha256": "f7e62b360220c06ac84ad2f28240a032ec448617bbc5cd26329ceb543d724b90"
     },
     "scripts/analysis.py": {
-      "bytes": 14707,
-      "sha256": "c4b01db6e285fba71a5e61426ab7714ea3c7b7857a2c7be3409d553db38ccaa6"
+      "bytes": 27665,
+      "sha256": "04f55c9687e3e2dab22b8aa7e2abd5332a637b240d9aff9164abe5ace5a60d38"
     },
     "scripts/browser.py": {
       "bytes": 22911,
@@ -607,28 +611,28 @@
       "sha256": "e919ef8f7acc3b62e3777ec652f928cf71f280a6a342070ba4fe686ca876395f"
     },
     "scripts/instagram.py": {
-      "bytes": 29500,
-      "sha256": "8112b4878947ec26c0fe7ac4ee97c904317ada4965abc7d6107008c845ff636f"
+      "bytes": 34968,
+      "sha256": "7286b5fd225687a7bda0bd177d50c66d15fbd1cad59c717e97cea0026e8e337e"
     },
     "scripts/mail.py": {
       "bytes": 9876,
       "sha256": "6d8514dc921b8041bbc1c2d107c8c6349f29e4c61563d6c5a4a129d34c58e1e4"
     },
     "scripts/media.py": {
-      "bytes": 18466,
-      "sha256": "64433be73fcf5b126a3b11ec9c13544001bf707824b580af146bb3d369bdde94"
+      "bytes": 25709,
+      "sha256": "7da9b1e755a779649f88877f45001f23b6b325f18df865d3733e2dac1991e761"
     },
     "scripts/report.py": {
-      "bytes": 14720,
-      "sha256": "c809af7950c6efd66dc06a53a6c902f9be21676de2d3b72cffaedcd87b614972"
+      "bytes": 20451,
+      "sha256": "447db5a5ae256e4a6f8559e98b4e5a955c1c9c2283c7fef2f875ae96f356f1e3"
     },
     "scripts/report_sections.py": {
-      "bytes": 12560,
-      "sha256": "2c27ff06384c351eb119dbad26fc25fbb750dfd73635cc6fb340d1ab923aee7e"
+      "bytes": 26518,
+      "sha256": "f193ec7a8613489412ea1a39fb97985e67e9d8156aa6f6a85b972d94a0ca1490"
     },
     "scripts/research.py": {
-      "bytes": 22322,
-      "sha256": "fda4de5d99d81dbdc2ac1bf8c5209c10b9fe3af2046207da3148917066feac6d"
+      "bytes": 40640,
+      "sha256": "7bb76b0acfbd772d91a666010cd381a415649708fd35fbab031e498c67637a42"
     },
     "scripts/telegram_account.py": {
       "bytes": 8853,
@@ -641,6 +645,10 @@
     "templates/config.example.json": {
       "bytes": 892,
       "sha256": "6b158d8c7bcefb4027e4a3b78ff7792686eb64e5cb85c2e136a48b8b940adaac"
+    },
+    "templates/final-analysis.example.json": {
+      "bytes": 5180,
+      "sha256": "60e52070ea1a6c43ee21487bd21210fd5a918b279d23e854c5e27db773a5c98b"
     },
     "templates/grant.example.json": {
       "bytes": 382,
@@ -657,6 +665,10 @@
     "templates/research-plan.example.json": {
       "bytes": 1578,
       "sha256": "9fbf3348bad61a37abbb8fd2a1816a460f3f0607f8a5e3519aa0c92c4ac7cc0c"
+    },
+    "templates/staged-plan.example.json": {
+      "bytes": 3532,
+      "sha256": "a22dc1c1af62759075994c61344e1c1255e4a316eb4da22c797d76fe8852e8c7"
     },
     "tests/browser_fixture.py": {
       "bytes": 9430,
@@ -707,24 +719,36 @@
       "sha256": "dab97bb41f4786d04e7adfec9747f95bde6956af066ae3c97450119e63f9ffde"
     },
     "tests/test_analysis_media.py": {
-      "bytes": 15422,
-      "sha256": "125c9c77129bf0f7d0d508f6b2f3ece6ff9448929a20cb3089615ed9c048a9d9"
+      "bytes": 16225,
+      "sha256": "6141ef6ffbc8a9f0bcef41400c49e548acf41efef87c24ba01ecaa3a37b6c990"
     },
     "tests/test_credentials.py": {
       "bytes": 4602,
       "sha256": "37019ca14df3070c721537a94165ed0031c43b5470de86a4b56def8f1ded73a8"
+    },
+    "tests/test_field_regressions.py": {
+      "bytes": 9847,
+      "sha256": "77f77d44429fe530e00fc7000777acfcb456a453a7b2d4925531df46f04a722b"
     },
     "tests/test_historical_contracts.py": {
       "bytes": 3592,
       "sha256": "bbde2ae74446e3b60988341e5762def672653c103ed99d39b11e73958cd6b3f1"
     },
     "tests/test_instagram.py": {
-      "bytes": 13589,
-      "sha256": "afe65e47aecaaec605268d7e5dd26772917b1c413d3834e874f51cc7339c895f"
+      "bytes": 15377,
+      "sha256": "cff697f1c4240976fda0e47e9f5a60139e82b355bb7acf44fe5abc49efa31c3f"
     },
     "tests/test_research.py": {
       "bytes": 22200,
       "sha256": "7955bc0fb5391782e7d6cd669a1777dc996301481a5b5aaa901609dde5a4aacc"
+    },
+    "tests/test_staged.py": {
+      "bytes": 36677,
+      "sha256": "00849b1b71e00dcd0df1192018b5b9ff11c2e6953d79d37b9e24f420de1089a0"
+    },
+    "tests/test_synthesis.py": {
+      "bytes": 7675,
+      "sha256": "8fee5f6c4911c555099f8a32ceb9c8aea48b5d4eb139f6c4f61d476c790b307a"
     },
     "tests/test_transport.py": {
       "bytes": 4366,

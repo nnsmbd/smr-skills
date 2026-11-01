@@ -1,0 +1,171 @@
+{
+  "schema_version": 3,
+  "coverage": [
+    {
+      "competitor": "competitor-id",
+      "module": "ads",
+      "status": "observed",
+      "detail": "Что собрано: страницы, GEO, ошибки (если были — partial)",
+      "evidence_ids": [
+        "ev-replace"
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "competitor": "competitor-id",
+      "unit": "videos",
+      "population": 81,
+      "selected": 81,
+      "reviewed": 79,
+      "unavailable": 2,
+      "unavailable_reason": "ссылки CDN истекли до загрузки; ошибка записана в ledger",
+      "method": "все видео аккаунта за период",
+      "strata": [
+        "все"
+      ]
+    },
+    {
+      "competitor": "competitor-id",
+      "unit": "comments",
+      "population": 2400,
+      "selected": 300,
+      "reviewed": 300,
+      "method": "popular, до 20 на публикацию, все типы публикаций",
+      "strata": [
+        "вопросы",
+        "отзывы",
+        "розыгрыши исключены"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "title": "Повторяющееся сообщение в рекламе",
+      "competitor": "competitor-id",
+      "kind": "pattern",
+      "block": "ads",
+      "observation": "Факт: что именно повторяется",
+      "sample": {
+        "matched": 7,
+        "of": 12,
+        "unit": "объявлений"
+      },
+      "interpretation": "Что это может означать",
+      "alternative": "Другое правдоподобное объяснение",
+      "business_meaning": "Значение для нашего продукта, цены и аудитории",
+      "confidence": "medium",
+      "unknowns": [
+        "Эффективность и продажи неизвестны"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-replace",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Точная цитата"
+        },
+        {
+          "evidence_id": "ev-replace",
+          "pointer": "/results/3/snapshot/body/text",
+          "quote": "Точная цитата"
+        }
+      ],
+      "evidence_ids": [
+        "ev-replace"
+      ],
+      "ad_ids": []
+    },
+    {
+      "title": "Вопрос покупателей о месте покупки",
+      "competitor": "competitor-id",
+      "kind": "observation",
+      "block": "consumers",
+      "observation": "Факт: что спрашивают",
+      "interpretation": "…",
+      "alternative": "…",
+      "business_meaning": "…",
+      "confidence": "low",
+      "unknowns": [
+        "Выборка комментариев ограничена"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-comments",
+          "pointer": "/data/data/items/0/text",
+          "quote": "Точный текст комментария"
+        }
+      ],
+      "evidence_ids": [
+        "ev-comments"
+      ]
+    },
+    {
+      "title": "Продукт в первые секунды",
+      "competitor": "competitor-id",
+      "kind": "observation",
+      "block": "video",
+      "observation": "Факт по кадрам и речи",
+      "interpretation": "…",
+      "alternative": "…",
+      "business_meaning": "…",
+      "confidence": "medium",
+      "unknowns": [
+        "Просмотрены выбранные кадры, не всё видео; расшифровка приблизительна"
+      ],
+      "anchors": [
+        {
+          "kind": "visual",
+          "request_key": "media-request-key",
+          "evidence_id": "ev-sheet",
+          "detail": "Что видно и на каком кадре",
+          "view_scope": "sampled_frames"
+        },
+        {
+          "kind": "transcript",
+          "request_key": "media-request-key",
+          "evidence_id": "ev-transcript",
+          "quote": "Точная фраза из расшифровки"
+        }
+      ],
+      "evidence_ids": [
+        "ev-sheet",
+        "ev-transcript"
+      ],
+      "post_codes": [
+        "SHORTCODE"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "competitor": "competitor-id",
+      "title": "Непроверенная гипотеза",
+      "priority": 1,
+      "why_for_business": "Связь с брифом",
+      "test": "Как проверить в собственном маркетинге",
+      "evidence_ids": [
+        "ev-replace"
+      ],
+      "confidence": "low",
+      "unknowns": [
+        "…"
+      ],
+      "anchors": [
+        {
+          "evidence_id": "ev-replace",
+          "pointer": "/results/0/snapshot/body/text",
+          "quote": "Точная цитата"
+        }
+      ]
+    }
+  ],
+  "creative_reviews": [],
+  "comparisons": [],
+  "block_notes": {
+    "landing": "Причина, если блок не удалось подтвердить"
+  },
+  "limitations": [
+    "Meta вне ЕС/UK показывает только активную рекламу",
+    "Публичные данные не показывают продажи, CTR и таргетинг"
+  ]
+}
