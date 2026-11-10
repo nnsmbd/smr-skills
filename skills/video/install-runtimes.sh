@@ -19,7 +19,13 @@ while IFS=$'\t' read -r name url revision; do
     fi
     checkout="$temporary_dir/$name"
     git init -q "$checkout"
-    git -C "$checkout" fetch -q --depth=1 "$url" "$revision"
+    if [[ "$name" == "hyper" ]]; then
+        git -C "$checkout" remote add origin "$url"
+        git -C "$checkout" sparse-checkout set --cone skills
+        git -C "$checkout" fetch -q --depth=1 --filter=blob:none origin "$revision"
+    else
+        git -C "$checkout" fetch -q --depth=1 "$url" "$revision"
+    fi
     git -C "$checkout" checkout -q --detach FETCH_HEAD
     test "$(git -C "$checkout" rev-parse HEAD)" = "$revision"
     mv -n "$checkout" "$destination"
