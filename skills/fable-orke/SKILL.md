@@ -15,7 +15,7 @@ If the task above is empty, ask for it in one sentence and stop.
 ## How this skill runs
 
 - Manual only: `disable-model-invocation: true`, so Claude never loads it by itself. Start it with `/fable-orke <task>`.
-- It runs on the session model. For the intended setup start the session as `claude --model fable` (or `/model fable`). If the session is on another model, say so once and continue; do not block.
+- It runs on the session model. For the intended setup start the session as `claude --model claude-fable-5-2` (or `/model claude-fable-5-2`). The `fable` alias resolved to Fable 5.1 on the author's machine, so pin the full ID unless `/model` shows 5.2 for the alias. If the session is on another model, say so once and continue; do not block.
 - Frontmatter `effort: medium` applies to this turn only. Raise the coordinator to `high` only for architecture or planning forks. Never use `xhigh`/`max` unless the user asks.
 
 ## Principle
