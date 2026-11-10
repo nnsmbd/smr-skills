@@ -30,6 +30,7 @@ python3 "$task_skill_dir/tools/originality-check.py" work/my-article/draft.md ow
 | `originality-check.py` | Похожесть только на предоставленный корпус; не уникальность во всём интернете |
 | `preview.py check` | Ответ указанного URL; HTTP 200 не доказывает компиляцию, нужную версию и визуальное качество |
 | `publish.py --adapter manual` | Локальный экспорт в `ready-for-publication/`; никакого внешнего опубликования |
+| `publish.py --adapter smr-web` | Конвертация в JSON для сайта smr-web (`smr_web.py`); с `--push` создаёт только черновик, см. [smr-web-adapter.md](../methodology/smr-web-adapter.md) |
 
 H2 и раздел Sources по умолчанию необязательны; `tools.structure.require_h2`, `require_sources_section`, `min_internal_links` задают реальные требования получателя. Число внутренних ссылок по умолчанию 0. Telegram/общий CTA требуются только при применимой включённой ветке; наличие URL в выключенной ветке не навязывает блок. URL сам по себе не доказывает реальный подарок — отдельная фактическая проверка остаётся необходимой.
 
@@ -44,6 +45,8 @@ python3 "$task_skill_dir/tools/publish.py" --adapter manual --slug my-article --
 ```
 
 `ready-for-publication/my-article.md` — локальный файл. `ready_for_publication` означает готовность передачи, не факт публикации. Скрипт не проверяет весь каскад за агента; статус задаётся только по настоящим доказательствам. `--status published` отклоняется, чтобы локальная копия не изображала внешнюю страницу.
+
+`smr-web` — отдельный адаптер: `publish.py --adapter smr-web --slug my-article work/my-article/draft.md` пишет `ready-for-publication/my-article.smr-web.json`; `--push` (с `SMR_WEB_ADMIN_SESSION` в окружении) создаёт черновик на сайте и читает его обратно. Подробности — [methodology/smr-web-adapter.md](../methodology/smr-web-adapter.md).
 
 `wordpress`, `ghost`, `notion`, `custom` — точки расширения, в коробке не реализованы. Их имя в YAML не доказывает подключение. Настоящий адаптер нужен для внешней записи; разрешение и итоговый readback — по [активной методологии](../methodology/search-first.md).
 

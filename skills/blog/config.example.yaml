@@ -101,8 +101,8 @@ qa:
     reviewer_model: ""
 
 cms:
-  adapter: "manual"        # manual | wordpress | ghost | notion | custom
-                          # в коробке реализован только manual
+  adapter: "manual"        # manual | smr-web | wordpress | ghost | notion | custom
+                          # в коробке реализованы manual и smr-web (черновики)
 
 publishing:
   mode: "manual"           # manual | confirm | automatic
