@@ -145,7 +145,7 @@ def validate(cfg, demo=False):
 
     adapter = text("cms.adapter") or "manual"
     publish_mode = text("publishing.mode") or "manual"
-    if adapter not in ("manual", "wordpress", "ghost", "notion", "custom"):
+    if adapter not in ("manual", "smr-web", "wordpress", "ghost", "notion", "custom"):
         errors.append("cms.adapter: неизвестный адаптер")
     if publish_mode not in ("manual", "confirm", "automatic"):
         errors.append("publishing.mode: допустимы manual | confirm | automatic")
