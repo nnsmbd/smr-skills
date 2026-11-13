@@ -23,6 +23,10 @@ python3 ~/.agents/skills/problem/scripts/research.py verify --root ~/.agents/ski
 
 Доступ к VPS, статус размещения и восстановление: [DEPLOYMENT.md](DEPLOYMENT.md).
 
+## SMR Journal — редакционная система ai.bysmr.uz
+
+[Персональный навык](skills/smr-journal/SKILL.md) по [спецификации v1.0](docs/smr-journal-spec.md): поиск тем (0–5) в реальной работе и внешнем ресёрче, исследование и реестр фактов, текст через `writer`, концепции и производство визуалов, сборка Markdown для `smr-web`, отдельные разрешения на публикацию сайта и Telegram. Каждый GATE — только по явному решению владельца; одобрение привязано к SHA-256 версии. Установка и проверки — [README навыка](skills/smr-journal/README.md). Адаптер `smr-web` из `blog` (`methodology/smr-web-adapter.md`) для журнала устарел: статьи теперь файлы `content/journal/*.md`.
+
 ## Blog (на основе Статейника 2.0.1)
 
 [Навык](skills/blog/SKILL.md) для подготовки и проверки статей. Требует Python 3.8+; анализ предоставленных SEO/HTML-данных — Node 20+.
