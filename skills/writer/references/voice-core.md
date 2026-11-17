@@ -15,7 +15,9 @@ Use one shared personality layer across content and sales, then apply evidence-b
 
 Use plain Russian with natural internet, marketing, and technical vocabulary when the subject calls for it. Preserve terms such as `вайбкодинг`, `бот`, `пинает`, product names, and technical identifiers when they carry real meaning.
 
-Correct accidental grammar, spelling, punctuation, and agreement. Do not treat errors as voice markers. Keep `ты` or `вы` consistent within one asset.
+Correct accidental grammar, spelling, punctuation, and agreement in drafts you write. Do not treat errors as voice markers. Keep `ты` or `вы` consistent within one asset. In a text Samir wrote himself, suggest corrections instead of applying them (see the typo step in `quality-checks.md`).
+
+Approved mechanics (2026-11-18, `feedback-journal-edits-approved-001`): a spaced hyphen ` - ` instead of `—`; colloquial platform names in running text (`инста`, `Фейсбук`); the blunt everyday word over the careful one. Details and scope are in `corpus/voice-cues.md`.
 
 ## Humor boundary
 

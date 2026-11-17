@@ -13,6 +13,20 @@ Run relevant checks silently before delivering copy. Show findings only for revi
 - Is formatting useful for the selected channel?
 - Does the ending fit instead of mechanically asking for engagement?
 
+## Invented-detail gate
+
+Two drafts in a row slipped invented colour past a general "do not invent" rule (a joke, «за неделю», «пять минут», «название придумывал мучительно», «бесит»). Before delivering Samir's content:
+
+1. List every emotion, reaction, time span, quantity, personal scene, and quote in the draft.
+2. Point each one to its source: a file, a verified claim, or Samir's own words in this conversation.
+3. Delete anything without a source. Do not replace it with a softer invention.
+
+Also check the mechanics approved on 2026-11-18: ` - ` instead of `—`, colloquial platform names in running text, no bold in the site-blog body.
+
+## Typo suggestions for Samir's own text
+
+When Samir supplies a final text, do not correct it silently. Return a short list of likely typos or lost punctuation (`location → as written → suggestion`) and let him decide.
+
 ## Five-layer voice gate
 
 Check against approved evidence:

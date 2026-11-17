@@ -42,6 +42,52 @@ Provenance: `tg-reflection-supports-001`; `content_id: personal-supports`.
 
 Use for: mark an unfinished thought honestly rather than inflating it into doctrine.
 
+## Site-blog: opening of a personal build story
+
+Provenance: `site-konkurent-agent-final-001`; `content_id: konkurent-agent`.
+
+> Я таргетолог. И прежде чем запускать рекламу, мне нужно понять рынок: что делают конкуренты, как ведут SMM, что снимают, какие сейчас тренды и на какую аудиторию вообще целиться.
+>
+> Без этого стратегия строится на ощущениях. А ощущения - так себе аргумент, когда речь про бюджет клиента.
+
+Use for: who I am → what I needed → why it mattered, in plain words.
+
+## Site-blog: the key result
+
+Provenance: `site-konkurent-agent-final-001`.
+
+> В итоге агент собрал и разобрал:
+>
+> - 548 рекламных объявлений;
+> - 1 825 публикаций в Instagram за май–октябрь;
+> - 1 476 комментариев.
+>
+> И всё это заняло один рабочий день. Да, ужас.
+
+Use for: verified numbers as a short list, then one real reaction from Samir. Do not invent the reaction.
+
+## Site-blog: a rule explained through a forbidden sentence
+
+Provenance: `site-konkurent-agent-final-001`.
+
+> И правило: вывод про видео без кадров или расшифровки не засчитывается. Нельзя написать «конкурент снимает крутые видео», если ролики фактически не разобраны.
+
+Use for: show a rule by the exact sentence it forbids.
+
+## Telegram: article announcement
+
+Provenance: `tg-konkurent-agent-announce-001`.
+
+> 548 рекламных объявлений, 1 825 публикаций в Instagram и 1 476 комментариев.
+>
+> Столько мой AI-агент собрал и разобрал по конкурентам за один рабочий день. На живом проекте.
+>
+> …
+>
+> В статье рассказал, как он устроен, как «смотрит» ролики и что ему нельзя без меня - ссылка на статью (https://ai.bysmr.uz/konkurent-agent)
+
+Use for: the shape of an announcement - fact hook, short why, link in the last sentence.
+
 ## Site-blog status
 
-No approved final site-blog anchor exists yet. The edited Task Tracker draft remains raw learning evidence until comments are resolved and Samir approves the publishable version.
+First approved site-blog anchor: `site-konkurent-agent-final-001` (full text at its `location`). Read the full article when writing a new personal build story. The edited Task Tracker draft remains raw learning evidence.

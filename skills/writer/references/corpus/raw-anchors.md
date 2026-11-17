@@ -88,3 +88,50 @@ Rejected model text:
 User feedback:
 
 > вот это убрать, не смешно плюс не в моем стиле
+
+## `site-konkurent-agent-final-001`
+
+```yaml
+content_id: konkurent-agent
+channel: site-blog
+source_type: user-edited
+date: 2026-11-17
+approval: approved
+canonical: true
+derived_from: site-konkurent-agent-ai-draft-002
+location: nnsmbd/smr-skills journal/articles/konkurent-agent/draft.md @ 835ef52 (AI drafts: ffc66ef, 4ace756); live https://ai.bysmr.uz/konkurent-agent
+```
+
+Samir rewrote the AI draft himself and approved the result (GATE 2). Observed edits: every `—` became ` - `; `Meta Ads Library` → `Фейсбук`, `Instagram` in running text → `инста`, `подписи` → `текста`; `глупый` → `тупой`, `динамичные ролики с продуктом` → `крутые видео`; added `Да, ужас.` after the key number; cut the sections «Что сломалось по дороге» and «Ограничения»; earlier asked to remove the findings block. Explicit feedback during drafting: the central idea is «я, таргетолог, собрал агента, который делает X»; the drafts were too polished; invented details (a joke, «за неделю», «пять минут», «название придумывал мучительно», «бесит») had to go.
+
+## `tg-konkurent-agent-announce-001`
+
+```yaml
+content_id: konkurent-agent
+channel: telegram
+source_type: user-edited
+date: 2026-11-17
+approval: approved
+canonical: false
+derived_from: tg-konkurent-agent-ai-draft-001
+location: nnsmbd/smr-skills journal/articles/konkurent-agent/telegram.md @ 9598830 (AI draft: 266db28)
+```
+
+Published by Samir in t.me/bysmruz. Edits to the AI draft: removed the «Что я из этого вынес» list; moved the link into the last sentence («…без меня - ссылка на статью (url)»). Final length 917 characters.
+
+## `feedback-journal-edits-approved-001`
+
+```yaml
+content_id: konkurent-agent
+channel: core
+source_type: explicit-feedback
+date: 2026-11-18
+approval: approved
+canonical: false
+derived_from: site-konkurent-agent-final-001
+```
+
+Samir approved all thirteen proposed learnings from the konkurent-agent edits:
+
+> пункты 1-13 утверждаю
+

@@ -17,6 +17,16 @@ Evidence status: strong. The supplied Telegram corpus is the primary evidence fo
 - `complex name → plain-language translation → personal setup by points`;
 - `verified discussion → grouped topics → От себя` for digests.
 
+## Article announcement
+
+Confirmed by `tg-konkurent-agent-announce-001`:
+
+`fact or number hook → who I am and why I needed it → the one key idea (what makes it different) → one concrete rule or example → link inside the last sentence`.
+
+- Do not repeat the article's lessons as a list; the announcement sends the reader to the article.
+- Put the link at the end of the last sentence: «…что ему нельзя без меня - ссылка на статью (url)».
+- About 600-1000 characters; shorter only when the material is thin.
+
 ## Avoid
 
 - repeating the title as the first sentence;
