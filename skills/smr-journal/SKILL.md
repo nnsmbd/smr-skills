@@ -21,7 +21,7 @@ description: "Personal editorial route for SMR Journal (ai.bysmr.uz): find and s
 ## Старт и продолжение
 
 1. `python3 <skill>/scripts/journal.py status` — где база, какие темы ждут решения, на каком шаге каждая статья и что делать дальше. Начинать всегда с этого: так работа продолжается в новой сессии, в Claude Code и в Codex одинаково.
-2. Если база не выбрана — команда скажет. Место хранения ещё не утверждено владельцем: см. [state.md](references/state.md) → «Где хранить базу», спросить и только потом `init`.
+2. База — `journal/` в `nnsmbd/smr-skills` (решено владельцем). Если `status` говорит, что база не найдена: `journal.py init --base ~/orca/smr-skills/journal --remember` (существующие файлы не трогает).
 3. После каждого GATE и значимого шага — коммит базы (`git -C <base> add -A && git -C <base> commit -m "journal: …"`).
 
 ## Маршрут → какой файл читать

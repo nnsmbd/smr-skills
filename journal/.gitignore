@@ -1,0 +1,9 @@
+# SMR Journal working base: never commit secrets or raw private data.
+private/
+raw/
+*.env
+.env*
+*.key
+*.pem
+cookies*
+*.tmp
