@@ -1,3 +1,39 @@
 {
-  "sources": []
+  "sources": [
+    {
+      "kind": "github",
+      "path": "nnsmbd/smr-skills",
+      "label": "smr-skills",
+      "access": "private",
+      "added_at": "2026-11-17T08:26:48+00:00"
+    },
+    {
+      "kind": "github",
+      "path": "nnsmbd/smr-web",
+      "label": "smr-web",
+      "access": "private",
+      "added_at": "2026-11-17T08:26:48+00:00"
+    },
+    {
+      "kind": "github",
+      "path": "nnsmbd/task-tracker-bot",
+      "label": "task-tracker-bot",
+      "access": "private",
+      "added_at": "2026-11-17T08:26:48+00:00"
+    },
+    {
+      "kind": "github",
+      "path": "nnsmbd/smr-targeting",
+      "label": "smr-targeting",
+      "access": "private",
+      "added_at": "2026-11-17T08:26:48+00:00"
+    },
+    {
+      "kind": "github",
+      "path": "nnsmbd/smr-learningbot",
+      "label": "smr-learningbot",
+      "access": "private",
+      "added_at": "2026-11-17T08:26:48+00:00"
+    }
+  ]
 }

@@ -104,8 +104,12 @@ def slug_ok(slug: str) -> bool:
     return bool(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug)) and 3 <= len(slug) <= 120
 
 
+STOPWORDS = {"как", "что", "для", "это", "или", "при", "про", "без", "его", "мой", "моя", "the", "and", "how", "with"}
+
+
 def words(text: str) -> set:
-    return {w for w in re.findall(r"[a-zа-яё0-9]+", text.lower().replace("ё", "е")) if len(w) > 2}
+    return {w for w in re.findall(r"[a-zа-яё0-9]+", text.lower().replace("ё", "е"))
+            if len(w) > 2 and w not in STOPWORDS}
 
 
 # ---------------------------------------------------------------- base
@@ -217,7 +221,9 @@ def cmd_sources_add(args) -> None:
     base = resolve_base(args.base)
     require_base(base)
     data = read_json(base / "sources.json", {"sources": []})
-    path = str(Path(args.path).expanduser())
+    path = args.path if args.kind == "github" else str(Path(args.path).expanduser())
+    if args.kind == "github" and not re.fullmatch(r"[\w.-]+/[\w.-]+", path):
+        raise JournalError("github: путь вида owner/repo")
     if any(s["path"] == path for s in data["sources"]):
         raise JournalError(f"Источник уже есть: {path}")
     data["sources"].append({"kind": args.kind, "path": path, "label": args.label or Path(path).name,
@@ -237,6 +243,21 @@ def git_signals(path: Path, since: str, limit: int) -> list:
     return proc.stdout.splitlines()
 
 
+def github_signals(repo: str, days: int, limit: int) -> list:
+    """Commit subjects straight from GitHub via the authenticated `gh` CLI: no clone, no code."""
+    if not shutil.which("gh"):
+        return ["(gh не установлен — GitHub-источник не прочитан)"]
+    since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    proc = subprocess.run(
+        ["gh", "api", f"repos/{repo}/commits?since={since}&per_page={min(limit, 100)}",
+         "--jq", '.[] | (.commit.author.date[0:10] + " " + (.commit.message | split("\\n")[0]))'],
+        capture_output=True, text=True, timeout=60,
+    )
+    if proc.returncode != 0:
+        return [f"(GitHub недоступен: {proc.stderr.strip()[:120]})"]
+    return [line for line in proc.stdout.splitlines() if not line.split(" ", 1)[-1].startswith("Merge ")]
+
+
 def recent_files(path: Path, days: int, limit: int) -> list:
     cutoff = dt.datetime.now().timestamp() - days * 86400
     items = []
@@ -248,9 +269,38 @@ def recent_files(path: Path, days: int, limit: int) -> list:
     return [f"{dt.date.fromtimestamp(m).isoformat()} {f.relative_to(path)}" for m, f in items[:limit]]
 
 
-def published_articles(web: Path | None) -> list:
+def github_articles(repo: str) -> list:
+    """Journal articles on the default branch of smr-web on GitHub (titles and statuses only)."""
+    proc = subprocess.run(["gh", "api", f"repos/{repo}/contents/content/journal", "--jq", ".[] | .path"],
+                          capture_output=True, text=True, timeout=60) if shutil.which("gh") else None
+    if not proc or proc.returncode != 0:
+        return [{"slug": "?", "title": "(статьи на GitHub не прочитаны)", "status": "unknown"}]
+    result = []
+    for path in proc.stdout.split():
+        if not path.endswith(".md"):
+            continue
+        raw = subprocess.run(["gh", "api", f"repos/{repo}/contents/{path}", "-H", "Accept: application/vnd.github.raw"],
+                             capture_output=True, text=True, timeout=60)
+        front, _ = split_frontmatter(raw.stdout)
+        result.append({"slug": Path(path).stem, "title": front.get("title", ""), "status": front.get("status", "")})
+    return result
+
+
+def resolve_web(value: str | None):
+    """--web is a local smr-web checkout or a GitHub repo `owner/repo`."""
+    if not value:
+        return None
+    path = Path(value).expanduser()
+    if not path.exists() and re.fullmatch(r"[\w.-]+/[\w.-]+", value):
+        return value
+    return path
+
+
+def published_articles(web) -> list:
     if not web:
         return []
+    if isinstance(web, str):
+        return github_articles(web)
     journal = web / "content" / "journal"
     result = []
     for file in sorted(journal.glob("*.md")):
@@ -271,7 +321,12 @@ def cmd_scan(args) -> None:
     for src in sources:
         path = Path(src["path"]).expanduser()
         out.append(f"## {src['label']} ({src['kind']}, доступ: {src['access']})")
-        if not path.exists():
+        if src["kind"] == "github":
+            lines = github_signals(src["path"], args.days, args.limit)
+            if any(line.startswith("(") for line in lines):
+                missing.append(src["label"])
+            out += [f"- {line}" for line in lines] or ["- (нет коммитов в окне)"]
+        elif not path.exists():
             missing.append(src["label"])
             out.append("- (путь недоступен в этой среде)")
         elif src["kind"] == "repo":
@@ -279,7 +334,7 @@ def cmd_scan(args) -> None:
         else:
             out += [f"- {line}" for line in recent_files(path, args.days, args.limit)] or ["- (нет изменённых файлов в окне)"]
         out.append("")
-    web = Path(args.web).expanduser() if args.web else None
+    web = resolve_web(args.web)
     if web:
         out.append("## Уже в журнале (smr-web)")
         out += [f"- {a['slug']} · {a['status']} · {a['title']}" for a in published_articles(web)] or ["- (статей нет)"]
@@ -391,8 +446,7 @@ def cmd_dupes(args) -> None:
     if not query:
         raise JournalError("Пустой заголовок")
     candidates = [(t["id"], t.get("status", ""), t["title"]) for t in load_topics(base)]
-    web = Path(args.web).expanduser() if args.web else None
-    candidates += [(a["slug"], "web:" + a["status"], a["title"]) for a in published_articles(web)]
+    candidates += [(a["slug"], "web:" + a["status"], a["title"]) for a in published_articles(resolve_web(args.web))]
     hits = []
     for ident, status, title in candidates:
         common = query & words(title)
@@ -1083,7 +1137,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("status"); p.add_argument("--slug"); p.set_defaults(func=cmd_status)
     p = sub.add_parser("decisions"); p.add_argument("--last", type=int, default=20); p.set_defaults(func=cmd_decisions)
 
-    p = sub.add_parser("sources-add"); p.add_argument("--kind", choices=("repo", "notes", "articles", "telegram"), required=True)
+    p = sub.add_parser("sources-add"); p.add_argument("--kind", choices=("repo", "github", "notes", "articles", "telegram"), required=True)
     p.add_argument("--path", required=True); p.add_argument("--label"); p.add_argument("--access", default="private")
     p.set_defaults(func=cmd_sources_add)
     p = sub.add_parser("scan"); p.add_argument("--days", type=int, default=30); p.add_argument("--limit", type=int, default=40)

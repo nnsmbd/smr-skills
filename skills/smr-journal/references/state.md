@@ -68,12 +68,12 @@ private/                в Git не попадает: сырые выгрузк�
 ```bash
 J="python3 <skill>/scripts/journal.py"
 $J status [--slug S]                       # где мы и что дальше
-$J sources-add --kind repo|notes|articles|telegram --path P --access private|public
-$J scan --days 30 --web <smr-web>          # сводка сигналов → runs/*-signals.md
+$J sources-add --kind repo|github|notes|articles|telegram --path P --access private|public   # github: owner/repo, читает заголовки коммитов через gh
+$J scan --days 30 --web nnsmbd/smr-web     # сводка сигналов → runs/*-signals.md (--web: папка или GitHub-репо)
 $J run-open [--mode manual|auto]           # → run-id
 $J topic-add --run R --file card.json      # валидирует карточку; максимум 5 за запуск
 $J run-close --run R [--note "почему 0"] [--gap …] [--question …]
-$J dupes --title "…" --web <smr-web>       # пересечения с темами и статьями
+$J dupes --title "…" --web nnsmbd/smr-web  # пересечения с темами и статьями
 $J decide topic approve|reject|park --topic T --quote/--reason
 $J article-start --topic T --slug S [--format …] [--category …]
 $J claims-check --slug S

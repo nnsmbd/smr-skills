@@ -185,6 +185,18 @@ class DiscoveryScenarios(JournalCase):
         out = self.run_ok("dupes", "--title", "Telegram-бот как личная операционная система", "--web", str(self.web))
         self.assertIn("task-tr4cker", out)
 
+    def test_github_source_is_validated_and_missing_gh_is_a_gap(self):
+        self.run_fail("sources-add", "--kind", "github", "--path", "not a repo")
+        self.run_ok("sources-add", "--kind", "github", "--path", "nnsmbd/smr-web", "--label", "smr-web")
+        original = journal.shutil.which
+        journal.shutil.which = lambda name: None
+        try:
+            signals = Path(self.run_ok("scan").strip()).read_text(encoding="utf-8")
+        finally:
+            journal.shutil.which = original
+        self.assertIn("gh не установлен", signals)
+        self.assertIn("smr-web: недоступен", signals)
+
     def test_auto_discovery_is_not_active_without_approved_schedule(self):
         self.assertIn("не настроен", self.run_ok("auto", "status"))
         self.run_fail("auto", "record-schedule", "--schedule-id", "x")
