@@ -6,13 +6,13 @@
   "format": "guide",
   "depth": "standard",
   "category": null,
-  "web": "/private/tmp/claude-501/-Users-samir-Library-Application-Support-Claude-scratch-workspaces-2eadd9a5-1abc-4b46-8993-36ef62f114af-e7e2acac-da41-4f64-b81f-66c68e33193e-scratch-2026-11-17-dfe481/8fdd064b-895a-4c19-a285-d1fb70e6c65a/scratchpad/smr-journal-konkurent",
+  "web": "/private/tmp/claude-501/-Users-samir-Library-Application-Support-Claude-scratch-workspaces-2eadd9a5-1abc-4b46-8993-36ef62f114af-e7e2acac-da41-4f64-b81f-66c68e33193e-scratch-2026-11-17-dfe481/8fdd064b-895a-4c19-a285-d1fb70e6c65a/scratchpad/smr-cover-v2",
   "gates": {
     "draft": {
       "decision": "approve",
-      "sha": "67e4e41e7e99e078d22c9a6d67dc9f5d5497ee89354670ead7b7751a5a5e9500",
-      "at": "2026-11-17T13:48:31+00:00",
-      "quote": "Да, одобряю (повторно: добавлены cover/coverAlt и строка схемы)",
+      "sha": "620c25e79037c619bba2e3761df1233269720de26ccdb2a1898876dfd805f832",
+      "at": "2026-11-17T14:19:07+00:00",
+      "quote": "смени еще плиз постер главный на сайте (новая обложка cover-v2.webp; в тексте изменены только cover и coverAlt)",
       "reason": null
     },
     "concepts": {
@@ -24,48 +24,48 @@
     },
     "visuals": {
       "decision": "approve",
-      "sha": "ca8612adcb2f2854ebe65ea1d0b9b185bd035f12a9309986791382036e84f7c0",
-      "at": "2026-11-17T13:47:13+00:00",
-      "quote": "Да, одобряю (обложка cover.webp из Higgsfield + схема scheme-stages.webp; по схеме ранее: «Норм, оставляем»)",
+      "sha": "b6a0dc6f08d6ff3f326e2d0fddc1d128532f0601d1a90c116073853c72700ad4",
+      "at": "2026-11-17T14:19:07+00:00",
+      "quote": "смени еще плиз постер главный на сайте (новая обложка cover-v2.webp; в тексте изменены только cover и coverAlt)",
       "reason": null
     },
     "site": {
       "decision": "approve",
-      "sha": "049f602fc6d95ab220ee06218b4f3b9151d5928e6ab7e23acbdb110eb95951c5",
-      "at": "2026-11-17T13:51:06+00:00",
-      "quote": "да, публикуем, только этапы не отслеживаются",
+      "sha": "9c1f84603d5ba964d768ba763e2e041c6b7f99b1f374d6367e13603bc4313772",
+      "at": "2026-11-17T14:21:12+00:00",
+      "quote": "смени еще плиз постер главный на сайте (новая обложка cover-v2.webp; в тексте изменены только cover и coverAlt)",
       "reason": null
     }
   },
   "checks": {
     "build": {
       "result": "ok",
-      "sha": "049f602fc6d95ab220ee06218b4f3b9151d5928e6ab7e23acbdb110eb95951c5",
-      "at": "2026-11-17T13:51:06+00:00",
+      "sha": "9c1f84603d5ba964d768ba763e2e041c6b7f99b1f374d6367e13603bc4313772",
+      "at": "2026-11-17T14:19:29+00:00",
       "problems": [],
       "parser": "разделов: 9"
     },
     "preview": {
       "result": "ok",
-      "sha": "049f602fc6d95ab220ee06218b4f3b9151d5928e6ab7e23acbdb110eb95951c5",
-      "at": "2026-11-17T13:49:27+00:00",
-      "note": "desktop 800px + mobile 375px: обложка и схема грузятся, 9 разделов в ToC, без горизонтального переполнения; на телефоне схема 335px — подписи блоков мелкие, увеличения по тапу нет; в консоли только известный dev-варнинг nonce"
+      "sha": "9c1f84603d5ba964d768ba763e2e041c6b7f99b1f374d6367e13603bc4313772",
+      "at": "2026-11-17T14:21:12+00:00",
+      "note": "desktop: обложка cover-v2 1600px грузится, alt обновлён"
     },
     "live": {
       "result": "ok",
       "url": "https://ai.bysmr.uz/konkurent-agent",
-      "at": "2026-11-17T13:59:04+00:00",
+      "at": "2026-11-17T14:23:06+00:00",
       "problems": []
     }
   },
   "publications": {
     "site": {
       "status": "live",
-      "at": "2026-11-17T13:59:42+00:00",
+      "at": "2026-11-17T14:23:22+00:00",
       "publishedAt": "2026-11-17",
       "url": "https://ai.bysmr.uz/konkurent-agent",
-      "commit": "0ab6e7c",
-      "note": "deploy.sh ok; verify-live ok; ToC подсветка проверена на проде"
+      "commit": "936ff5b",
+      "note": "новая обложка cover-v2; verify-live ok"
     }
   },
   "telegram_planned": true,
@@ -121,9 +121,33 @@
     {
       "at": "2026-11-17T13:59:42+00:00",
       "event": "publish:site:live"
+    },
+    {
+      "at": "2026-11-17T14:19:07+00:00",
+      "event": "gate:draft:approve",
+      "sha": "620c25e79037c619bba2e3761df1233269720de26ccdb2a1898876dfd805f832"
+    },
+    {
+      "at": "2026-11-17T14:19:07+00:00",
+      "event": "gate:visuals:approve",
+      "sha": "b6a0dc6f08d6ff3f326e2d0fddc1d128532f0601d1a90c116073853c72700ad4"
+    },
+    {
+      "at": "2026-11-17T14:19:16+00:00",
+      "event": "assembled",
+      "sha": "9c1f84603d5ba964d768ba763e2e041c6b7f99b1f374d6367e13603bc4313772"
+    },
+    {
+      "at": "2026-11-17T14:21:12+00:00",
+      "event": "gate:site:approve",
+      "sha": "9c1f84603d5ba964d768ba763e2e041c6b7f99b1f374d6367e13603bc4313772"
+    },
+    {
+      "at": "2026-11-17T14:23:22+00:00",
+      "event": "publish:site:live"
     }
   ],
   "created_at": "2026-11-17T08:34:16+00:00",
-  "updated_at": "2026-11-17T13:59:42+00:00",
-  "assembled_sha": "049f602fc6d95ab220ee06218b4f3b9151d5928e6ab7e23acbdb110eb95951c5"
+  "updated_at": "2026-11-17T14:23:22+00:00",
+  "assembled_sha": "9c1f84603d5ba964d768ba763e2e041c6b7f99b1f374d6367e13603bc4313772"
 }
