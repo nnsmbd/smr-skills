@@ -37,6 +37,7 @@ description: "Personal editorial route for SMR Journal (ai.bysmr.uz): find and s
 | 7. Сборка | Markdown в smr-web, проверки, предпросмотр | проверка сборки | [publish.md](references/publish.md) |
 | 8. Сайт | коммит, деплой, проверка живой страницы | **GATE 5** публикация сайта | publish.md |
 | 9. Telegram | анонс, не копия статьи | **GATE 6** публикация в Telegram | publish.md |
+| 10. Соцсети | карусель Instagram, сценарий видео — только выбранные владельцем | отдельное «ок» на каждый материал и на публикацию | [social.md](references/social.md) |
 
 Читать только файл текущего шага. Команды и форматы данных — [state.md](references/state.md).
 
