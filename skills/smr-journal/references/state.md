@@ -80,7 +80,8 @@ $J claims-check --slug S
 $J decide draft|concepts|visuals|site|telegram approve|reject|revise --slug S --quote/--reason
 $J visuals-none --slug S                   # после утверждённых концепций «count: 0»
 $J telegram-skip --slug S --reason "…"
-$J assemble --slug S --web <smr-web>       # draft + visuals/final → smr-web
+$J assemble --slug S --web <smr-web>       # draft + visuals/final (+ placement.json) → smr-web
+$J sync-from-web --slug S [--web <smr-web>]  # правка на сайте (админка) → draft.md; админка = решение владельца
 $J check --slug S [--allow-placeholders]   # статика + парсер сайта lib/journal-files.ts
 $J check-record --slug S --kind preview --result ok|fail --note "что проверено"
 $J publish-prepare --slug S                # после GATE 5: status published + publishedAt

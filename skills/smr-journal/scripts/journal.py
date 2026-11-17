@@ -490,7 +490,9 @@ def gate_artifact_files(base: Path, slug: str, gate: str, state: dict) -> list:
     if gate == "concepts":
         return [folder / "visuals" / "concepts.md"]
     if gate == "visuals":
-        return sorted((folder / "visuals" / "final").glob("*"))
+        placement = folder / "visuals" / "placement.json"
+        extra = [placement] if placement.exists() else []
+        return sorted((folder / "visuals" / "final").glob("*")) + extra
     if gate == "telegram":
         return [folder / "telegram.md"]
     if gate == "site":
@@ -774,6 +776,7 @@ def cmd_assemble(args) -> None:
         raise JournalError("draft.md: slug во frontmatter должен совпадать с адресом статьи")
     if front.get("status") != "draft":
         raise JournalError("draft.md: до GATE 5 статус только draft")
+    draft = apply_placement(draft, args.slug, article_dir(base, args.slug) / "visuals")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(draft if draft.endswith("\n") else draft + "\n", encoding="utf-8")
     images = sorted((article_dir(base, args.slug) / "visuals" / "final").glob("*"))
@@ -787,6 +790,105 @@ def cmd_assemble(args) -> None:
     state["history"].append({"at": now(), "event": "assembled", "sha": state["assembled_sha"]})
     save_state(base, args.slug, state)
     print(f"Собрано в {target} ({len(images)} изобр.)")
+
+
+def apply_placement(draft: str, slug: str, visuals: Path) -> str:
+    """Put the approved images into the article at assembly time.
+
+    `visuals/placement.json` belongs to GATE 4, not to the text: placing a
+    cover or a scheme no longer changes draft.md and no longer resets GATE 2.
+
+        {"cover": {"file": "cover.webp", "alt": "…"},
+         "inline": [{"after": "<exact line of draft.md>", "file": "scheme.webp",
+                     "alt": "…", "caption": "…"}]}
+    """
+    path = visuals / "placement.json"
+    if not path.exists():
+        return draft
+    placement = read_json(path)
+    final = visuals / "final"
+    url = lambda name: f"/blog/articles/{slug}/{name}"
+    text = draft.replace("\r\n", "\n")
+
+    def need(name: str) -> None:
+        if not (final / name).is_file():
+            raise JournalError(f"placement.json: нет файла visuals/final/{name}")
+
+    cover = placement.get("cover")
+    if cover:
+        need(cover["file"])
+        front, _ = split_frontmatter(text)
+        if front.get("cover") and front["cover"] != url(cover["file"]):
+            raise JournalError("Обложка задана и в draft.md, и в placement.json по-разному — оставить одно место")
+        if not front.get("cover"):
+            lines = [f"cover: {url(cover['file'])}", f"coverAlt: {cover['alt']}"]
+            text = re.sub(r"\n---\n", "\n" + "\n".join(lines) + "\n---\n", text, count=1)
+
+    for item in placement.get("inline", []):
+        need(item["file"])
+        caption = f' "{item["caption"]}"' if item.get("caption") else ""
+        image = f"![{item['alt']}]({url(item['file'])}{caption})"
+        if url(item["file"]) in text:
+            continue
+        rows = text.split("\n")
+        hits = [i for i, row in enumerate(rows) if row.strip() == item["after"].strip()]
+        if len(hits) != 1:
+            raise JournalError(f"placement.json: строка «{item['after'][:60]}» должна встречаться в тексте ровно один раз (найдено {len(hits)})")
+        rows[hits[0]:hits[0] + 1] = [rows[hits[0]], "", image]
+        text = "\n".join(rows)
+    return text
+
+
+def cmd_sync_from_web(args) -> None:
+    """Bring an owner's edit made on the site (admin editor) back into the base.
+
+    The admin commits straight to smr-web main. Without this, the next
+    `assemble` refuses (the site differs from the last assembly) and the
+    base keeps an outdated draft. Only commits made by the admin editor are
+    taken as the owner's decision; anything else needs his explicit words.
+    """
+    base = resolve_base(args.base)
+    state = load_state(base, args.slug)
+    web = Path(args.web or state.get("web") or "").expanduser().resolve()
+    md = web_md(web, args.slug)
+    if not md.exists():
+        raise JournalError(f"нет {md}")
+    rel = md.relative_to(web)
+    proc = subprocess.run(["git", "-C", str(web), "log", "-1", "--format=%h%x00%s", "--", str(rel)],
+                          capture_output=True, text=True)
+    if proc.returncode or "\0" not in proc.stdout:
+        raise JournalError("Не удалось прочитать историю файла в smr-web (git log)")
+    commit, subject = proc.stdout.strip().split("\0", 1)
+    if git_dirty(web, [md]):
+        raise JournalError("Файл статьи в smr-web изменён и не закоммичен — синхронизировать можно только коммит")
+    from_admin = "правка из админки" in subject
+
+    text = md.read_text(encoding="utf-8")
+    text = re.sub(r"^(publishedAt|updatedAt):.*\n", "", text, flags=re.M)
+    text = re.sub(r"^status:.*$", "status: draft", text, count=1, flags=re.M)
+    draft_path = article_dir(base, args.slug) / "draft.md"
+    if draft_path.read_text(encoding="utf-8") == text:
+        print("Черновик уже совпадает с сайтом.")
+        return
+    draft_path.write_text(text, encoding="utf-8")
+    state["web"] = str(web)
+    state["assembled_sha"] = web_build_sha(web, args.slug)
+    state["history"].append({"at": now(), "event": "synced-from-web", "commit": commit, "admin": from_admin})
+    save_state(base, args.slug, state)
+    if from_admin:
+        quote = f"правка владельца в админке сайта, коммит {commit}: {subject}"
+        for gate in ("draft", "site"):
+            sha = gate_sha(base, args.slug, gate, state)
+            state["gates"][gate] = {"decision": "approve", "sha": sha, "at": now(), "quote": quote,
+                                    "reason": None, "source": "admin"}
+            state["history"].append({"at": now(), "event": f"gate:{gate}:approve", "sha": sha, "source": "admin"})
+            log_decision(base, {"gate": gate, "slug": args.slug, "decision": "approve", "quote": quote, "source": "admin"})
+        snapshot(base, args.slug, "draft", state, state["gates"]["draft"]["sha"])
+        save_state(base, args.slug, state)
+        print(f"Синхронизировано с {commit} (админка): текст и сайт записаны как одобренные владельцем.")
+    else:
+        print(f"Синхронизировано с {commit} ({subject}). Это не правка из админки — "
+              "текст нужно заново показать владельцу (GATE 2).")
 
 
 def image_size(path: Path):
@@ -1167,6 +1269,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("assemble"); p.add_argument("--slug", required=True); p.add_argument("--web", required=True)
     p.set_defaults(func=cmd_assemble)
+    p = sub.add_parser("sync-from-web"); p.add_argument("--slug", required=True); p.add_argument("--web")
+    p.set_defaults(func=cmd_sync_from_web)
     p = sub.add_parser("check"); p.add_argument("--slug", required=True); p.add_argument("--web")
     p.add_argument("--allow-placeholders", action="store_true"); p.add_argument("--no-parser", action="store_true")
     p.set_defaults(func=cmd_check)
