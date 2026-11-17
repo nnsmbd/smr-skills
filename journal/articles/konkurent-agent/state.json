@@ -9,11 +9,11 @@
   "web": "/Users/samir/Library/Application Support/Claude/scratch-workspaces/2eadd9a5-1abc-4b46-8993-36ef62f114af/e7e2acac-da41-4f64-b81f-66c68e33193e/scratch-2026-11-17-dfe481",
   "gates": {
     "draft": {
-      "decision": "revise",
-      "sha": "ce54f4743e951321826a34f5008efad72191c2e0b0bb0df5536159ee8ac09364",
-      "at": "2026-11-17T09:28:12+00:00",
-      "quote": null,
-      "reason": "Убрать блок «Что он нашёл»; тон слишком гладкий — переписать ближе к постам владельца (разговорно, самоирония, короткие абзацы, меньше жирного)"
+      "decision": "approve",
+      "sha": "923ee80ef4280ee78b0862706dd3178488b34e7c2645108c8583e64faa55c328",
+      "at": "2026-11-17T09:39:38+00:00",
+      "quote": "вот финал: [текст статьи владельца, положен в draft.md дословно, оформлены только заголовки и списки Markdown]",
+      "reason": null
     }
   },
   "checks": {
@@ -38,8 +38,13 @@
       "at": "2026-11-17T09:28:12+00:00",
       "event": "gate:draft:revise",
       "sha": "ce54f4743e951321826a34f5008efad72191c2e0b0bb0df5536159ee8ac09364"
+    },
+    {
+      "at": "2026-11-17T09:39:38+00:00",
+      "event": "gate:draft:approve",
+      "sha": "923ee80ef4280ee78b0862706dd3178488b34e7c2645108c8583e64faa55c328"
     }
   ],
   "created_at": "2026-11-17T08:34:16+00:00",
-  "updated_at": "2026-11-17T09:28:12+00:00"
+  "updated_at": "2026-11-17T09:39:38+00:00"
 }
