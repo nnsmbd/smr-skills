@@ -25,6 +25,21 @@ for name in ghostedit ffmpeg hyper shorts openmon; do
 done
 ```
 
+## Установка в Claude Code
+
+Те же обёртки, другой каталог профиля. Исходники общие с Codex (`~/.local/share/smr-video-skills`):
+
+```bash
+bash skills/video/install-runtimes.sh
+for name in ghostedit ffmpeg hyper shorts openmon; do
+  target="$HOME/.claude/skills/$name"
+  [ -e "$target" ] && { printf 'Already exists: %s\n' "$target"; continue; }
+  cp -R "skills/video/$name" "$target"
+done
+```
+
+В Claude Code рядом могут стоять навыки `hyperframes*` из плагина HeyGen: `hyper` — закреплённая версия для SMR, вызывать её явно.
+
 Версии закреплены в [sources.tsv](sources.tsv). Исходники остаются в `~/.local/share/smr-video-skills` с лицензиями авторов. Для обновления сохраните прежнюю папку и установите новую ревизию из обновлённого списка.
 
 Перед первым заданием проверьте зависимости выбранного этапа по документации исходного проекта. FFmpeg использует Python 3.10+, FFmpeg 6.1+ и ffprobe. HyperFrames использует Node.js и CLI. Ghost Editor, Claude Shorts и OpenMontage могут требовать дополнительные Python-пакеты, модели или Remotion. Внешние аккаунты, медиатеки и ключи настраиваются для конкретной задачи.
