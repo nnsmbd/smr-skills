@@ -9,7 +9,7 @@ html,body{width:1080px;height:1350px;background:var(--bg);color:var(--ink)}
 body{position:relative;padding:72px;font-family:Inter,sans-serif;overflow:hidden}
 .top,.bottom{position:absolute;left:72px;right:72px;display:flex;justify-content:space-between;
  font:400 22px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.top{top:72px}.bottom{bottom:72px}
+.top{top:72px;z-index:5}.bottom{bottom:72px;z-index:5}
 .top b{color:var(--accent-b);font-weight:400}
 .bottom .next{color:var(--ink);letter-spacing:0}
 .content{position:absolute;left:72px;right:72px;top:180px;bottom:180px;display:flex;flex-direction:column}
@@ -23,12 +23,19 @@ p+p{margin-top:32px}
  clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
 </style></head><body>
 <div class="top"><span><b>SMR</b> / Журнал</span><span>07 / 07</span></div>
-
+<div class="s7" style="position:absolute;inset:0">
 <style>
 .cta{margin-top:auto}
 .cta .site{font:800 84px/1 Unbounded,sans-serif;letter-spacing:-.03em;margin-top:28px}
 .cta .hint{margin-top:28px;font:400 26px "Geist Mono",monospace;color:var(--muted);letter-spacing:.04em}
 </style>
+<style>
+.eye7{position:absolute;width:700px;height:700px;right:-210px;top:560px}
+.eye7 .shell{position:absolute;inset:0;background:url('eye-shell.png') center/contain no-repeat;opacity:.9}
+.eye7 .iris{position:absolute;width:256px;height:256px;left:256px;top:229px;background:url('eye-iris.png') center/contain no-repeat}
+.s7 .cta{position:relative;z-index:2}
+</style>
+<div class="eye7"><div class="iris"></div><div class="shell"></div></div>
 <div class="content">
 <div class="kicker">Полный разбор</div>
 <h2>Как агент «смотрит» ролики, что ему нельзя без меня и что дало реальное исследование</h2>
@@ -37,6 +44,6 @@ p+p{margin-top:32px}
 <div class="hint">ссылка в шапке профиля</div>
 </div>
 </div>
-
+</div>
 <div class="bottom"><span>ai.bysmr.uz</span><span></span></div>
 </body></html>

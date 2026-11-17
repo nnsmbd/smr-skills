@@ -9,7 +9,7 @@ html,body{width:1080px;height:1350px;background:var(--bg);color:var(--ink)}
 body{position:relative;padding:72px;font-family:Inter,sans-serif;overflow:hidden}
 .top,.bottom{position:absolute;left:72px;right:72px;display:flex;justify-content:space-between;
  font:400 22px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.top{top:72px}.bottom{bottom:72px}
+.top{top:72px;z-index:5}.bottom{bottom:72px;z-index:5}
 .top b{color:var(--accent-b);font-weight:400}
 .bottom .next{color:var(--ink);letter-spacing:0}
 .content{position:absolute;left:72px;right:72px;top:180px;bottom:180px;display:flex;flex-direction:column}
@@ -23,7 +23,7 @@ p+p{margin-top:32px}
  clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
 </style></head><body>
 <div class="top"><span><b>SMR</b> / Журнал</span><span>01 / 07</span></div>
-
+<div class="s1" style="position:absolute;inset:0">
 <style>
 .art{position:absolute;left:0;right:0;top:0;height:820px;
  background:url('cover-v2.webp') 72% center/cover no-repeat}
@@ -36,6 +36,6 @@ p+p{margin-top:32px}
 <div class="art"></div>
 <div class="cover"><div class="kicker">AI · Конкуренты</div>
 <h1>Я собрал AI-агента, который за день изучает конкурентов</h1></div>
-
+</div>
 <div class="bottom"><span>ai.bysmr.uz</span><span class="next">листай →</span></div>
 </body></html>

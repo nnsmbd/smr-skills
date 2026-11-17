@@ -23,7 +23,7 @@ html,body{width:1080px;height:1350px;background:var(--bg);color:var(--ink)}
 body{position:relative;padding:72px;font-family:Inter,sans-serif;overflow:hidden}
 .top,.bottom{position:absolute;left:72px;right:72px;display:flex;justify-content:space-between;
  font:400 22px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.top{top:72px}.bottom{bottom:72px}
+.top{top:72px;z-index:5}.bottom{bottom:72px;z-index:5}
 .top b{color:var(--accent-b);font-weight:400}
 .bottom .next{color:var(--ink);letter-spacing:0}
 .content{position:absolute;left:72px;right:72px;top:180px;bottom:180px;display:flex;flex-direction:column}
@@ -38,13 +38,14 @@ p+p{margin-top:32px}
 """
 
 def page(n, body, next_label="листай →"):
+    body = body  # slide-scoped classes: s1…s7
     bottom_right = f'<span class="next">{next_label}</span>' if next_label else '<span></span>'
     return f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Inter:wght@400;600&display=block" rel="stylesheet">
 <script>document.fonts&&["400 16px Unbounded","800 76px Unbounded","700 56px Unbounded","600 34px Unbounded","400 38px Inter","600 40px Inter"].forEach(f=>document.fonts.load(f))</script>
 <style>{CSS}</style></head><body>
 <div class="top"><span><b>SMR</b> / Журнал</span><span>{n:02d} / {TOTAL:02d}</span></div>
-{body}
+<div class="s{n}" style="position:absolute;inset:0">{body}</div>
 <div class="bottom"><span>ai.bysmr.uz</span>{bottom_right}</div>
 </body></html>"""
 
@@ -75,8 +76,13 @@ slides.append(page(2, """
 .num b{font:800 132px/1 Unbounded,sans-serif;letter-spacing:-.04em;min-width:470px;white-space:nowrap}
 .num b i{display:inline-block;width:.3em}
 .num span{font:400 36px/1.3 Inter,sans-serif;color:var(--soft)}
-.punch{margin-top:auto;display:flex;align-items:center;gap:22px;font:600 40px/1.3 Inter,sans-serif}
+.punch{margin-top:auto;display:flex;align-items:center;gap:22px;font:600 40px/1.3 Inter,sans-serif;position:relative;z-index:2}
+.iris2{position:absolute;width:760px;height:760px;right:-250px;bottom:-230px;
+ background:url('eye-iris.png') center/contain no-repeat;opacity:.55;transform:rotate(-12deg)}
+.iris2::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(10,10,10,.0),rgba(10,10,10,.35))}
+.content,.top,.bottom{z-index:2}
 </style>
+<div class="iris2"></div>
 <div class="content">
 <div class="nums">
 <div class="num"><b>548</b><span>рекламных объявлений</span></div>
@@ -89,6 +95,15 @@ slides.append(page(2, """
 
 # 03 — зачем
 slides.append(page(3, """
+<style>
+.strip3{position:absolute;left:0;right:0;bottom:150px;height:300px;
+ background:url('cover-v2.webp') 80% 42%/1500px auto no-repeat;
+ clip-path:polygon(0 14%,7% 8%,15% 13%,26% 5%,38% 11%,52% 4%,63% 12%,77% 6%,88% 13%,100% 7%,100% 92%,90% 86%,78% 95%,64% 88%,50% 96%,37% 87%,24% 94%,11% 86%,0 93%)}
+.strip3::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.15),rgba(10,10,10,.0) 40%,rgba(10,10,10,.6))}
+.s3 .content{bottom:480px}
+.s3 .content>div[style]{margin-top:48px!important}
+</style>
+<div class="strip3"></div>
 <div class="content">
 <div class="kicker">Зачем мне свой агент</div>
 <h2>Я таргетолог. Перед рекламой мне нужно понять рынок</h2>
@@ -129,6 +144,14 @@ slides.append(page(4, """
 
 # 05 — стоп после каждого этапа
 slides.append(page(5, """
+<style>
+.stop5{position:absolute;width:400px;height:400px;right:-40px;top:420px;background:var(--accent);
+ clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);
+ display:flex;align-items:center;padding-left:62px;font:800 112px/1 Unbounded,sans-serif;letter-spacing:-.04em;color:#fff}
+.s5 .content>div[style]{position:relative;z-index:2}
+.s5 h2{max-width:720px}
+</style>
+<div class="stop5">ок?</div>
 <div class="content">
 <div class="kicker">Главное в нём не объём</div>
 <h2>Он не делает ни шага без&nbsp;меня</h2>
@@ -167,6 +190,13 @@ slides.append(page(7, """
 .cta .site{font:800 84px/1 Unbounded,sans-serif;letter-spacing:-.03em;margin-top:28px}
 .cta .hint{margin-top:28px;font:400 26px "Geist Mono",monospace;color:var(--muted);letter-spacing:.04em}
 </style>
+<style>
+.eye7{position:absolute;width:700px;height:700px;right:-210px;top:560px}
+.eye7 .shell{position:absolute;inset:0;background:url('eye-shell.png') center/contain no-repeat;opacity:.9}
+.eye7 .iris{position:absolute;width:256px;height:256px;left:256px;top:229px;background:url('eye-iris.png') center/contain no-repeat}
+.s7 .cta{position:relative;z-index:2}
+</style>
+<div class="eye7"><div class="iris"></div><div class="shell"></div></div>
 <div class="content">
 <div class="kicker">Полный разбор</div>
 <h2>Как агент «смотрит» ролики, что ему нельзя без меня и что дало реальное исследование</h2>
