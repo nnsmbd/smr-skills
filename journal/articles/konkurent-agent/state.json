@@ -28,13 +28,20 @@
       "at": "2026-11-17T13:47:13+00:00",
       "quote": "Да, одобряю (обложка cover.webp из Higgsfield + схема scheme-stages.webp; по схеме ранее: «Норм, оставляем»)",
       "reason": null
+    },
+    "site": {
+      "decision": "approve",
+      "sha": "049f602fc6d95ab220ee06218b4f3b9151d5928e6ab7e23acbdb110eb95951c5",
+      "at": "2026-11-17T13:51:06+00:00",
+      "quote": "да, публикуем, только этапы не отслеживаются",
+      "reason": null
     }
   },
   "checks": {
     "build": {
       "result": "ok",
       "sha": "049f602fc6d95ab220ee06218b4f3b9151d5928e6ab7e23acbdb110eb95951c5",
-      "at": "2026-11-17T13:48:32+00:00",
+      "at": "2026-11-17T13:51:06+00:00",
       "problems": [],
       "parser": "разделов: 9"
     },
@@ -45,7 +52,16 @@
       "note": "desktop 800px + mobile 375px: обложка и схема грузятся, 9 разделов в ToC, без горизонтального переполнения; на телефоне схема 335px — подписи блоков мелкие, увеличения по тапу нет; в консоли только известный dev-варнинг nonce"
     }
   },
-  "publications": {},
+  "publications": {
+    "site": {
+      "status": "not_deployed",
+      "at": "2026-11-17T13:52:45+00:00",
+      "publishedAt": "2026-11-17",
+      "url": null,
+      "commit": "0ab6e7c",
+      "note": "push в main прошёл (0ab6e7c, + 890c52c подсветка ToC); SSH 187.7.70.33:22 таймаут из текущей сети — нужен VPN, деплой не выполнен"
+    }
+  },
   "telegram_planned": true,
   "history": [
     {
@@ -86,9 +102,18 @@
       "at": "2026-11-17T13:48:32+00:00",
       "event": "assembled",
       "sha": "049f602fc6d95ab220ee06218b4f3b9151d5928e6ab7e23acbdb110eb95951c5"
+    },
+    {
+      "at": "2026-11-17T13:51:06+00:00",
+      "event": "gate:site:approve",
+      "sha": "049f602fc6d95ab220ee06218b4f3b9151d5928e6ab7e23acbdb110eb95951c5"
+    },
+    {
+      "at": "2026-11-17T13:52:45+00:00",
+      "event": "publish:site:not_deployed"
     }
   ],
   "created_at": "2026-11-17T08:34:16+00:00",
-  "updated_at": "2026-11-17T13:49:27+00:00",
+  "updated_at": "2026-11-17T13:52:45+00:00",
   "assembled_sha": "049f602fc6d95ab220ee06218b4f3b9151d5928e6ab7e23acbdb110eb95951c5"
 }
