@@ -3,3 +3,4 @@
 {"at": "2026-11-17T09:39:38+00:00", "gate": "draft", "slug": "konkurent-agent", "decision": "approve", "quote": "вот финал: [текст статьи владельца, положен в draft.md дословно, оформлены только заголовки и списки Markdown]", "reason": null}
 {"at": "2026-11-17T10:01:17+00:00", "gate": "concepts", "slug": "konkurent-agent", "decision": "approve", "quote": "да, согласовываю и пиши промпт", "reason": null}
 {"at": "2026-11-17T13:47:13+00:00", "gate": "visuals", "slug": "konkurent-agent", "decision": "approve", "quote": "Да, одобряю (обложка cover.webp из Higgsfield + схема scheme-stages.webp; по схеме ранее: «Норм, оставляем»)", "reason": null}
+{"at": "2026-11-17T13:48:31+00:00", "gate": "draft", "slug": "konkurent-agent", "decision": "approve", "quote": "Да, одобряю (повторно: добавлены cover/coverAlt и строка схемы)", "reason": null}
