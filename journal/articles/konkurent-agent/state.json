@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "slug": "konkurent-agent",
+  "topic": "t-20261117-133048891",
+  "title": "Как я научил AI-агента исследовать конкурентов этапами: реклама, Instagram и видео — с доказательством под каждым выводом",
+  "format": "guide",
+  "depth": "standard",
+  "category": null,
+  "web": null,
+  "gates": {},
+  "checks": {},
+  "publications": {},
+  "telegram_planned": true,
+  "history": [
+    {
+      "at": "2026-11-17T08:34:16+00:00",
+      "event": "started"
+    }
+  ],
+  "created_at": "2026-11-17T08:34:16+00:00",
+  "updated_at": "2026-11-17T08:34:16+00:00"
+}
