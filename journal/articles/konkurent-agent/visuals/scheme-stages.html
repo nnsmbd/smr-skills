@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- Схема «6 этапов с остановками» для konkurent-agent. Рендер: scripts/render_visual.mjs -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;600&family=Geist+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0A; --surface: #111111; --ink: #FAFAFA; --muted: #A0A0A0;
+    --line: #262626; --accent: #9E2E31; --accent-hover: #C14649;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1600px; height: 900px; background: var(--bg); color: var(--ink); }
+  body { padding: 72px 96px; font-family: Inter, sans-serif; position: relative; }
+  .kicker { font: 400 17px "Geist Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-hover); }
+  .kicker::before { content: ""; display: block; width: 72px; height: 4px; background: var(--accent); margin-bottom: 20px; }
+  h1 { margin-top: 14px; font: 800 50px/1.08 Unbounded, sans-serif; letter-spacing: -.03em; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 96px 1fr 96px 1fr;
+    grid-template-rows: 188px 92px 188px;
+    margin-top: 56px;
+  }
+  .node {
+    padding: 26px 28px; background: var(--surface);
+    border: 1px solid var(--line); border-radius: 14px;
+    display: flex; flex-direction: column;
+  }
+  .node.final { border-color: var(--accent); }
+  .num { font: 500 17px "Geist Mono", monospace; color: var(--accent-hover); letter-spacing: .08em; }
+  .node b { display: block; margin-top: 12px; font: 600 25px/1.2 Unbounded, sans-serif; letter-spacing: -.01em; }
+  .node span.d { display: block; margin-top: auto; font: 400 18px/1.4 Inter, sans-serif; color: var(--muted); }
+
+  /* остановка между этапами */
+  .stop { position: relative; display: flex; align-items: center; justify-content: center; }
+  .stop::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--accent); }
+  .stop.v::before { left: 50%; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+  .stop i {
+    position: relative; width: 22px; height: 22px; background: var(--accent);
+    clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  }
+  .stop em {
+    position: absolute; top: calc(50% + 20px); white-space: nowrap;
+    font: 400 14px "Geist Mono", monospace; font-style: normal; color: var(--muted); letter-spacing: .04em;
+  }
+  .stop.v em { top: auto; left: calc(50% + 22px); }
+
+  .foot {
+    position: absolute; left: 96px; right: 96px; bottom: 60px;
+    display: flex; align-items: center; gap: 18px;
+    font: 400 17px "Geist Mono", monospace; color: var(--muted); letter-spacing: .03em;
+  }
+  .foot i {
+    width: 14px; height: 14px; background: var(--accent); flex: none;
+    clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+  }
+  .foot b { color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="kicker">Схема · konkurent</div>
+  <h1>Шесть этапов и остановка после каждого</h1>
+
+  <div class="grid">
+    <!-- ряд 1: 01 → 02 → 03 -->
+    <div class="node" style="grid-area:1/1"><span class="num">01</span><b>План</b><span class="d">Конкуренты, объём и бюджет</span></div>
+    <div class="stop" style="grid-area:1/2"><i></i><em>моё «ок»</em></div>
+    <div class="node" style="grid-area:1/3"><span class="num">02</span><b>Наш бренд и аудитория</b><span class="d">Что продаём и кому</span></div>
+    <div class="stop" style="grid-area:1/4"><i></i><em>моё «ок»</em></div>
+    <div class="node" style="grid-area:1/5"><span class="num">03</span><b>Выбор конкурентов</b><span class="d">Прямые, косвенные, зарубежные</span></div>
+
+    <!-- поворот вниз -->
+    <div class="stop v" style="grid-area:2/5"><i></i><em>моё «ок»</em></div>
+
+    <!-- ряд 2: 04 → 05 → 06 справа налево -->
+    <div class="node" style="grid-area:3/5"><span class="num">04</span><b>Реклама</b><span class="d">Креативы и куда ведут кнопки</span></div>
+    <div class="stop" style="grid-area:3/4"><i></i><em>моё «ок»</em></div>
+    <div class="node" style="grid-area:3/3"><span class="num">05</span><b>Instagram и покупатели</b><span class="d">Посты, ролики, комментарии</span></div>
+    <div class="stop" style="grid-area:3/2"><i></i><em>моё «ок»</em></div>
+    <div class="node final" style="grid-area:3/1"><span class="num">06</span><b>Итоговый отчёт</b><span class="d">Сравнение и выводы с доказательствами</span></div>
+  </div>
+
+  <div class="foot"><i></i>агент собирает и разбирает → отчёт по этапу → <b>я принимаю</b> → следующий этап</div>
+</body>
+</html>
