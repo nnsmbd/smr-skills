@@ -95,8 +95,8 @@
    "text": "В исследовании по 4 брендам агент скачал и разобрал около 4000 видео",
    "type": "USER_CLAIM",
    "material": true,
-   "status": "unverified",
-   "source": "слова владельца 17.11.2026; в присланном отчёте (другое исследование) этой цифры нет — нужен второй отчёт",
+   "status": "removed",
+   "source": "слова владельца 17.11.2026; в присланном отчёте (другое исследование) этой цифры нет — нужен второй отчёт; владелец 17.11: писать только с известными цифрами",
    "checked_at": "2026-11-17"
   },
   {
@@ -160,6 +160,42 @@
    "material": false,
    "status": "unverified",
    "source": "названия файлов в папке исследования; содержимое не проверено",
+   "checked_at": "2026-11-17"
+  },
+  {
+   "id": "c19",
+   "text": "Посты, ролики и реклама разбираются полностью, выборкой — только комментарии",
+   "type": "FACT",
+   "material": true,
+   "status": "verified",
+   "source": "nnsmbd/smr-skills 8244841: «Posts, videos, ads and creatives are reviewed in full ... only comments are sampled»",
+   "checked_at": "2026-11-17"
+  },
+  {
+   "id": "c20",
+   "text": "Код скилла писал Claude вместе с владельцем",
+   "type": "FACT",
+   "material": false,
+   "status": "verified",
+   "source": "трейлеры Co-Authored-By: Claude в коммитах skills/konkurent",
+   "checked_at": "2026-11-17"
+  },
+  {
+   "id": "c21",
+   "text": "Агент заранее показывает ожидаемый расход и потолок бюджета, без согласования не тратит",
+   "type": "FACT",
+   "material": true,
+   "status": "verified",
+   "source": "skills/konkurent/SKILL.md, «Сначала контекст и план»: ожидаемые расходы и общий максимум",
+   "checked_at": "2026-11-17"
+  },
+  {
+   "id": "c22",
+   "text": "Реальное исследование: местный FMCG-бренд, цель — продажи в рознице, скромный бюджет",
+   "type": "FACT",
+   "material": false,
+   "status": "verified",
+   "source": "private: итоговый отчёт 02.11.2026, раздел 2 (бюджет $200/мес не публикуем)",
    "checked_at": "2026-11-17"
   }
  ]

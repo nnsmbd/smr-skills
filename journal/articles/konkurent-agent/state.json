@@ -6,9 +6,19 @@
   "format": "guide",
   "depth": "standard",
   "category": null,
-  "web": null,
+  "web": "/Users/samir/Library/Application Support/Claude/scratch-workspaces/2eadd9a5-1abc-4b46-8993-36ef62f114af/e7e2acac-da41-4f64-b81f-66c68e33193e/scratch-2026-11-17-dfe481",
   "gates": {},
-  "checks": {},
+  "checks": {
+    "build": {
+      "result": "fail",
+      "sha": null,
+      "at": "2026-11-17T09:13:46+00:00",
+      "problems": [
+        "нет /Users/samir/Library/Application Support/Claude/scratch-workspaces/2eadd9a5-1abc-4b46-8993-36ef62f114af/e7e2acac-da41-4f64-b81f-66c68e33193e/scratch-2026-11-17-dfe481/content/journal/konkurent-agent.md"
+      ],
+      "parser": "node_modules/tsx нет — парсер сайта не запускался"
+    }
+  },
   "publications": {},
   "telegram_planned": true,
   "history": [
@@ -18,5 +28,5 @@
     }
   ],
   "created_at": "2026-11-17T08:34:16+00:00",
-  "updated_at": "2026-11-17T08:34:16+00:00"
+  "updated_at": "2026-11-17T09:13:46+00:00"
 }
