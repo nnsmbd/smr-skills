@@ -50,16 +50,22 @@
       "sha": "049f602fc6d95ab220ee06218b4f3b9151d5928e6ab7e23acbdb110eb95951c5",
       "at": "2026-11-17T13:49:27+00:00",
       "note": "desktop 800px + mobile 375px: обложка и схема грузятся, 9 разделов в ToC, без горизонтального переполнения; на телефоне схема 335px — подписи блоков мелкие, увеличения по тапу нет; в консоли только известный dev-варнинг nonce"
+    },
+    "live": {
+      "result": "ok",
+      "url": "https://ai.bysmr.uz/konkurent-agent",
+      "at": "2026-11-17T13:59:04+00:00",
+      "problems": []
     }
   },
   "publications": {
     "site": {
-      "status": "not_deployed",
-      "at": "2026-11-17T13:52:45+00:00",
+      "status": "live",
+      "at": "2026-11-17T13:59:42+00:00",
       "publishedAt": "2026-11-17",
-      "url": null,
+      "url": "https://ai.bysmr.uz/konkurent-agent",
       "commit": "0ab6e7c",
-      "note": "push в main прошёл (0ab6e7c, + 890c52c подсветка ToC); SSH 187.7.70.33:22 таймаут из текущей сети — нужен VPN, деплой не выполнен"
+      "note": "deploy.sh ok; verify-live ok; ToC подсветка проверена на проде"
     }
   },
   "telegram_planned": true,
@@ -111,9 +117,13 @@
     {
       "at": "2026-11-17T13:52:45+00:00",
       "event": "publish:site:not_deployed"
+    },
+    {
+      "at": "2026-11-17T13:59:42+00:00",
+      "event": "publish:site:live"
     }
   ],
   "created_at": "2026-11-17T08:34:16+00:00",
-  "updated_at": "2026-11-17T13:52:45+00:00",
+  "updated_at": "2026-11-17T13:59:42+00:00",
   "assembled_sha": "049f602fc6d95ab220ee06218b4f3b9151d5928e6ab7e23acbdb110eb95951c5"
 }
