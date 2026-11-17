@@ -6,7 +6,7 @@
   "format": "guide",
   "depth": "standard",
   "category": null,
-  "web": "/Users/samir/Library/Application Support/Claude/scratch-workspaces/2eadd9a5-1abc-4b46-8993-36ef62f114af/e7e2acac-da41-4f64-b81f-66c68e33193e/scratch-2026-11-17-dfe481",
+  "web": "/private/tmp/claude-501/-Users-samir-Library-Application-Support-Claude-scratch-workspaces-2eadd9a5-1abc-4b46-8993-36ef62f114af-e7e2acac-da41-4f64-b81f-66c68e33193e-scratch-2026-11-17-dfe481/8fdd064b-895a-4c19-a285-d1fb70e6c65a/scratchpad/smr-journal-konkurent",
   "gates": {
     "draft": {
       "decision": "approve",
@@ -32,13 +32,11 @@
   },
   "checks": {
     "build": {
-      "result": "fail",
-      "sha": null,
-      "at": "2026-11-17T09:13:46+00:00",
-      "problems": [
-        "нет /Users/samir/Library/Application Support/Claude/scratch-workspaces/2eadd9a5-1abc-4b46-8993-36ef62f114af/e7e2acac-da41-4f64-b81f-66c68e33193e/scratch-2026-11-17-dfe481/content/journal/konkurent-agent.md"
-      ],
-      "parser": "node_modules/tsx нет — парсер сайта не запускался"
+      "result": "ok",
+      "sha": "637d74c293d8c319229355696e88464c33aaefd494a886a04d562bc2e643edc3",
+      "at": "2026-11-17T13:47:23+00:00",
+      "problems": [],
+      "parser": "разделов: 9"
     }
   },
   "publications": {},
@@ -67,8 +65,14 @@
       "at": "2026-11-17T13:47:13+00:00",
       "event": "gate:visuals:approve",
       "sha": "ca8612adcb2f2854ebe65ea1d0b9b185bd035f12a9309986791382036e84f7c0"
+    },
+    {
+      "at": "2026-11-17T13:47:23+00:00",
+      "event": "assembled",
+      "sha": "637d74c293d8c319229355696e88464c33aaefd494a886a04d562bc2e643edc3"
     }
   ],
   "created_at": "2026-11-17T08:34:16+00:00",
-  "updated_at": "2026-11-17T13:47:13+00:00"
+  "updated_at": "2026-11-17T13:47:23+00:00",
+  "assembled_sha": "637d74c293d8c319229355696e88464c33aaefd494a886a04d562bc2e643edc3"
 }
