@@ -67,50 +67,96 @@ slides.append(page(1, """
 <h1>Я собрал AI-агента, который за день изучает конкурентов</h1></div>
 """))
 
-# 02 — цифры
+# 02 — цифры: стена из 548 меток, агент проходит по ней
+def ad_wall():
+    cols, step_x, step_y, w, h = 55, 17.02, 27, 11, 19
+    scan_row = 6
+    marks = []
+    for i in range(548):
+        r, c = divmod(i, cols)
+        x, y = round(c * step_x, 2), r * step_y
+        if r < scan_row:
+            fill = "#8A8A8A"
+        elif r == scan_row and c <= 33:
+            fill = "#C14649"
+        else:
+            fill = "#2A2A2A"
+        marks.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="1.5" fill="{fill}"/>')
+    y_scan = scan_row * step_y + h / 2
+    x_head = round(33 * step_x + w + 6, 2)
+    return (f'<svg width="936" height="290" viewBox="0 0 936 290" xmlns="http://www.w3.org/2000/svg">'
+            f'<defs><filter id="print" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></defs><g filter="url(#print)">{"".join(marks)}'
+            f'<line x1="0" y1="{y_scan}" x2="{x_head}" y2="{y_scan}" stroke="#9E2E31" stroke-width="2" opacity=".0"/>'
+            f'<rect x="{x_head}" y="{scan_row*step_y-4}" width="3" height="27" fill="#FAFAFA"/></g></svg>')
+
 slides.append(page(2, """
 <style>
-.nums{margin-top:8px}
-.num{display:flex;align-items:center;gap:32px;padding:34px 0;border-bottom:1px solid var(--line)}
+.num{display:flex;align-items:center;gap:32px;padding:26px 0;border-bottom:1px solid var(--line)}
 .num:first-child{padding-top:0}
-.num b{font:800 132px/1 Unbounded,sans-serif;letter-spacing:-.04em;min-width:470px;white-space:nowrap}
+.num b{font:800 120px/1 Unbounded,sans-serif;letter-spacing:-.04em;min-width:440px;white-space:nowrap}
 .num b i{display:inline-block;width:.3em}
-.num span{font:400 36px/1.3 Inter,sans-serif;color:var(--soft)}
-.punch{margin-top:auto;display:flex;align-items:center;gap:22px;font:600 40px/1.3 Inter,sans-serif;position:relative;z-index:2}
-.iris2{position:absolute;width:760px;height:760px;right:-250px;bottom:-230px;
- background:url('eye-iris.png') center/contain no-repeat;opacity:.55;transform:rotate(-12deg)}
-.iris2::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(10,10,10,.0),rgba(10,10,10,.35))}
-.content,.top,.bottom{z-index:2}
+.num span{font:400 34px/1.3 Inter,sans-serif;color:var(--soft)}
+.wall{margin-top:44px}
+.wall .cap{display:flex;justify-content:space-between;margin-bottom:18px;font:400 20px "Geist Mono",monospace;
+ letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wall .cap b{color:var(--accent-b);font-weight:400}
+.punch{margin-top:auto;display:flex;align-items:center;gap:22px;font:600 40px/1.3 Inter,sans-serif}
 </style>
-<div class="iris2"></div>
 <div class="content">
 <div class="nums">
 <div class="num"><b>548</b><span>рекламных объявлений</span></div>
 <div class="num"><b>1<i></i>825</b><span>публикаций в инсте за май–октябрь</span></div>
 <div class="num"><b>1<i></i>476</b><span>комментариев</span></div>
 </div>
+<div class="wall"><div class="cap"><span>548 объявлений - 548 меток</span><b>разбор идёт</b></div>""" + ad_wall() + """</div>
 <div class="punch"><i class="oct"></i>Один рабочий день. Да, ужас.</div>
 </div>
 """))
 
-# 03 — зачем
+# 03 — зачем: рынок как лента карточек, прицел таргетолога на одной
+def market_field():
+    cards = []
+    w, h, gx = 118, 136, 18
+    target = (1, 4)
+    for r in range(2):
+        for c in range(7):
+            x = c * (w + gx)
+            y = r * (h + 22) + (14 if c % 2 else 0)
+            hot = (r, c) == target
+            stroke = "#C14649" if hot else "#262626"
+            img = "url(#dots-hot)" if hot else "url(#dots)"
+            cards.append(
+                f'<g transform="translate({x},{y})">'
+                f'<rect width="{w}" height="{h}" rx="10" fill="#111111" stroke="{stroke}" stroke-width="{2 if hot else 1.5}"/>'
+                f'<rect x="10" y="10" width="{w-20}" height="78" rx="5" fill="{img}"/>'
+                f'<rect x="10" y="100" width="{w-34}" height="7" rx="3.5" fill="{"#DEDEDE" if hot else "#3A3A3A"}"/>'
+                f'<rect x="10" y="114" width="{w-60}" height="7" rx="3.5" fill="#2A2A2A"/></g>')
+    tx = target[1] * (w + gx) + w / 2
+    ty = target[0] * (h + 22) + h / 2
+    reticle = (
+        f'<g transform="translate({tx},{ty})" fill="none" stroke="#C14649" stroke-width="3">'
+        f'<circle r="90"/><circle r="56" stroke-width="1.5" opacity=".7"/>'
+        f'<line x1="-118" y1="0" x2="-66" y2="0"/><line x1="66" y1="0" x2="118" y2="0"/>'
+        f'<line x1="0" y1="-118" x2="0" y2="-66"/><line x1="0" y1="66" x2="0" y2="118"/></g>')
+    return (
+        '<svg width="936" height="352" viewBox="-10 -10 956 352" xmlns="http://www.w3.org/2000/svg"><defs><filter id="print" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter>'
+        '<pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.6" fill="#3A3A3A"/></pattern>'
+        '<pattern id="dots-hot" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#2a1213"/><circle cx="3.5" cy="3.5" r="2.2" fill="#9E2E31"/></pattern>'
+        '</defs><g filter="url(#print)">' + "".join(cards) + reticle + '</g></svg>')
+
 slides.append(page(3, """
 <style>
-.strip3{position:absolute;left:0;right:0;bottom:150px;height:300px;
- background:url('cover-v2.webp') 80% 42%/1500px auto no-repeat;
- clip-path:polygon(0 14%,7% 8%,15% 13%,26% 5%,38% 11%,52% 4%,63% 12%,77% 6%,88% 13%,100% 7%,100% 92%,90% 86%,78% 95%,64% 88%,50% 96%,37% 87%,24% 94%,11% 86%,0 93%)}
-.strip3::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.15),rgba(10,10,10,.0) 40%,rgba(10,10,10,.6))}
-.s3 .content{bottom:480px}
-.s3 .content>div[style]{margin-top:48px!important}
+.s3 p{font-size:36px}
+.field{margin-top:auto}
 </style>
-<div class="strip3"></div>
 <div class="content">
 <div class="kicker">Зачем мне свой агент</div>
 <h2>Я таргетолог. Перед рекламой мне нужно понять рынок</h2>
-<div style="margin-top:auto">
+<div style="margin-top:40px">
 <p>Что делают конкуренты, что снимают, какие сейчас тренды и на кого вообще целиться.</p>
 <p>Без этого стратегия строится на ощущениях. А ощущения - так себе аргумент, когда речь про бюджет клиента.</p>
 </div>
+<div class="field">""" + market_field() + """</div>
 </div>
 """))
 
@@ -142,20 +188,40 @@ slides.append(page(4, """
 </div>
 """))
 
-# 05 — стоп после каждого этапа
+# 05 — стоп: агент прошёл три этапа и стоит у шлагбаума перед четвёртым
+def stage_track():
+    xs = [26 + i * 176.8 for i in range(6)]
+    y = 196
+    parts = []
+    gate_x = xs[3] - 70
+    parts.append(f'<line x1="{xs[0]}" y1="{y}" x2="{gate_x}" y2="{y}" stroke="#DEDEDE" stroke-width="4"/>')
+    parts.append(f'<line x1="{gate_x}" y1="{y}" x2="{xs[5]}" y2="{y}" stroke="#3A3A3A" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>')
+    for i, x in enumerate(xs):
+        done = i < 3
+        parts.append(f'<circle cx="{x}" cy="{y}" r="19" fill="{"#DEDEDE" if done else "#0A0A0A"}" stroke="{"#DEDEDE" if done else "#3A3A3A"}" stroke-width="4"/>')
+        parts.append(f'<text x="{x}" y="{y+66}" text-anchor="middle" font-family="Geist Mono" font-size="24" fill="{"#A0A0A0" if done else "#5A5A5A"}">0{i+1}</text>')
+    # the report the agent handed over after stage 03
+    dx = xs[2] - 36
+    parts.append(f'<g transform="translate({dx},{y-150})"><rect width="72" height="92" rx="5" fill="#FAFAFA"/>'
+                 '<rect x="13" y="18" width="46" height="6" fill="#0A0A0A"/><rect x="13" y="34" width="36" height="6" fill="#0A0A0A"/>'
+                 '<rect x="13" y="50" width="42" height="6" fill="#0A0A0A"/><rect x="13" y="66" width="26" height="6" fill="#9E2E31"/></g>')
+    parts.append(f'<line x1="{xs[2]}" y1="{y-58}" x2="{xs[2]}" y2="{y-22}" stroke="#DEDEDE" stroke-width="2" stroke-dasharray="3 5"/>')
+    parts.append(f'<text x="{xs[2]}" y="{y-166}" text-anchor="middle" font-family="Geist Mono" font-size="22" fill="#A0A0A0">отчёт</text>')
+    # the gate: post, brand stop marker, closed bar across the track
+    oct_ = "M-14,-34 L14,-34 L34,-14 L34,14 L14,34 L-14,34 L-34,14 L-34,-14 Z"
+    parts.append(f'<line x1="{gate_x}" y1="{y-120}" x2="{gate_x}" y2="{y+40}" stroke="#9E2E31" stroke-width="7"/>')
+    parts.append(f'<path d="{oct_}" transform="translate({gate_x},{y-128})" fill="#9E2E31"/>')
+    parts.append(f'<text x="{gate_x+52}" y="{y-120}" font-family="Geist Mono" font-size="24" fill="#C14649">ждёт моё «ок»</text>')
+    return ('<svg width="936" height="280" viewBox="0 0 936 280" xmlns="http://www.w3.org/2000/svg"><defs><filter id="print" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></defs>'
+            '<g filter="url(#print)">' + "".join(parts) + '</g></svg>')
+
 slides.append(page(5, """
-<style>
-.stop5{position:absolute;width:400px;height:400px;right:-40px;top:420px;background:var(--accent);
- clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);
- display:flex;align-items:center;padding-left:62px;font:800 112px/1 Unbounded,sans-serif;letter-spacing:-.04em;color:#fff}
-.s5 .content>div[style]{position:relative;z-index:2}
-.s5 h2{max-width:720px}
-</style>
-<div class="stop5">ок?</div>
+<style>.track{margin-top:56px}.s5 .after{margin-top:auto}</style>
 <div class="content">
 <div class="kicker">Главное в нём не объём</div>
 <h2>Он не делает ни шага без&nbsp;меня</h2>
-<div style="margin-top:auto">
+<div class="track">""" + stage_track() + """</div>
+<div class="after">
 <p>После каждого этапа агент пишет отчёт и останавливается. Дальше не пойдёт, пока я не скажу «ок, принимаю».</p>
 <p>Перепрыгнуть этап тоже нельзя - это зашито в сам скилл, а не держится на честном слове модели.</p>
 </div>
