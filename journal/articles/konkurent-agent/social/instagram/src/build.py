@@ -216,7 +216,7 @@ def stage_track():
             '<g filter="url(#print)">' + "".join(parts) + '</g></svg>')
 
 slides.append(page(5, """
-<style>.track{margin-top:56px}.s5 .after{margin-top:auto}</style>
+<style>.track{margin-top:56px}.s5 .after{margin-top:72px}</style>
 <div class="content">
 <div class="kicker">Главное в нём не объём</div>
 <h2>Он не делает ни шага без&nbsp;меня</h2>
