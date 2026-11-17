@@ -8,3 +8,4 @@
 {"at": "2026-11-17T14:19:07+00:00", "gate": "draft", "slug": "konkurent-agent", "decision": "approve", "quote": "смени еще плиз постер главный на сайте (новая обложка cover-v2.webp; в тексте изменены только cover и coverAlt)", "reason": null}
 {"at": "2026-11-17T14:19:07+00:00", "gate": "visuals", "slug": "konkurent-agent", "decision": "approve", "quote": "смени еще плиз постер главный на сайте (новая обложка cover-v2.webp; в тексте изменены только cover и coverAlt)", "reason": null}
 {"at": "2026-11-17T14:21:12+00:00", "gate": "site", "slug": "konkurent-agent", "decision": "approve", "quote": "смени еще плиз постер главный на сайте (новая обложка cover-v2.webp; в тексте изменены только cover и coverAlt)", "reason": null}
+{"at": "2026-11-17T20:13:02+00:00", "gate": "telegram", "slug": "konkurent-agent", "decision": "approve", "quote": "вот какой текст по итогу опубликовал в телеграмме", "reason": null}
