@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Схема SMR Journal: точный текст и шрифты. Рендер: scripts/render_visual.mjs -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;600&display=block" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0A; --surface: #111111; --ink: #FAFAFA; --muted: #A0A0A0;
+    --line: #262626; --accent: #9E2E31; --accent-hover: #C14649;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1600px; height: 900px; background: var(--bg); color: var(--ink); }
+  body { padding: 88px 104px; font-family: Inter, sans-serif; }
+  .kicker { font: 400 18px "Geist Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-hover); }
+  .kicker::before { content: ""; display: block; width: 72px; height: 4px; background: var(--accent); margin-bottom: 22px; }
+  h1 { margin-top: 18px; font: 800 56px/1.08 Unbounded, sans-serif; letter-spacing: -.03em; }
+  .flow { display: flex; gap: 28px; margin-top: 96px; align-items: stretch; }
+  .node { flex: 1; padding: 34px 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+  .node b { display: block; font: 600 30px/1.2 Unbounded, sans-serif; }
+  .node span { display: block; margin-top: 14px; font: 400 21px/1.45 Inter, sans-serif; color: var(--muted); }
+  .node.accent { border-color: var(--accent); }
+  .arrow { align-self: center; color: var(--accent); font: 400 34px "Geist Mono", monospace; }
+</style>
+</head>
+<body>
+  <div class="kicker">Схема</div>
+  <h1>Название схемы</h1>
+  <div class="flow">
+    <div class="node"><b>Шаг 1</b><span>Короткое пояснение</span></div>
+    <div class="arrow">→</div>
+    <div class="node accent"><b>Шаг 2</b><span>Короткое пояснение</span></div>
+    <div class="arrow">→</div>
+    <div class="node"><b>Шаг 3</b><span>Короткое пояснение</span></div>
+  </div>
+</body>
+</html>

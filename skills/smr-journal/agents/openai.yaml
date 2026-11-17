@@ -1,0 +1,4 @@
+interface:
+  display_name: "SMR Journal"
+  short_description: "Editorial route for ai.bysmr.uz: topics, research, text, visuals, publishing gates"
+  default_prompt: "Use $smr-journal to find topics for my SMR Journal or continue the article in progress."
