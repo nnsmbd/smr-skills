@@ -1,0 +1,47 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Inter:wght@400;600&display=block" rel="stylesheet">
+<script>document.fonts&&["400 16px Unbounded","800 76px Unbounded","700 56px Unbounded","600 34px Unbounded","400 38px Inter","600 40px Inter"].forEach(f=>document.fonts.load(f))</script>
+<style>
+:root{--bg:#0A0A0A;--surface:#111111;--ink:#FAFAFA;--muted:#A0A0A0;--soft:#DEDEDE;
+--line:#262626;--accent:#9E2E31;--accent-b:#C14649}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;background:var(--bg);color:var(--ink)}
+body{position:relative;padding:72px;font-family:Inter,sans-serif;overflow:hidden}
+.top,.bottom{position:absolute;left:72px;right:72px;display:flex;justify-content:space-between;
+ font:400 22px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.top{top:72px}.bottom{bottom:72px}
+.top b{color:var(--accent-b);font-weight:400}
+.bottom .next{color:var(--ink);letter-spacing:0}
+.content{position:absolute;left:72px;right:72px;top:180px;bottom:180px;display:flex;flex-direction:column}
+.kicker{font:400 22px "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-b)}
+.kicker::before{content:"";display:block;width:72px;height:4px;background:var(--accent);margin-bottom:24px}
+h1{font:800 76px/1.12 Unbounded,sans-serif;letter-spacing:-.03em}
+h2{font:700 56px/1.15 Unbounded,sans-serif;letter-spacing:-.025em;margin-top:28px}
+p{font:400 38px/1.42 Inter,sans-serif;color:var(--soft)}
+p+p{margin-top:32px}
+.oct{width:22px;height:22px;background:var(--accent);flex:none;
+ clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+</style></head><body>
+<div class="top"><span><b>SMR</b> / Журнал</span><span>04 / 07</span></div>
+
+<style>
+.st{display:flex;align-items:center;gap:28px;height:84px;padding:0 32px;background:var(--surface);
+ border:1px solid var(--line);border-radius:14px}
+.st.fin{border-color:var(--accent)}
+.st span{font:500 24px "Geist Mono",monospace;color:var(--accent-b);letter-spacing:.06em}
+.st b{font:600 34px/1 Unbounded,sans-serif;letter-spacing:-.01em}
+.stop{position:relative;height:40px;display:flex;align-items:center;padding-left:61px;gap:20px}
+.stop::before{content:"";position:absolute;left:71px;top:0;bottom:0;width:2px;background:var(--accent)}
+.stop .oct{position:relative;width:20px;height:20px}
+.stop em{font:400 20px "Geist Mono",monospace;font-style:normal;color:var(--muted)}
+.list{margin-top:36px}
+.foot4{margin-top:auto;display:flex;align-items:center;gap:22px;font:600 34px/1.3 Inter,sans-serif;color:var(--ink)}
+</style>
+<div class="content">
+<div class="kicker">Шесть этапов</div>
+<div class="list"><div class="st"><span>01</span><b>План</b></div><div class="stop"><i class="oct"></i><em>моё «ок»</em></div><div class="st"><span>02</span><b>Наш бренд и аудитория</b></div><div class="stop"><i class="oct"></i><em>моё «ок»</em></div><div class="st"><span>03</span><b>Выбор конкурентов</b></div><div class="stop"><i class="oct"></i><em>моё «ок»</em></div><div class="st"><span>04</span><b>Реклама</b></div><div class="stop"><i class="oct"></i><em>моё «ок»</em></div><div class="st"><span>05</span><b>Инста и покупатели</b></div><div class="stop"><i class="oct"></i><em>моё «ок»</em></div><div class="st fin"><span>06</span><b>Итоговый отчёт</b></div></div>
+<p class="foot4"><i class="oct"></i>После каждого этапа - отчёт и стоп, пока я не скажу «ок»</p>
+</div>
+
+<div class="bottom"><span>ai.bysmr.uz</span><span class="next">листай →</span></div>
+</body></html>

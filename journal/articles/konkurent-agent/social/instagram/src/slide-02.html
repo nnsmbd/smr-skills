@@ -1,0 +1,46 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Inter:wght@400;600&display=block" rel="stylesheet">
+<script>document.fonts&&["400 16px Unbounded","800 76px Unbounded","700 56px Unbounded","600 34px Unbounded","400 38px Inter","600 40px Inter"].forEach(f=>document.fonts.load(f))</script>
+<style>
+:root{--bg:#0A0A0A;--surface:#111111;--ink:#FAFAFA;--muted:#A0A0A0;--soft:#DEDEDE;
+--line:#262626;--accent:#9E2E31;--accent-b:#C14649}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;background:var(--bg);color:var(--ink)}
+body{position:relative;padding:72px;font-family:Inter,sans-serif;overflow:hidden}
+.top,.bottom{position:absolute;left:72px;right:72px;display:flex;justify-content:space-between;
+ font:400 22px/1 "Geist Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.top{top:72px}.bottom{bottom:72px}
+.top b{color:var(--accent-b);font-weight:400}
+.bottom .next{color:var(--ink);letter-spacing:0}
+.content{position:absolute;left:72px;right:72px;top:180px;bottom:180px;display:flex;flex-direction:column}
+.kicker{font:400 22px "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-b)}
+.kicker::before{content:"";display:block;width:72px;height:4px;background:var(--accent);margin-bottom:24px}
+h1{font:800 76px/1.12 Unbounded,sans-serif;letter-spacing:-.03em}
+h2{font:700 56px/1.15 Unbounded,sans-serif;letter-spacing:-.025em;margin-top:28px}
+p{font:400 38px/1.42 Inter,sans-serif;color:var(--soft)}
+p+p{margin-top:32px}
+.oct{width:22px;height:22px;background:var(--accent);flex:none;
+ clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+</style></head><body>
+<div class="top"><span><b>SMR</b> / Журнал</span><span>02 / 07</span></div>
+
+<style>
+.nums{margin-top:8px}
+.num{display:flex;align-items:center;gap:32px;padding:34px 0;border-bottom:1px solid var(--line)}
+.num:first-child{padding-top:0}
+.num b{font:800 132px/1 Unbounded,sans-serif;letter-spacing:-.04em;min-width:470px;white-space:nowrap}
+.num b i{display:inline-block;width:.3em}
+.num span{font:400 36px/1.3 Inter,sans-serif;color:var(--soft)}
+.punch{margin-top:auto;display:flex;align-items:center;gap:22px;font:600 40px/1.3 Inter,sans-serif}
+</style>
+<div class="content">
+<div class="nums">
+<div class="num"><b>548</b><span>рекламных объявлений</span></div>
+<div class="num"><b>1<i></i>825</b><span>публикаций в инсте за май–октябрь</span></div>
+<div class="num"><b>1<i></i>476</b><span>комментариев</span></div>
+</div>
+<div class="punch"><i class="oct"></i>Один рабочий день. Да, ужас.</div>
+</div>
+
+<div class="bottom"><span>ai.bysmr.uz</span><span class="next">листай →</span></div>
+</body></html>
