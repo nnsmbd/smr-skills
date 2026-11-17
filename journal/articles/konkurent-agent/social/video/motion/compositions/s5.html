@@ -1,0 +1,45 @@
+<template>
+<style>
+@font-face{font-family:"Unbounded";src:url('assets/fonts/Unbounded-cyrillic.woff2') format('woff2');font-weight:200 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Unbounded";src:url('assets/fonts/Unbounded-latin.woff2') format('woff2');font-weight:200 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"SMR Inter";src:url('assets/fonts/Inter-cyrillic.woff2') format('woff2');font-weight:100 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"SMR Inter";src:url('assets/fonts/Inter-latin.woff2') format('woff2');font-weight:100 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Geist Mono";src:url('assets/fonts/GeistMono-Variable.woff2') format('woff2');font-weight:100 900}
+
+#root{position:absolute;inset:0;background:#0A0A0A;color:#FAFAFA;font-family:"SMR Inter",sans-serif;overflow:hidden}
+.k{position:absolute;left:72px;font:400 28px "Geist Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#C14649}
+.bar{position:absolute;left:72px;width:72px;height:5px;background:#9E2E31}
+.h{position:absolute;left:72px;right:72px;font:700 62px/1.14 "Unbounded",sans-serif;letter-spacing:-.025em}
+.p{position:absolute;left:72px;right:72px;font:400 40px/1.42 "SMR Inter",sans-serif;color:#DEDEDE}
+.cam{position:absolute;inset:0;transform-origin:50% 38%}
+.oct{display:inline-block;width:24px;height:24px;background:#9E2E31;flex:none;
+ clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%)}
+
+#s5-track{position:absolute;left:72px;top:480px}
+</style>
+<div id="root" data-composition-id="s5" data-width="1080" data-height="1920"><div id="s5-cam" class="cam">
+<div id="s5-bar" class="bar" style="top:200px"></div><div id="s5-k" class="k" style="top:226px">Главное в нём не объём</div>
+<div id="s5-h" class="h" style="top:278px">Он не делает ни шага без&nbsp;меня</div>
+<div id="s5-track"><svg width="936" height="290" viewBox="0 0 936 290" xmlns="http://www.w3.org/2000/svg"><defs><filter id="s5-print" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></defs><g filter="url(#s5-print)"><line id="s5-done" x1="26.0" y1="196" x2="486.4000000000001" y2="196" stroke="#DEDEDE" stroke-width="4" stroke-dasharray="460.4000000000001" stroke-dashoffset="460.4000000000001"/><line id="s5-rest" x1="486.4000000000001" y1="196" x2="910.0" y2="196" stroke="#3A3A3A" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/><circle id="s5-n0" cx="26.0" cy="196" r="19" fill="#0A0A0A" stroke="#DEDEDE" stroke-width="4"/><text x="26.0" y="266" text-anchor="middle" font-family="Geist Mono" font-size="28" fill="#A0A0A0">01</text><circle id="s5-n1" cx="202.8" cy="196" r="19" fill="#0A0A0A" stroke="#DEDEDE" stroke-width="4"/><text x="202.8" y="266" text-anchor="middle" font-family="Geist Mono" font-size="28" fill="#A0A0A0">02</text><circle id="s5-n2" cx="379.6" cy="196" r="19" fill="#0A0A0A" stroke="#DEDEDE" stroke-width="4"/><text x="379.6" y="266" text-anchor="middle" font-family="Geist Mono" font-size="28" fill="#A0A0A0">03</text><circle id="s5-n3" cx="556.4000000000001" cy="196" r="19" fill="#0A0A0A" stroke="#3A3A3A" stroke-width="4"/><text x="556.4000000000001" y="266" text-anchor="middle" font-family="Geist Mono" font-size="28" fill="#7A7A7A">04</text><circle id="s5-n4" cx="733.2" cy="196" r="19" fill="#0A0A0A" stroke="#3A3A3A" stroke-width="4"/><text x="733.2" y="266" text-anchor="middle" font-family="Geist Mono" font-size="28" fill="#7A7A7A">05</text><circle id="s5-n5" cx="910.0" cy="196" r="19" fill="#0A0A0A" stroke="#3A3A3A" stroke-width="4"/><text x="910.0" y="266" text-anchor="middle" font-family="Geist Mono" font-size="28" fill="#7A7A7A">06</text><g id="s5-doc"><g transform="translate(343.6,46)"><rect width="72" height="92" rx="5" fill="#FAFAFA"/><rect x="13" y="18" width="46" height="6" fill="#0A0A0A"/><rect x="13" y="34" width="36" height="6" fill="#0A0A0A"/><rect x="13" y="50" width="42" height="6" fill="#0A0A0A"/><rect x="13" y="66" width="26" height="6" fill="#9E2E31"/></g><text x="379.6" y="28" text-anchor="middle" font-family="Geist Mono" font-size="28" fill="#A0A0A0">отчёт</text></g><g id="s5-gate"><line x1="486.4000000000001" y1="76" x2="486.4000000000001" y2="236" stroke="#9E2E31" stroke-width="7"/><path d="M-14,-34 L14,-34 L34,-14 L34,14 L14,34 L-14,34 L-34,14 L-34,-14 Z" transform="translate(486.4000000000001,68)" fill="#9E2E31"/></g><text id="s5-wait" x="538.4000000000001" y="78" font-family="Geist Mono" font-size="28" fill="#C14649">ждёт моё «ок»</text></g></svg></div>
+<div id="s5-p1" class="p" style="top:840px">После каждого этапа агент пишет отчёт и останавливается. Дальше не пойдёт, пока я не скажу «ок, принимаю».</div>
+<div id="s5-p2" class="p" style="top:1060px">Перепрыгнуть этап тоже нельзя - это зашито в сам скилл, а не держится на честном слове модели.</div>
+</div></div>
+<script>
+const tl = gsap.timeline({ paused: true });
+
+tl.fromTo("#s5-bar",{scaleX:0,transformOrigin:"left center"},{scaleX:1,duration:.4,ease:"power3.out"},0);
+tl.fromTo("#s5-k",{opacity:0},{opacity:1,duration:.3},.1);
+tl.fromTo("#s5-h",{opacity:0,y:30},{opacity:1,y:0,duration:.5,ease:"power3.out"},.15);
+const len = parseFloat(document.querySelector("#s5-done").getAttribute("stroke-dasharray"));
+tl.fromTo("#s5-done",{attr:{"stroke-dashoffset":len}},{attr:{"stroke-dashoffset":0},duration:1.4,ease:"none"},.8);
+[0,1,2].forEach(i => tl.to("#s5-n"+i,{attr:{fill:"#DEDEDE"},duration:.15},.8 + i*.52));
+tl.fromTo("#s5-doc",{opacity:0,y:-30},{opacity:1,y:0,duration:.4,ease:"power3.out"},2.0);
+tl.fromTo("#s5-gate",{opacity:0,y:40},{opacity:1,y:0,duration:.35,ease:"back.out(2)"},2.3);
+tl.fromTo("#s5-wait",{opacity:0},{opacity:1,duration:.3},2.6);
+tl.fromTo("#s5-p1",{opacity:0,y:20},{opacity:1,y:0,duration:.45,ease:"power3.out"},2.8);
+tl.fromTo("#s5-p2",{opacity:0,y:20},{opacity:1,y:0,duration:.45,ease:"power3.out"},3.6);
+
+tl.fromTo("#s5-cam",{scale:1},{scale:1.035,duration:9.5,ease:"none"},0);
+window.__timelines["s5"] = tl;
+</script>
+</template>

@@ -1,0 +1,5 @@
+out/*.mp4
+out/*.m4a
+out/render.log
+motion/.hyperframes/
+motion/node_modules/
