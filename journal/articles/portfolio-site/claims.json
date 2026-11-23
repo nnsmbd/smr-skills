@@ -1,7 +1,112 @@
-{"claims": [
- {"id":"c1","text":"Репозиторий сайта создан 13.05.2026, до 10.11.2026 — 198 коммитов","type":"FACT","material":true,"status":"verified","source":"git log nnsmbd/smr-web; gh repo view createdAt","checked_at":"2026-11-23"},
- {"id":"c2","text":"Стек Next.js + TypeScript + Tailwind, хостинг на своём VPS, не Vercel","type":"FACT","material":true,"status":"verified","source":"bysmr-web/README.md, package.json","checked_at":"2026-11-23"},
- {"id":"c3","text":"Около 32 коммитов касаются hero-блока; 11.06.2026 — 8 правок фото за день","type":"CALCULATED","material":false,"status":"verified","source":"git log | grep -i hero","checked_at":"2026-11-23"},
- {"id":"c4","text":"AI-журнал перенесён на ai.bysmr.uz 05.08.2026","type":"FACT","material":false,"status":"verified","source":"коммит 2026-08-05 «feat: move AI journal to ai.bysmr.uz»","checked_at":"2026-11-23"},
- {"id":"c5","text":"Сайт делался вместе с AI-агентами (Claude, Codex)","type":"OBSERVATION","material":true,"status":"verified","source":"авторы коммитов «Claude», ветки codex/*, файлы *_PROMPT.md","checked_at":"2026-11-23"}
-]}
+{
+ "claims": [
+  {
+   "id": "c1",
+   "text": "Репозиторий сайта создан 13.05.2026, до 10.11.2026 — 198 коммитов",
+   "type": "FACT",
+   "material": true,
+   "status": "verified",
+   "source": "git log nnsmbd/smr-web; gh repo view createdAt",
+   "checked_at": "2026-11-23"
+  },
+  {
+   "id": "c2",
+   "text": "Стек Next.js + TypeScript + Tailwind, хостинг на своём VPS, не Vercel",
+   "type": "FACT",
+   "material": true,
+   "status": "verified",
+   "source": "bysmr-web/README.md, package.json",
+   "checked_at": "2026-11-23"
+  },
+  {
+   "id": "c3",
+   "text": "Около 32 коммитов касаются hero-блока; 11.06.2026 — 8 правок фото за день",
+   "type": "CALCULATED",
+   "material": false,
+   "status": "verified",
+   "source": "git log | grep -i hero",
+   "checked_at": "2026-11-23"
+  },
+  {
+   "id": "c4",
+   "text": "AI-журнал перенесён на ai.bysmr.uz 05.08.2026",
+   "type": "FACT",
+   "material": false,
+   "status": "verified",
+   "source": "коммит 2026-08-05 «feat: move AI journal to ai.bysmr.uz»",
+   "checked_at": "2026-11-23"
+  },
+  {
+   "id": "c5",
+   "text": "Сайт делался вместе с AI-агентами (Claude, Codex)",
+   "type": "OBSERVATION",
+   "material": true,
+   "status": "verified",
+   "source": "авторы коммитов «Claude», ветки codex/*, файлы *_PROMPT.md",
+   "checked_at": "2026-11-23"
+  },
+  {
+   "id": "c6",
+   "text": "Старый сайт долго загружался, дизайн был перегруженным и «нейрослопным» — поэтому переделка",
+   "type": "USER_CLAIM",
+   "material": true,
+   "status": "verified",
+   "source": "ответ владельца в чате 23.11.2026",
+   "checked_at": "2026-11-23"
+  },
+  {
+   "id": "c7",
+   "text": "Пробовал Tilda: с агентом и кодом выходило быстрее; плюс нужен постоянный доступ, развитие сайта вместе с собой, связка с заявками и брендом",
+   "type": "USER_CLAIM",
+   "material": true,
+   "status": "verified",
+   "source": "ответ владельца в чате 23.11.2026",
+   "checked_at": "2026-11-23"
+  },
+  {
+   "id": "c8",
+   "text": "Ссылку на сайт публично не публиковал, результатов (заявок) нет — статья только про развитие",
+   "type": "USER_CLAIM",
+   "material": true,
+   "status": "verified",
+   "source": "ответ владельца в чате 23.11.2026",
+   "checked_at": "2026-11-23"
+  },
+  {
+   "id": "c9",
+   "text": "Совет: эссенциализм — одна главная цель сайта и движение к ней",
+   "type": "USER_CLAIM",
+   "material": false,
+   "status": "verified",
+   "source": "ответ владельца в чате 23.11.2026",
+   "checked_at": "2026-11-23"
+  },
+  {
+   "id": "c10",
+   "text": "Совет: если сайт не приносит выгоду, бесконечные улучшения не имеют смысла",
+   "type": "USER_CLAIM",
+   "material": false,
+   "status": "verified",
+   "source": "ответ владельца в чате 23.11.2026",
+   "checked_at": "2026-11-23"
+  },
+  {
+   "id": "c11",
+   "text": "Совет: безопасность обязательна, в эпоху нейросетей нужен ресёрч кибербезопасности",
+   "type": "USER_CLAIM",
+   "material": true,
+   "status": "verified",
+   "source": "ответ владельца в чате 23.11.2026",
+   "checked_at": "2026-11-23"
+  },
+  {
+   "id": "c12",
+   "text": "На сайте были работы по безопасности: подпись сессии админки (10.06), защита входа и формы заявки (10.06), изоляция сервиса и обновление уязвимых зависимостей (15.09)",
+   "type": "FACT",
+   "material": true,
+   "status": "verified",
+   "source": "коммиты smr-web 2026-06-10, 2026-09-15",
+   "checked_at": "2026-11-23"
+  }
+ ]
+}
