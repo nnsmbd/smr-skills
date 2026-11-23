@@ -15,3 +15,6 @@
 {"at": "2026-11-23T18:27:56+00:00", "gate": "concepts", "slug": "portfolio-site", "decision": "reject", "quote": null, "reason": "Владелец: и мои, и GPT-варианты слабые — у GPT глаз не фирменный (ресницы, веко вместо круглой радужки), композиция скучная, выглядит как нейрослоп, окно браузера + глаз уже было"}
 {"at": "2026-11-23T18:38:25+00:00", "gate": "concepts", "slug": "portfolio-site", "decision": "approve", "quote": "4 месяца прям лайк", "reason": null}
 {"at": "2026-11-23T18:38:25+00:00", "gate": "visuals", "slug": "portfolio-site", "decision": "approve", "quote": "Утверждаю", "reason": null}
+{"at": "2026-11-23T18:45:56+00:00", "gate": "draft", "slug": "portfolio", "decision": "approve", "quote": "публикуй статью", "reason": null}
+{"at": "2026-11-23T18:45:56+00:00", "gate": "visuals", "slug": "portfolio", "decision": "approve", "quote": "публикуй статью", "reason": null}
+{"at": "2026-11-23T18:46:55+00:00", "gate": "site", "slug": "portfolio", "decision": "approve", "quote": "публикуй статью", "reason": null}

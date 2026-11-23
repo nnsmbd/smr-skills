@@ -1,84 +1,128 @@
 {
- "schema_version": 1,
- "slug": "portfolio",
- "topic": "t-20261123-115001499",
- "title": "Сайт-портфолио специалиста: как я делал свой, что пошло не так и советы, как создать свой",
- "format": "guide",
- "depth": "standard",
- "category": "AI",
- "web": "/Users/samir/orca/workspaces/smr-web-download",
- "gates": {
-  "draft": {
-   "decision": "approve",
-   "sha": "3265ded526c981dc7badd5f263b0769acc2e6dbc86d66878f2878e88afb24b0f",
-   "at": "2026-11-23T18:09:32+00:00",
-   "quote": "Отлично, сайт утверждаю.",
-   "reason": null
+  "schema_version": 1,
+  "slug": "portfolio",
+  "topic": "t-20261123-115001499",
+  "title": "Сайт-портфолио специалиста: как я делал свой, что пошло не так и советы, как создать свой",
+  "format": "guide",
+  "depth": "standard",
+  "category": "AI",
+  "web": "/Users/samir/orca/workspaces/smr-web-download",
+  "gates": {
+    "draft": {
+      "decision": "approve",
+      "sha": "e4207638809f220c0eecdcb6b075ca359dc909fd4d7a7c3c6def69481b271929",
+      "at": "2026-11-23T18:45:56+00:00",
+      "quote": "публикуй статью",
+      "reason": null
+    },
+    "concepts": {
+      "decision": "approve",
+      "sha": "16741dac9bd31cdf63886774e1a0d7f94ac552dd9e5f4b54543b36e32bebfed4",
+      "at": "2026-11-23T18:38:25+00:00",
+      "quote": "4 месяца прям лайк",
+      "reason": null
+    },
+    "visuals": {
+      "decision": "approve",
+      "sha": "287290f3a9c0cc42ad22279352d5170227ed54fc477de58357a37fd59a3804bf",
+      "at": "2026-11-23T18:45:56+00:00",
+      "quote": "публикуй статью",
+      "reason": null
+    },
+    "site": {
+      "decision": "approve",
+      "sha": "1ade5d2e3c3b3776de6c312a8f951b2b569c4a789cd20774510108aa311406a9",
+      "at": "2026-11-23T18:46:55+00:00",
+      "quote": "публикуй статью",
+      "reason": null
+    }
   },
-  "concepts": {
-   "decision": "approve",
-   "sha": "16741dac9bd31cdf63886774e1a0d7f94ac552dd9e5f4b54543b36e32bebfed4",
-   "at": "2026-11-23T18:38:25+00:00",
-   "quote": "4 месяца прям лайк",
-   "reason": null
+  "checks": {
+    "build": {
+      "result": "ok",
+      "sha": "1ade5d2e3c3b3776de6c312a8f951b2b569c4a789cd20774510108aa311406a9",
+      "at": "2026-11-23T18:46:32+00:00",
+      "problems": [],
+      "parser": "разделов: 8"
+    },
+    "preview": {
+      "result": "ok",
+      "sha": "1ade5d2e3c3b3776de6c312a8f951b2b569c4a789cd20774510108aa311406a9",
+      "at": "2026-11-23T18:46:55+00:00",
+      "note": "ai.localhost: desktop+375px, обложка 1600, 8 разделов, плашка, PDF 200 application/pdf, без горизонтального скролла"
+    }
   },
-  "visuals": {
-   "decision": "approve",
-   "sha": "a2470cbd8b6d20af2d1a3be629d49d9c77fa0815040fe6028b58c32e81e677b6",
-   "at": "2026-11-23T18:38:25+00:00",
-   "quote": "Утверждаю",
-   "reason": null
-  }
- },
- "checks": {
-  "build": {
-   "result": "fail",
-   "sha": null,
-   "at": "2026-11-23T18:06:44+00:00",
-   "problems": [
-    "нет /Users/samir/orca/workspaces/smr-web-download/content/journal/portfolio-site.md",
-    "парсер сайта: ENOENT: no such file or directory, open 'content/journal/portfolio-site.md'"
-   ],
-   "parser": "ENOENT: no such file or directory, open 'content/journal/portfolio-site.md'"
-  }
- },
- "publications": {},
- "telegram_planned": true,
- "history": [
-  {
-   "at": "2026-11-23T17:34:51+00:00",
-   "event": "started"
+  "publications": {
+    "site": {
+      "status": "not_deployed",
+      "at": "2026-11-23T18:47:40+00:00",
+      "publishedAt": "2026-11-23",
+      "url": null,
+      "commit": null,
+      "note": "main aa75f53 смёржен; деплой на VPS не запущен: SSH из сессии агента запрещён, деплой запускает владелец"
+    }
   },
-  {
-   "at": "2026-11-23T18:09:32+00:00",
-   "event": "gate:draft:approve",
-   "sha": "3265ded526c981dc7badd5f263b0769acc2e6dbc86d66878f2878e88afb24b0f"
-  },
-  {
-   "at": "2026-11-23T18:11:50+00:00",
-   "event": "gate:concepts:approve",
-   "sha": "acb62621acdb4d6c043293c10fcff922be47d8178a2d508c0f9d083b571fc79a"
-  },
-  {
-   "at": "2026-11-23T18:27:56+00:00",
-   "event": "gate:concepts:reject",
-   "sha": "acb62621acdb4d6c043293c10fcff922be47d8178a2d508c0f9d083b571fc79a"
-  },
-  {
-   "at": "2026-11-23T18:38:25+00:00",
-   "event": "gate:concepts:approve",
-   "sha": "16741dac9bd31cdf63886774e1a0d7f94ac552dd9e5f4b54543b36e32bebfed4"
-  },
-  {
-   "at": "2026-11-23T18:38:25+00:00",
-   "event": "gate:visuals:approve",
-   "sha": "a2470cbd8b6d20af2d1a3be629d49d9c77fa0815040fe6028b58c32e81e677b6"
-  },
-  {
-   "at": "2026-11-23T18:40:53+00:00",
-   "event": "slug portfolio-site → portfolio (просьба владельца 23.11.2026: «измени ссылку на сайт на - portfolio просто»)"
-  }
- ],
- "created_at": "2026-11-23T17:34:51+00:00",
- "updated_at": "2026-11-23T18:38:25+00:00"
+  "telegram_planned": true,
+  "history": [
+    {
+      "at": "2026-11-23T17:34:51+00:00",
+      "event": "started"
+    },
+    {
+      "at": "2026-11-23T18:09:32+00:00",
+      "event": "gate:draft:approve",
+      "sha": "3265ded526c981dc7badd5f263b0769acc2e6dbc86d66878f2878e88afb24b0f"
+    },
+    {
+      "at": "2026-11-23T18:11:50+00:00",
+      "event": "gate:concepts:approve",
+      "sha": "acb62621acdb4d6c043293c10fcff922be47d8178a2d508c0f9d083b571fc79a"
+    },
+    {
+      "at": "2026-11-23T18:27:56+00:00",
+      "event": "gate:concepts:reject",
+      "sha": "acb62621acdb4d6c043293c10fcff922be47d8178a2d508c0f9d083b571fc79a"
+    },
+    {
+      "at": "2026-11-23T18:38:25+00:00",
+      "event": "gate:concepts:approve",
+      "sha": "16741dac9bd31cdf63886774e1a0d7f94ac552dd9e5f4b54543b36e32bebfed4"
+    },
+    {
+      "at": "2026-11-23T18:38:25+00:00",
+      "event": "gate:visuals:approve",
+      "sha": "a2470cbd8b6d20af2d1a3be629d49d9c77fa0815040fe6028b58c32e81e677b6"
+    },
+    {
+      "at": "2026-11-23T18:40:53+00:00",
+      "event": "slug portfolio-site → portfolio (просьба владельца 23.11.2026: «измени ссылку на сайт на - portfolio просто»)"
+    },
+    {
+      "at": "2026-11-23T18:45:56+00:00",
+      "event": "gate:draft:approve",
+      "sha": "e4207638809f220c0eecdcb6b075ca359dc909fd4d7a7c3c6def69481b271929"
+    },
+    {
+      "at": "2026-11-23T18:45:56+00:00",
+      "event": "gate:visuals:approve",
+      "sha": "287290f3a9c0cc42ad22279352d5170227ed54fc477de58357a37fd59a3804bf"
+    },
+    {
+      "at": "2026-11-23T18:46:01+00:00",
+      "event": "assembled",
+      "sha": "1ade5d2e3c3b3776de6c312a8f951b2b569c4a789cd20774510108aa311406a9"
+    },
+    {
+      "at": "2026-11-23T18:46:55+00:00",
+      "event": "gate:site:approve",
+      "sha": "1ade5d2e3c3b3776de6c312a8f951b2b569c4a789cd20774510108aa311406a9"
+    },
+    {
+      "at": "2026-11-23T18:47:40+00:00",
+      "event": "publish:site:not_deployed"
+    }
+  ],
+  "created_at": "2026-11-23T17:34:51+00:00",
+  "updated_at": "2026-11-23T18:47:40+00:00",
+  "assembled_sha": "1ade5d2e3c3b3776de6c312a8f951b2b569c4a789cd20774510108aa311406a9"
 }
