@@ -11,3 +11,5 @@
 {"at": "2026-11-17T20:13:02+00:00", "gate": "telegram", "slug": "konkurent-agent", "decision": "approve", "quote": "вот какой текст по итогу опубликовал в телеграмме", "reason": null}
 {"at": "2026-11-23T17:34:51+00:00", "gate": "topic", "topic": "t-20261123-115001499", "decision": "approve", "quote": "го 2", "reason": null, "title": "Сайт-портфолио специалиста: как я делал свой, что пошло не так и советы, как создать свой"}
 {"at": "2026-11-23T18:09:32+00:00", "gate": "draft", "slug": "portfolio-site", "decision": "approve", "quote": "Отлично, сайт утверждаю.", "reason": null}
+{"at": "2026-11-23T18:11:50+00:00", "gate": "concepts", "slug": "portfolio-site", "decision": "approve", "quote": "давай все три", "reason": null}
+{"at": "2026-11-23T18:27:56+00:00", "gate": "concepts", "slug": "portfolio-site", "decision": "reject", "quote": null, "reason": "Владелец: и мои, и GPT-варианты слабые — у GPT глаз не фирменный (ресницы, веко вместо круглой радужки), композиция скучная, выглядит как нейрослоп, окно браузера + глаз уже было"}
