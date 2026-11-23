@@ -35,6 +35,13 @@
       "at": "2026-11-23T18:46:55+00:00",
       "quote": "публикуй статью",
       "reason": null
+    },
+    "telegram": {
+      "decision": "approve",
+      "sha": "ca19e9f25390e1d2d7099b7f508e5e603959e56010e528c21d697c51d1bf5fc0",
+      "at": "2026-11-23T18:58:25+00:00",
+      "quote": "текст тг утверждаю",
+      "reason": null
     }
   },
   "checks": {
@@ -50,16 +57,22 @@
       "sha": "1ade5d2e3c3b3776de6c312a8f951b2b569c4a789cd20774510108aa311406a9",
       "at": "2026-11-23T18:46:55+00:00",
       "note": "ai.localhost: desktop+375px, обложка 1600, 8 разделов, плашка, PDF 200 application/pdf, без горизонтального скролла"
+    },
+    "live": {
+      "result": "ok",
+      "url": "https://ai.bysmr.uz/portfolio",
+      "at": "2026-11-23T18:58:15+00:00",
+      "problems": []
     }
   },
   "publications": {
     "site": {
-      "status": "not_deployed",
-      "at": "2026-11-23T18:47:40+00:00",
+      "status": "live",
+      "at": "2026-11-23T18:58:25+00:00",
       "publishedAt": "2026-11-23",
-      "url": null,
-      "commit": null,
-      "note": "main aa75f53 смёржен; деплой на VPS не запущен: SSH из сессии агента запрещён, деплой запускает владелец"
+      "url": "https://ai.bysmr.uz/portfolio",
+      "commit": "aa75f5320e706af3225e1953e5371761b4a39264",
+      "note": null
     }
   },
   "telegram_planned": true,
@@ -120,9 +133,18 @@
     {
       "at": "2026-11-23T18:47:40+00:00",
       "event": "publish:site:not_deployed"
+    },
+    {
+      "at": "2026-11-23T18:58:25+00:00",
+      "event": "publish:site:live"
+    },
+    {
+      "at": "2026-11-23T18:58:25+00:00",
+      "event": "gate:telegram:approve",
+      "sha": "ca19e9f25390e1d2d7099b7f508e5e603959e56010e528c21d697c51d1bf5fc0"
     }
   ],
   "created_at": "2026-11-23T17:34:51+00:00",
-  "updated_at": "2026-11-23T18:47:40+00:00",
+  "updated_at": "2026-11-23T18:58:25+00:00",
   "assembled_sha": "1ade5d2e3c3b3776de6c312a8f951b2b569c4a789cd20774510108aa311406a9"
 }
