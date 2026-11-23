@@ -1,6 +1,6 @@
 ---
 title: Я делал сайт-портфолио 4 месяца, и это моя главная ошибка
-slug: portfolio-site
+slug: portfolio
 status: draft
 category: AI
 readingMinutes: 6
@@ -82,7 +82,7 @@ excerpt: Чистой работы там было месяца два. А са�
 title: Мой набор для сайта
 text: 2 инструмента, 7 референсов и пакет контекста для агента. Все ссылки в PDF кликабельные.
 button: Скачать PDF
-href: /blog/articles/portfolio-site/smr-nabor-dlya-sajta.pdf
+href: /blog/articles/portfolio/smr-nabor-dlya-sajta.pdf
 :::
 
 ## Что сделать до того, как браться за свой сайт
