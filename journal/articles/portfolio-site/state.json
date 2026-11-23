@@ -6,9 +6,19 @@
   "format": "guide",
   "depth": "standard",
   "category": "AI",
-  "web": null,
+  "web": "/Users/samir/.claude/skills/smr-journal",
   "gates": {},
-  "checks": {},
+  "checks": {
+    "build": {
+      "result": "fail",
+      "sha": null,
+      "at": "2026-11-23T17:43:03+00:00",
+      "problems": [
+        "нет /Users/samir/.claude/skills/smr-journal/content/journal/portfolio-site.md"
+      ],
+      "parser": "node_modules/tsx нет — парсер сайта не запускался"
+    }
+  },
   "publications": {},
   "telegram_planned": true,
   "history": [
@@ -18,5 +28,5 @@
     }
   ],
   "created_at": "2026-11-23T17:34:51+00:00",
-  "updated_at": "2026-11-23T17:34:51+00:00"
+  "updated_at": "2026-11-23T17:43:03+00:00"
 }
