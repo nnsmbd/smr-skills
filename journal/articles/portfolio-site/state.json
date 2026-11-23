@@ -7,7 +7,15 @@
   "depth": "standard",
   "category": "AI",
   "web": "/Users/samir/orca/workspaces/smr-web-download",
-  "gates": {},
+  "gates": {
+    "draft": {
+      "decision": "approve",
+      "sha": "3265ded526c981dc7badd5f263b0769acc2e6dbc86d66878f2878e88afb24b0f",
+      "at": "2026-11-23T18:09:32+00:00",
+      "quote": "Отлично, сайт утверждаю.",
+      "reason": null
+    }
+  },
   "checks": {
     "build": {
       "result": "fail",
@@ -26,8 +34,13 @@
     {
       "at": "2026-11-23T17:34:51+00:00",
       "event": "started"
+    },
+    {
+      "at": "2026-11-23T18:09:32+00:00",
+      "event": "gate:draft:approve",
+      "sha": "3265ded526c981dc7badd5f263b0769acc2e6dbc86d66878f2878e88afb24b0f"
     }
   ],
   "created_at": "2026-11-23T17:34:51+00:00",
-  "updated_at": "2026-11-23T18:06:44+00:00"
+  "updated_at": "2026-11-23T18:09:32+00:00"
 }
