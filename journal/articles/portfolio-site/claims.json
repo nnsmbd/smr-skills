@@ -1,0 +1,7 @@
+{"claims": [
+ {"id":"c1","text":"Репозиторий сайта создан 13.05.2026, до 10.11.2026 — 198 коммитов","type":"FACT","material":true,"status":"verified","source":"git log nnsmbd/smr-web; gh repo view createdAt","checked_at":"2026-11-23"},
+ {"id":"c2","text":"Стек Next.js + TypeScript + Tailwind, хостинг на своём VPS, не Vercel","type":"FACT","material":true,"status":"verified","source":"bysmr-web/README.md, package.json","checked_at":"2026-11-23"},
+ {"id":"c3","text":"Около 32 коммитов касаются hero-блока; 11.06.2026 — 8 правок фото за день","type":"CALCULATED","material":false,"status":"verified","source":"git log | grep -i hero","checked_at":"2026-11-23"},
+ {"id":"c4","text":"AI-журнал перенесён на ai.bysmr.uz 05.08.2026","type":"FACT","material":false,"status":"verified","source":"коммит 2026-08-05 «feat: move AI journal to ai.bysmr.uz»","checked_at":"2026-11-23"},
+ {"id":"c5","text":"Сайт делался вместе с AI-агентами (Claude, Codex)","type":"OBSERVATION","material":true,"status":"verified","source":"авторы коммитов «Claude», ветки codex/*, файлы *_PROMPT.md","checked_at":"2026-11-23"}
+]}

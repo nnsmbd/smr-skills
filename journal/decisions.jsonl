@@ -9,3 +9,4 @@
 {"at": "2026-11-17T14:19:07+00:00", "gate": "visuals", "slug": "konkurent-agent", "decision": "approve", "quote": "смени еще плиз постер главный на сайте (новая обложка cover-v2.webp; в тексте изменены только cover и coverAlt)", "reason": null}
 {"at": "2026-11-17T14:21:12+00:00", "gate": "site", "slug": "konkurent-agent", "decision": "approve", "quote": "смени еще плиз постер главный на сайте (новая обложка cover-v2.webp; в тексте изменены только cover и coverAlt)", "reason": null}
 {"at": "2026-11-17T20:13:02+00:00", "gate": "telegram", "slug": "konkurent-agent", "decision": "approve", "quote": "вот какой текст по итогу опубликовал в телеграмме", "reason": null}
+{"at": "2026-11-23T17:34:51+00:00", "gate": "topic", "topic": "t-20261123-115001499", "decision": "approve", "quote": "го 2", "reason": null, "title": "Сайт-портфолио специалиста: как я делал свой, что пошло не так и советы, как создать свой"}
