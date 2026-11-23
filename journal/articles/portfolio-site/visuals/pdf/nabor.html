@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Мой набор для сайта — SMR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --bg: #080808; --panel: #101010; --panel-2: #171717;
+    --ink: #f6f3ee; --muted: #aaa49a; --dim: #716c64;
+    --line: rgba(255,255,255,.12); --accent: #9e2e31; --accent-2: #d95a4d;
+    --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; min-height: 297mm; padding: 18mm 18mm 16mm; position: relative; page-break-after: always; background: var(--bg); }
+  .page:last-child { page-break-after: auto; }
+  .label { font-family: var(--mono); font-size: 8.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); }
+  h1 { font-family: Unbounded, sans-serif; font-weight: 600; font-size: 30pt; line-height: 1.12; letter-spacing: -.02em; margin-top: 10mm; }
+  h1 em { font-style: normal; color: var(--accent-2); }
+  .lead { margin-top: 7mm; font-size: 12pt; line-height: 1.6; color: var(--muted); max-width: 150mm; }
+  h2 { font-family: Unbounded, sans-serif; font-weight: 500; font-size: 15pt; margin: 11mm 0 4mm; letter-spacing: -.01em; }
+  .card { border: 1px solid var(--line); border-left: 2px solid var(--accent); background: var(--panel); padding: 5mm 6mm; margin-bottom: 3.5mm; }
+  .card .name { font-family: Unbounded, sans-serif; font-size: 11.5pt; font-weight: 500; }
+  .card .name a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent-2); }
+  .card .url { font-family: var(--mono); font-size: 8pt; color: var(--dim); margin-top: 1.5mm; }
+  .card .url a { color: var(--dim); text-decoration: none; }
+  .card p { margin-top: 2.5mm; font-size: 10.5pt; line-height: 1.55; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+  .grid .card { margin-bottom: 0; }
+  .rule { margin-top: 7mm; padding: 5mm 6mm; background: var(--panel-2); font-size: 11pt; line-height: 1.55; }
+  .rule b { color: var(--accent-2); font-weight: 600; }
+  ol.pack { list-style: none; counter-reset: n; }
+  ol.pack li { counter-increment: n; display: grid; grid-template-columns: 11mm 1fr; padding: 4mm 0; border-bottom: 1px solid var(--line); font-size: 11pt; line-height: 1.5; }
+  ol.pack li::before { content: counter(n, decimal-leading-zero); font-family: var(--mono); color: var(--accent-2); font-size: 9pt; padding-top: .8mm; }
+  ol.pack li span { color: var(--muted); }
+  .foot { position: absolute; left: 18mm; right: 18mm; bottom: 12mm; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 8pt; color: var(--dim); letter-spacing: .06em; }
+  .foot a { color: var(--dim); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="label">SMR · бонус к статье</div>
+  <h1>Мой набор<br>для <em>сайта</em></h1>
+  <p class="lead">То, с чем я работал сам, пока делал свой сайт-портфолио: инструменты, референсы с подписью, что в каждом смотреть, и пакет контекста для агента. Все ссылки кликабельные.</p>
+
+  <h2>Инструменты</h2>
+  <div class="card">
+    <div class="name"><a href="https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me">grill-me</a></div>
+    <div class="url"><a href="https://github.com/mattpocock/skills/tree/main/skills/productivity/grill-me">github.com/mattpocock/skills</a></div>
+    <p>Скилл для Claude Code и других агентов. Через него я прожаривал брифы и идеи: он задаёт вопросы по идее, пока не станет понятно, что в ней держится, а что нет.</p>
+  </div>
+  <div class="card">
+    <div class="name"><a href="https://www.anthropic.com/news/claude-design-anthropic-labs">Claude Design</a></div>
+    <div class="url"><a href="https://www.anthropic.com/news/claude-design-anthropic-labs">anthropic.com/news/claude-design-anthropic-labs</a></div>
+    <p>В нём я делал дизайн сайта: варианты первого экрана и главной страницы.</p>
+  </div>
+
+  <div class="rule"><b>Порядок:</b> сначала бриф, потом тексты, и только потом дизайн.</div>
+
+  <div class="foot"><span>ai.bysmr.uz</span><a href="https://ai.bysmr.uz/portfolio-site">ai.bysmr.uz/portfolio-site</a></div>
+</section>
+
+<section class="page">
+  <div class="label">Референсы</div>
+  <h2 style="margin-top:6mm">Что в каждом смотреть</h2>
+  <div class="grid">
+    <div class="card"><div class="name"><a href="https://mobbin.com">Mobbin</a></div><div class="url"><a href="https://mobbin.com">mobbin.com</a></div><p>Реальные экраны и сценарии: формы, навигация, онбординг.</p></div>
+    <div class="card"><div class="name"><a href="https://www.awwwards.com/">Awwwards</a></div><div class="url"><a href="https://www.awwwards.com/">awwwards.com</a></div><p>Подача, крупная типографика, переходы между блоками, анимация.</p></div>
+    <div class="card"><div class="name"><a href="https://styles.refero.design/">Refero Styles</a></div><div class="url"><a href="https://styles.refero.design/">styles.refero.design</a></div><p>Дизайн-системы: цвета, шрифты, отступы, компоненты.</p></div>
+    <div class="card"><div class="name"><a href="https://www.framer.com/marketplace/templates/">Framer Marketplace</a></div><div class="url"><a href="https://www.framer.com/marketplace/templates/">framer.com/marketplace</a></div><p>Ритм целой страницы и как блоки ведут себя на разных экранах.</p></div>
+    <div class="card"><div class="name"><a href="https://www.landingfolio.com/">Landingfolio</a></div><div class="url"><a href="https://www.landingfolio.com/">landingfolio.com</a></div><p>Лендинги по нишам и типам страниц.</p></div>
+    <div class="card"><div class="name"><a href="https://pageflows.com/">Page Flows</a></div><div class="url"><a href="https://pageflows.com/">pageflows.com</a></div><p>Записи реальных сценариев: регистрация, оплата, онбординг.</p></div>
+    <div class="card"><div class="name"><a href="https://lusion.co">Lusion</a></div><div class="url"><a href="https://lusion.co">lusion.co</a></div><p>Отсюда я взял идею анимации для блока услуг.</p></div>
+  </div>
+  <div class="rule"><b>Правило:</b> из референса бери принцип, а не копируй чужой сайт целиком.</div>
+  <div class="foot"><span>ai.bysmr.uz</span><span>02 / 03</span></div>
+</section>
+
+<section class="page">
+  <div class="label">Пакет контекста для агента</div>
+  <h2 style="margin-top:6mm">Одна папка - и агент не угадывает</h2>
+  <p class="lead" style="margin-top:0;margin-bottom:6mm">Когда я отдавал агенту блоки на редизайн, я собирал ему одну папку. С таким пакетом агент сразу понимает, как всё устроено.</p>
+  <ol class="pack">
+    <li><div>Описание проекта<br><span>кто я, для кого сайт, позиционирование, структура страницы, стек</span></div></li>
+    <li><div>Финальные тексты<br><span>те, которые менять нельзя</span></div></li>
+    <li><div>Цвета и шрифты сайта<br><span>дизайн-токены одним файлом</span></div></li>
+    <li><div>Скриншоты<br><span>как сайт выглядит сейчас</span></div></li>
+    <li><div>Текущий код<br><span>блоков, которые переделываем</span></div></li>
+    <li><div>Пустая папка для результата<br><span>сюда агент кладёт свою работу</span></div></li>
+  </ol>
+  <div class="foot"><span>ai.bysmr.uz</span><span>03 / 03</span></div>
+</section>
+
+</body>
+</html>

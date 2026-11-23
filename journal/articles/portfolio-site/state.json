@@ -6,17 +6,18 @@
   "format": "guide",
   "depth": "standard",
   "category": "AI",
-  "web": "/Users/samir/.claude/skills/smr-journal",
+  "web": "/Users/samir/orca/workspaces/smr-web-download",
   "gates": {},
   "checks": {
     "build": {
       "result": "fail",
       "sha": null,
-      "at": "2026-11-23T17:43:03+00:00",
+      "at": "2026-11-23T18:06:44+00:00",
       "problems": [
-        "нет /Users/samir/.claude/skills/smr-journal/content/journal/portfolio-site.md"
+        "нет /Users/samir/orca/workspaces/smr-web-download/content/journal/portfolio-site.md",
+        "парсер сайта: ENOENT: no such file or directory, open 'content/journal/portfolio-site.md'"
       ],
-      "parser": "node_modules/tsx нет — парсер сайта не запускался"
+      "parser": "ENOENT: no such file or directory, open 'content/journal/portfolio-site.md'"
     }
   },
   "publications": {},
@@ -28,5 +29,5 @@
     }
   ],
   "created_at": "2026-11-23T17:34:51+00:00",
-  "updated_at": "2026-11-23T17:43:03+00:00"
+  "updated_at": "2026-11-23T18:06:44+00:00"
 }
