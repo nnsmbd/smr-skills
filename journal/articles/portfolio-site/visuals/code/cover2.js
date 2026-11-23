@@ -7,6 +7,8 @@ const r = (a, b) => a + rnd() * (b - a);
 const out = [];
 const add = (s) => out.push(s);
 const EYE = '../references/eye-iris.png';
+const LIDS = '../references/eye-lids-alpha.png';
+const IRIS = '../references/eye-iris-alpha.png';
 
 add(`<defs>
   <filter id="grain" x="0" y="0" width="100%" height="100%">
@@ -31,6 +33,10 @@ add(`<defs>
     <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="11" result="t"/>
     <feDisplacementMap in="c" in2="t" scale="6"/>
   </filter>
+  <filter id="whiteKey" color-interpolation-filters="sRGB">
+    <feColorMatrix type="matrix" values="0.80 0 0 0 0  0.22 0 0 0 0  0.24 0 0 0 0  0 -1.25 0 0 1.12"/>
+  </filter>
+  <clipPath id="lidOpen"><path d="M300 690 C420 410 880 360 1105 765 C900 840 460 850 300 690 Z"/></clipPath>
   <filter id="eyeTone" color-interpolation-filters="sRGB">
     <feColorMatrix type="matrix" values="0.80 0 0 0 0  0.22 0 0 0 0  0.24 0 0 0 0  0 0 0 1 0"/>
   </filter>
@@ -48,6 +54,19 @@ add(`<rect width="${W}" height="${H}" fill="${C.bg}"/>`);
 
 const eye = (cx, cy, d, op = 1) =>
   `<image href="${EYE}" x="${cx - d / 2}" y="${cy - d / 2}" width="${d}" height="${d}" filter="url(#eyeTone)" opacity="${op}"/>`;
+
+
+// Полный фирменный глаз: веки с ресницами + радужка, обрезанная разрезом век.
+// Координаты в системе картинки век 1254×1254, центр разреза ~(700, 615).
+function fullEye(cx, cy, width) {
+  const k = width / 1254;
+  const ox = 700, oy = 615, d = 520;
+  return `<g transform="translate(${cx - ox * k} ${cy - oy * k}) scale(${k})">
+    <path d="M300 690 C420 410 880 360 1105 765 C900 840 460 850 300 690 Z" fill="${C.bg}"/>
+    <g clip-path="url(#lidOpen)"><image href="${IRIS}" x="${ox - d / 2}" y="${oy - d / 2}" width="${d}" height="${d}"/></g>
+    <image href="${LIDS}" x="0" y="0" width="1254" height="1254"/>
+  </g>`;
+}
 
 // Силуэт «по пояс» без лица: голова-овал + плечи. crop — где обрезано снизу (0..1).
 function bust(w, h, crop = 1, wide = 1) {
@@ -117,11 +136,11 @@ function variantCut() {
 function variantMonths() {
   const cx = 1130, cy = 450;
   // листы календаря закручены спиралью к глазу
-  const sheets = 30;
+  const sheets = 26;
   for (let i = 0; i < sheets; i++) {
     const t = i / (sheets - 1); // 0 — далеко, 1 — у глаза
     const ang = 2.75 + t * 6.6;
-    const dist = 560 * Math.pow(1 - t, 1.15) + 175;
+    const dist = 470 * Math.pow(1 - t, 1.1) + 360;
     const x = cx + Math.cos(ang) * dist, y = cy + Math.sin(ang) * dist * 0.62;
     const s = 1.15 * (1 - t) + 0.18;
     const w = 210 * s, h = 190 * s;
@@ -141,7 +160,7 @@ function variantMonths() {
     g += `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" fill="url(#ht)" opacity="0.35"/>`;
     add(g + `</g>`);
   }
-  add(eye(cx, cy, 300));
+  add(fullEye(cx, cy, 640));
 }
 
 function variantLine() {
