@@ -348,6 +348,82 @@ class PublicationScenarios(JournalCase):
         self.run_ok("publish-record", "--slug", slug, "--target", "telegram", "--status", "posted", "--url", "https://t.me/bysmruz/1")
         self.assertIn("Готово", self.run_ok("status", "--slug", slug))
 
+    def test_placement_adds_images_without_touching_draft(self):
+        slug = self.article("razmeshchenie")
+        plain = ARTICLE.format(slug=slug).replace(
+            "cover: /blog/articles/{0}/cover.webp\ncoverAlt: Схема потока тем\n".format(slug), "").replace(
+            '![Схема потока](/blog/articles/{0}/cover.webp "Поток тем")\n\n'.format(slug), "")
+        self.write_draft(slug, plain)
+        self.run_ok("decide", "draft", "approve", "--slug", slug, "--quote", "текст ок")
+        draft_sha = self.state(slug)["gates"]["draft"]["sha"]
+        (self.folder(slug) / "visuals" / "concepts.md").write_text("count: 2\n", encoding="utf-8")
+        self.run_ok("decide", "concepts", "approve", "--slug", slug, "--quote", "концепции ок")
+        final = self.folder(slug) / "visuals" / "final"
+        (final / "cover.webp").write_bytes(WEBP_1PX)
+        (final / "scheme.webp").write_bytes(WEBP_1PX)
+        placement = self.folder(slug) / "visuals" / "placement.json"
+        placement.write_text(json.dumps({
+            "cover": {"file": "cover.webp", "alt": "Поток тем"},
+            "inline": [{"after": "Нужно находить темы из реальной работы.", "file": "scheme.webp",
+                        "alt": "Схема", "caption": "Как идут темы"}]}, ensure_ascii=False), encoding="utf-8")
+        self.run_ok("decide", "visuals", "approve", "--slug", slug, "--quote", "картинки ок")
+        self.run_ok("assemble", "--slug", slug, "--web", str(self.web))
+        built = (self.web / "content" / "journal" / f"{slug}.md").read_text(encoding="utf-8")
+        self.assertIn(f"cover: /blog/articles/{slug}/cover.webp\ncoverAlt: Поток тем\n---", built)
+        self.assertIn(f'реальной работы.\n\n![Схема](/blog/articles/{slug}/scheme.webp "Как идут темы")', built)
+        self.assertEqual(self.state(slug)["gates"]["draft"]["sha"], draft_sha)
+        self.assertTrue(journal.gate_valid(self.base, slug, "draft", self.state(slug)))
+        # placement is part of GATE 4: moving a picture needs the owner again
+        placement.write_text(json.dumps({"cover": {"file": "scheme.webp", "alt": "x"}}), encoding="utf-8")
+        self.assertIn("GATE 4", self.run_fail("assemble", "--slug", slug, "--web", str(self.web)))
+
+    def test_placement_line_must_be_unique(self):
+        text = "---\ntitle: T\nslug: s\n---\n\n## A\n\nстрока\n\n## B\n\nстрока\n"
+        visuals = self.tmp / "v"
+        (visuals / "final").mkdir(parents=True)
+        (visuals / "final" / "x.webp").write_bytes(WEBP_1PX)
+        (visuals / "placement.json").write_text(json.dumps(
+            {"inline": [{"after": "строка", "file": "x.webp", "alt": "x"}]}), encoding="utf-8")
+        with self.assertRaises(journal.JournalError):
+            journal.apply_placement(text, "s", visuals)
+
+    def git_web(self, *args):
+        subprocess.run(["git", "-C", str(self.web), *args], check=True, capture_output=True)
+
+    def test_admin_edit_on_site_syncs_back_as_owner_decision(self):
+        slug = self.article("sinhron")
+        self.ready_for_site_gate(slug)
+        self.run_ok("decide", "site", "approve", "--slug", slug, "--quote", "публикуем")
+        self.git_web("init", "-q")
+        self.git_web("-c", "user.email=t@t", "-c", "user.name=t", "add", "-A")
+        self.git_web("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "content(journal): base")
+        md = self.web / "content" / "journal" / f"{slug}.md"
+        md.write_text(md.read_text(encoding="utf-8").replace("coverAlt: Схема потока тем",
+                      "coverAlt: Схема потока тем\nspoilers: систему"), encoding="utf-8")
+        self.git_web("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qam",
+                     f"content(journal): {slug} — правка из админки (@smr4ngel)")
+        out = self.run_ok("sync-from-web", "--slug", slug, "--web", str(self.web))
+        self.assertIn("админка", out)
+        draft = (self.folder(slug) / "draft.md").read_text(encoding="utf-8")
+        self.assertIn("spoilers: систему", draft)
+        self.assertIn("status: draft", draft)
+        state = self.state(slug)
+        self.assertEqual(state["gates"]["draft"]["source"], "admin")
+        self.assertTrue(journal.gate_valid(self.base, slug, "draft", state))
+        self.assertTrue(journal.gate_valid(self.base, slug, "site", state))
+
+    def test_non_admin_edit_on_site_needs_the_owner_again(self):
+        slug = self.article("chuzhaya")
+        self.ready_for_site_gate(slug)
+        self.git_web("init", "-q")
+        md = self.web / "content" / "journal" / f"{slug}.md"
+        md.write_text(md.read_text(encoding="utf-8").replace("Текст", "Текст"), encoding="utf-8")
+        md.write_text(md.read_text(encoding="utf-8") + "\nДобавка.\n", encoding="utf-8")
+        self.git_web("-c", "user.email=t@t", "-c", "user.name=t", "add", "-A")
+        self.git_web("-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "fix: hand edit")
+        self.assertIn("GATE 2", self.run_ok("sync-from-web", "--slug", slug, "--web", str(self.web)))
+        self.assertFalse(journal.gate_valid(self.base, slug, "draft", self.state(slug)))
+
     def test_assemble_does_not_overwrite_foreign_edits(self):
         slug = self.article()
         self.through_visuals(slug)
