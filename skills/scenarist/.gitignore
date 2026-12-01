@@ -1,0 +1,5 @@
+LICENSE.txt
+__pycache__/
+*.pyc
+anti-ii/
+roliki/

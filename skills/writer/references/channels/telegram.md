@@ -1,6 +1,6 @@
 # Telegram
 
-Evidence status: strong. The supplied Telegram corpus is the primary evidence for the current shared voice.
+Evidence status: strong. The supplied Telegram corpus is the primary evidence for the current shared voice. Full texts of Samir's public posts (t.me/seemorereal, 2024-2026): `voice/obrazcy/tg-*.md` in nnsmbd/smr-skills, also `~/golos/obrazcy/` (`tg-seemorereal-archive-001`).
 
 ## Shape
 

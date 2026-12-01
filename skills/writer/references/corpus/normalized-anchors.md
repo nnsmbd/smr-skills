@@ -90,4 +90,32 @@ Use for: the shape of an announcement - fact hook, short why, link in the last s
 
 ## Site-blog status
 
-First approved site-blog anchor: `site-konkurent-agent-final-001` (full text at its `location`). Read the full article when writing a new personal build story. The edited Task Tracker draft remains raw learning evidence.
+Approved site-blog anchors: `site-konkurent-agent-final-001` (strongest), `site-portfolio-final-001`, `site-task-tr4cker-final-001`. Full texts are in `voice/obrazcy/site-*.md`; read the closest one when writing a new article.
+
+## Site-blog: confession hook with a number
+
+Provenance: `site-portfolio-final-001`.
+
+> Я делал свой сайт-портфолио 4 месяца.
+>
+> Чистой работы там было месяца два. Но до готового состояния сайт дошёл только за четыре.
+
+Use for: an article built around a mistake - the fact first, the gap second.
+
+## Site-blog: self-irony inside a product story
+
+Provenance: `site-task-tr4cker-final-001`.
+
+> Название, конечно, осталось старым. Ведь я креатор от бога и знаю, как называть проекты.
+
+Use for: one restrained aside per article, from a real detail.
+
+## Telegram: unedited stream of thought
+
+Provenance: `tg-seemorereal-archive-001` (seemorereal/280).
+
+> почему раньше я мог пилить посты как нефиг, а щас либо в голове установка мешает, либо боязнь разочаровать(хотя кого), либо одна из моих черт - все доводить до идеала.
+>
+> нет музы какой то, или идей особых, как это решить? хз
+
+Use for: personal, reflective Telegram posts. Not for articles or sales.

@@ -57,6 +57,13 @@ After the user answers, continue automatically unless facts conflict, a regulate
 - When repurposing, preserve the canonical thesis, facts, author position, and prohibitions while rebuilding the form for each channel.
 - Do not count cross-posted variants of one `content_id` as independent voice evidence.
 
+## Voice base and anti-AI pass
+
+- Shared working base: `~/golos/` (link to `voice/` in nnsmbd/smr-skills): `pasport.md`, `pasport.json`, full original texts in `obrazcy/`, and Samir's personal `tak-ne-govoryat.md`. Use `obrazcy/` when you need a full example rather than an excerpt. Before delivering, check every sentence against `~/golos/tak-ne-govoryat.md`.
+- After a draft is ready and before Samir sees it, hand it to the `anti-ai` skill when it is installed: quick mode («почисти быстро») for Telegram, Instagram, Threads, X; full mode for site articles, sales pages, offers, and case studies. Skip it for Samir's own final text unless he asks; there, suggest typos only.
+- When Samir corrects a phrase, add the line to `~/golos/tak-ne-govoryat.md`; when he approves a broader rule, follow `learn-from-edits.md` and update the corpus here.
+- Short video from a donor video or a raw draft goes to `scenarist`, not to `channels/video-script.md`.
+
 ## Learn from edits
 
 Never claim to see edits made outside the current conversation or accessible files. Require one of:

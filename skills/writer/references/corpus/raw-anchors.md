@@ -135,3 +135,81 @@ Samir approved all thirteen proposed learnings from the konkurent-agent edits:
 
 > пункты 1-13 утверждаю
 
+
+## `feedback-site-articles-owner-voice-001`
+
+```yaml
+content_id: site-blog-corpus
+channel: core
+source_type: explicit-feedback
+date: 2026-12-01
+approval: approved
+canonical: false
+derived_from: null
+```
+
+Samir on the three published ai.bysmr.uz articles (konkurent-agent, portfolio, task-tr4cker):
+
+> все они были проверены мной лично. И некоторые моменты я писал сам лично. Поэтому это, собственно, можно сказать, как свидетельство моего голоса.
+
+Consequence: all three live articles count as approved site-blog evidence. Rank stays below `site-konkurent-agent-final-001`, which Samir rewrote line by line: when a cue rests only on portfolio or task-tr4cker, mark it `candidate` until another source repeats it.
+
+## `site-portfolio-final-001`
+
+```yaml
+content_id: portfolio
+channel: site-blog
+source_type: user-edited
+date: 2026-11-23
+approval: approved
+canonical: true
+derived_from: site-portfolio-ai-draft (session drafting with Samir's comments)
+location: nnsmbd/smr-web content/journal/portfolio.md @ ce60a44; journal/articles/portfolio/draft.md @ 610fcd6; full text voice/obrazcy/site-2026-11-23-portfolio.md; live https://ai.bysmr.uz/portfolio
+```
+
+Drafted with the agent in session, reviewed and partly written by Samir (`feedback-site-articles-owner-voice-001`), approved with «публикуй статью» (GATE 2/5). The live body matches the approved draft word for word; the admin edit of 2026-11-24 changed only metadata. Shape: confession hook («Я делал свой сайт-портфолио 4 месяца») → what took the time with real numbers (198 commits, ~32 on the first screen, 8 photo edits in one day) → three advice sections → honest limitation («ссылку на свой сайт я пока нигде публично не выкладывал») → bonus PDF → three questions to the reader.
+
+## `site-task-tr4cker-final-001`
+
+```yaml
+content_id: task-tracker-personal-os
+channel: site-blog
+source_type: user-edited
+date: 2026-09-07
+approval: approved
+canonical: true
+derived_from: task-tracker-site-ai-draft-001 + feedback-task-tracker-structure-001
+location: nnsmbd/smr-web content/journal/task-tr4cker.md @ 963c6b9; full text voice/obrazcy/site-2026-09-07-task-tr4cker.md; live https://ai.bysmr.uz/task-tr4cker
+```
+
+The published Task Tracker article, built on Samir's structural feedback and reviewed by him. Samir's own markers inside: «Рилсы, TikTok (боже упаси) и дофаминовая яма», «Telegram я открываю раз 500 в день — не шутка», «Ведь я креатор от бога и знаю, как называть проекты», «хотя зачем вам это =))», «Спасибо этим красавцам». Uses `—`, which predates the 2026-11-18 rule: do not copy the dash.
+
+## `tg-portfolio-announce-001`
+
+```yaml
+content_id: portfolio
+channel: telegram
+source_type: user-edited
+date: 2026-11-23
+approval: approved
+canonical: false
+derived_from: tg-portfolio-ai-draft
+location: journal/articles/portfolio/telegram.md; https://t.me/seemorereal/296 and /297
+```
+
+Approved with «текст тг утверждаю». Same announcement shape as konkurent-agent: fact hook with numbers → honest limitation → the one lesson → what is in the article → link in the last sentence. Samir's own follow-up post /297: «Главное в статье не вставил ссылку на сайт..» - a self-ironic correction instead of an edit.
+
+## `tg-seemorereal-archive-001`
+
+```yaml
+content_id: multiple
+channel: telegram
+source_type: user-original
+date: 2024-10-13 .. 2026-11-23
+approval: approved
+canonical: true
+derived_from: null
+location: voice/obrazcy/tg-*.md (index in voice/README.md); https://t.me/seemorereal
+```
+
+Full texts of Samir's public posts, collected 2026-12-01 for the voice passport. Strongest evidence of his unedited voice: lowercase stream-of-thought posts («почему раньше я мог пилить посты как нефиг, а щас...»), «тупо», «хз», «короче», emoji polls at the end, self-irony («то ты лох =)», «не фортануло)»). The two 2026-11 announcements in it are agent drafts approved by Samir, counted under their own entries.

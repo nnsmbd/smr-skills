@@ -2,6 +2,8 @@
 
 Evidence status: provisional. Structure approved by Samir on 2026-11-18; no approved script corpus yet. The best evidence for his spoken voice is his own dictated messages (oral cadence, «короче», unfinished clauses fixed into whole sentences), not his written posts.
 
+Two video routes exist. This file: one approved article → a 45-90 s scene-table script. The `scenarist` skill: a viral donor video or Samir's own draft/dictation → a teleprompter script up to 50 s in his voice. If the request starts from someone else's video or a raw draft rather than an article, use `scenarist`.
+
 ## Job
 
 Turn one approved article into a self-contained 45-90 second vertical video. The viewer hears and sees one idea; the article is where the details live. Never read the article aloud over decorative motion.
