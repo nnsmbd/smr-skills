@@ -963,6 +963,11 @@ def static_web_problems(web: Path, slug: str, allow_placeholders: bool) -> list:
         if marker in text:
             problems.append(f"маркер «{marker}» в тексте")
     for image in sorted(images.glob("*")) if images.exists() else []:
+        if image.suffix.lower() == ".pdf":
+            # файл для скачивания (плашка :::download), не картинка
+            if image.read_bytes()[:5] != b"%PDF-":
+                problems.append(f"{image.name}: не похож на PDF")
+            continue
         try:
             image_size(image)
         except JournalError as error:
