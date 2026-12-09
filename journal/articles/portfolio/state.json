@@ -6,7 +6,7 @@
   "format": "guide",
   "depth": "standard",
   "category": "AI",
-  "web": "/Users/samir/orca/workspaces/smr-web-download",
+  "web": "/private/tmp/claude-501/s/063250625943/scratchpad/smr-journal-portfolio",
   "gates": {
     "draft": {
       "decision": "approve",
@@ -31,9 +31,9 @@
     },
     "site": {
       "decision": "approve",
-      "sha": "1ade5d2e3c3b3776de6c312a8f951b2b569c4a789cd20774510108aa311406a9",
-      "at": "2026-11-23T18:46:55+00:00",
-      "quote": "публикуй статью",
+      "sha": "7451f93159da4b2d960aa5fc56deb7aa7e6616bb63fb0fd018b41176b59debba",
+      "at": "2026-12-09T12:08:48+00:00",
+      "quote": "обнови статью на сайте / выложи без скрытых слов, я их сам добавлю",
       "reason": null
     },
     "telegram": {
@@ -47,32 +47,29 @@
   "checks": {
     "build": {
       "result": "ok",
-      "sha": "1ade5d2e3c3b3776de6c312a8f951b2b569c4a789cd20774510108aa311406a9",
-      "at": "2026-11-23T18:46:32+00:00",
+      "sha": "7451f93159da4b2d960aa5fc56deb7aa7e6616bb63fb0fd018b41176b59debba",
+      "at": "2026-12-09T12:08:09+00:00",
       "problems": [],
-      "parser": "разделов: 8"
+      "parser": "разделов: 9"
     },
     "preview": {
       "result": "ok",
-      "sha": "1ade5d2e3c3b3776de6c312a8f951b2b569c4a789cd20774510108aa311406a9",
-      "at": "2026-11-23T18:46:55+00:00",
-      "note": "ai.localhost: desktop+375px, обложка 1600, 8 разделов, плашка, PDF 200 application/pdf, без горизонтального скролла"
+      "sha": "7451f93159da4b2d960aa5fc56deb7aa7e6616bb63fb0fd018b41176b59debba",
+      "at": "2026-12-09T12:08:48+00:00",
+      "note": "desktop+mobile 375: 9 разделов, обложка, PDF-ссылка, без переполнения; в dev только nonce hydration warning"
     },
     "live": {
       "result": "ok",
       "url": "https://ai.bysmr.uz/portfolio",
-      "at": "2026-11-23T18:58:15+00:00",
+      "at": "2026-12-09T12:10:44+00:00",
       "problems": []
     }
   },
   "publications": {
     "site": {
-      "status": "live",
-      "at": "2026-11-23T18:58:25+00:00",
-      "publishedAt": "2026-11-23",
-      "url": "https://ai.bysmr.uz/portfolio",
-      "commit": "aa75f5320e706af3225e1953e5371761b4a39264",
-      "note": null
+      "status": "prepared",
+      "at": "2026-12-09T12:08:48+00:00",
+      "publishedAt": "2026-12-09"
     },
     "telegram": {
       "status": "posted",
@@ -158,9 +155,19 @@
       "at": "2026-12-09T12:01:40+00:00",
       "event": "gate:draft:approve",
       "sha": "88f3e84b6848618b0dc29b26c2705fac4bef82c13e845a0183acb6af63173f53"
+    },
+    {
+      "at": "2026-12-09T12:08:09+00:00",
+      "event": "assembled",
+      "sha": "7451f93159da4b2d960aa5fc56deb7aa7e6616bb63fb0fd018b41176b59debba"
+    },
+    {
+      "at": "2026-12-09T12:08:48+00:00",
+      "event": "gate:site:approve",
+      "sha": "7451f93159da4b2d960aa5fc56deb7aa7e6616bb63fb0fd018b41176b59debba"
     }
   ],
   "created_at": "2026-11-23T17:34:51+00:00",
-  "updated_at": "2026-12-09T12:01:40+00:00",
-  "assembled_sha": "1ade5d2e3c3b3776de6c312a8f951b2b569c4a789cd20774510108aa311406a9"
+  "updated_at": "2026-12-09T12:10:44+00:00",
+  "assembled_sha": "7451f93159da4b2d960aa5fc56deb7aa7e6616bb63fb0fd018b41176b59debba"
 }
