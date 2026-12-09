@@ -1,166 +1,220 @@
 {
- "claims": [
-  {
-   "id": "c1",
-   "text": "Репозиторий сайта создан 13.05.2026, до 10.11.2026 — 198 коммитов",
-   "type": "FACT",
-   "material": true,
-   "status": "verified",
-   "source": "git log nnsmbd/smr-web; gh repo view createdAt",
-   "checked_at": "2026-11-23"
-  },
-  {
-   "id": "c2",
-   "text": "Стек Next.js + TypeScript + Tailwind, хостинг на своём VPS, не Vercel",
-   "type": "FACT",
-   "material": true,
-   "status": "verified",
-   "source": "bysmr-web/README.md, package.json",
-   "checked_at": "2026-11-23"
-  },
-  {
-   "id": "c3",
-   "text": "Около 32 коммитов касаются hero-блока; 11.06.2026 — 8 правок фото за день",
-   "type": "CALCULATED",
-   "material": false,
-   "status": "verified",
-   "source": "git log | grep -i hero",
-   "checked_at": "2026-11-23"
-  },
-  {
-   "id": "c4",
-   "text": "AI-журнал перенесён на ai.bysmr.uz 05.08.2026",
-   "type": "FACT",
-   "material": false,
-   "status": "verified",
-   "source": "коммит 2026-08-05 «feat: move AI journal to ai.bysmr.uz»",
-   "checked_at": "2026-11-23"
-  },
-  {
-   "id": "c5",
-   "text": "Сайт делался вместе с AI-агентами (Claude, Codex)",
-   "type": "OBSERVATION",
-   "material": true,
-   "status": "verified",
-   "source": "авторы коммитов «Claude», ветки codex/*, файлы *_PROMPT.md",
-   "checked_at": "2026-11-23"
-  },
-  {
-   "id": "c6",
-   "text": "Старый сайт долго загружался, дизайн был перегруженным и «нейрослопным» — поэтому переделка",
-   "type": "USER_CLAIM",
-   "material": true,
-   "status": "verified",
-   "source": "ответ владельца в чате 23.11.2026",
-   "checked_at": "2026-11-23"
-  },
-  {
-   "id": "c7",
-   "text": "Пробовал Tilda: с агентом и кодом выходило быстрее; плюс нужен постоянный доступ, развитие сайта вместе с собой, связка с заявками и брендом",
-   "type": "USER_CLAIM",
-   "material": true,
-   "status": "verified",
-   "source": "ответ владельца в чате 23.11.2026",
-   "checked_at": "2026-11-23"
-  },
-  {
-   "id": "c8",
-   "text": "Ссылку на сайт публично не публиковал, результатов (заявок) нет — статья только про развитие",
-   "type": "USER_CLAIM",
-   "material": true,
-   "status": "verified",
-   "source": "ответ владельца в чате 23.11.2026",
-   "checked_at": "2026-11-23"
-  },
-  {
-   "id": "c9",
-   "text": "Совет: эссенциализм — одна главная цель сайта и движение к ней",
-   "type": "USER_CLAIM",
-   "material": false,
-   "status": "verified",
-   "source": "ответ владельца в чате 23.11.2026",
-   "checked_at": "2026-11-23"
-  },
-  {
-   "id": "c10",
-   "text": "Совет: если сайт не приносит выгоду, бесконечные улучшения не имеют смысла",
-   "type": "USER_CLAIM",
-   "material": false,
-   "status": "verified",
-   "source": "ответ владельца в чате 23.11.2026",
-   "checked_at": "2026-11-23"
-  },
-  {
-   "id": "c11",
-   "text": "Совет: безопасность обязательна, в эпоху нейросетей нужен ресёрч кибербезопасности",
-   "type": "USER_CLAIM",
-   "material": true,
-   "status": "verified",
-   "source": "ответ владельца в чате 23.11.2026",
-   "checked_at": "2026-11-23"
-  },
-  {
-   "id": "c12",
-   "text": "На сайте были работы по безопасности: подпись сессии админки (10.06), защита входа и формы заявки (10.06), изоляция сервиса и обновление уязвимых зависимостей (15.09)",
-   "type": "FACT",
-   "material": true,
-   "status": "verified",
-   "source": "коммиты smr-web 2026-06-10, 2026-09-15",
-   "checked_at": "2026-11-23"
-  },
-  {
-   "id": "c13",
-   "text": "Это один и тот же сайт с самого начала; работа началась раньше, чем репозиторий на GitHub (13.05.2026)",
-   "type": "USER_CLAIM",
-   "material": true,
-   "status": "verified",
-   "source": "ответ владельца в чате 23.11.2026",
-   "checked_at": "2026-11-23"
-  },
-  {
-   "id": "c14",
-   "text": "До готового состояния сайт дошёл за 4 месяца, чистой работы из них около 2 месяцев; это владелец называет своей главной ошибкой",
-   "type": "USER_CLAIM",
-   "material": true,
-   "status": "verified",
-   "source": "ответ владельца в чате 23.11.2026",
-   "checked_at": "2026-11-23"
-  },
-  {
-   "id": "c15",
-   "text": "Для дизайна сайта использовал Claude Design",
-   "type": "USER_CLAIM",
-   "material": true,
-   "status": "verified",
-   "source": "ответ владельца в чате 23.11.2026; в репо design-export/smr-claude-redesign-brief.html, варианты Hero и Landing v3",
-   "checked_at": "2026-11-23"
-  },
-  {
-   "id": "c16",
-   "text": "grill-me использовал для брифов и брейншторма идей",
-   "type": "USER_CLAIM",
-   "material": true,
-   "status": "verified",
-   "source": "ответ владельца в чате 23.11.2026",
-   "checked_at": "2026-11-23"
-  },
-  {
-   "id": "c17",
-   "text": "Пакет контекста для дизайн-прохода: site-context, финальные тексты, токены, скриншоты, текущий код, папка результата",
-   "type": "FACT",
-   "material": true,
-   "status": "verified",
-   "source": "smr-web design-handoff/README.md, коммиты 2026-07-02",
-   "checked_at": "2026-11-23"
-  },
-  {
-   "id": "c18",
-   "text": "Каталог референсов владельца: Mobbin, Awwwards, Refero Styles, Framer Marketplace, Landingfolio, Page Flows; анимация в стиле Lusion",
-   "type": "USER_CLAIM",
-   "material": true,
-   "status": "verified",
-   "source": "build-service-site/references/reference-sources.md; коммит 2026-06-10 Lusion; слова владельца",
-   "checked_at": "2026-11-23"
-  }
- ]
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Репозиторий сайта создан 13.05.2026, до 10.11.2026 — 198 коммитов",
+      "type": "FACT",
+      "material": true,
+      "status": "verified",
+      "source": "git log nnsmbd/smr-web; gh repo view createdAt",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c2",
+      "text": "Стек Next.js + TypeScript + Tailwind, хостинг на своём VPS, не Vercel",
+      "type": "FACT",
+      "material": true,
+      "status": "verified",
+      "source": "bysmr-web/README.md, package.json",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c3",
+      "text": "Около 32 коммитов касаются hero-блока; 11.06.2026 — 8 правок фото за день",
+      "type": "CALCULATED",
+      "material": false,
+      "status": "verified",
+      "source": "git log | grep -i hero",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c4",
+      "text": "AI-журнал перенесён на ai.bysmr.uz 05.08.2026",
+      "type": "FACT",
+      "material": false,
+      "status": "verified",
+      "source": "коммит 2026-08-05 «feat: move AI journal to ai.bysmr.uz»",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c5",
+      "text": "Сайт делался вместе с AI-агентами (Claude, Codex)",
+      "type": "OBSERVATION",
+      "material": true,
+      "status": "verified",
+      "source": "авторы коммитов «Claude», ветки codex/*, файлы *_PROMPT.md",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c6",
+      "text": "Старый сайт долго загружался, дизайн был перегруженным и «нейрослопным» — поэтому переделка",
+      "type": "USER_CLAIM",
+      "material": true,
+      "status": "verified",
+      "source": "ответ владельца в чате 23.11.2026",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c7",
+      "text": "Пробовал Tilda: с агентом и кодом выходило быстрее; плюс нужен постоянный доступ, развитие сайта вместе с собой, связка с заявками и брендом",
+      "type": "USER_CLAIM",
+      "material": true,
+      "status": "verified",
+      "source": "ответ владельца в чате 23.11.2026",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c8",
+      "text": "Ссылку на сайт публично не публиковал, результатов (заявок) нет — статья только про развитие",
+      "type": "USER_CLAIM",
+      "material": true,
+      "status": "verified",
+      "source": "ответ владельца в чате 23.11.2026",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c9",
+      "text": "Совет: эссенциализм — одна главная цель сайта и движение к ней",
+      "type": "USER_CLAIM",
+      "material": false,
+      "status": "verified",
+      "source": "ответ владельца в чате 23.11.2026",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c10",
+      "text": "Совет: если сайт не приносит выгоду, бесконечные улучшения не имеют смысла",
+      "type": "USER_CLAIM",
+      "material": false,
+      "status": "verified",
+      "source": "ответ владельца в чате 23.11.2026",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c11",
+      "text": "Совет: безопасность обязательна, в эпоху нейросетей нужен ресёрч кибербезопасности",
+      "type": "USER_CLAIM",
+      "material": true,
+      "status": "verified",
+      "source": "ответ владельца в чате 23.11.2026",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c12",
+      "text": "На сайте были работы по безопасности: подпись сессии админки (10.06), защита входа и формы заявки (10.06), изоляция сервиса и обновление уязвимых зависимостей (15.09)",
+      "type": "FACT",
+      "material": true,
+      "status": "verified",
+      "source": "коммиты smr-web 2026-06-10, 2026-09-15",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c13",
+      "text": "Это один и тот же сайт с самого начала; работа началась раньше, чем репозиторий на GitHub (13.05.2026)",
+      "type": "USER_CLAIM",
+      "material": true,
+      "status": "verified",
+      "source": "ответ владельца в чате 23.11.2026",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c14",
+      "text": "До готового состояния сайт дошёл за 4 месяца, чистой работы из них около 2 месяцев; это владелец называет своей главной ошибкой",
+      "type": "USER_CLAIM",
+      "material": true,
+      "status": "verified",
+      "source": "ответ владельца в чате 23.11.2026",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c15",
+      "text": "Для дизайна сайта использовал Claude Design",
+      "type": "USER_CLAIM",
+      "material": true,
+      "status": "verified",
+      "source": "ответ владельца в чате 23.11.2026; в репо design-export/smr-claude-redesign-brief.html, варианты Hero и Landing v3",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c16",
+      "text": "grill-me использовал для брифов и брейншторма идей",
+      "type": "USER_CLAIM",
+      "material": true,
+      "status": "verified",
+      "source": "ответ владельца в чате 23.11.2026",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c17",
+      "text": "Пакет контекста для дизайн-прохода: site-context, финальные тексты, токены, скриншоты, текущий код, папка результата",
+      "type": "FACT",
+      "material": true,
+      "status": "verified",
+      "source": "smr-web design-handoff/README.md, коммиты 2026-07-02",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c18",
+      "text": "Каталог референсов владельца: Mobbin, Awwwards, Refero Styles, Framer Marketplace, Landingfolio, Page Flows; анимация в стиле Lusion",
+      "type": "USER_CLAIM",
+      "material": true,
+      "status": "verified",
+      "source": "build-service-site/references/reference-sources.md; коммит 2026-06-10 Lusion; слова владельца",
+      "checked_at": "2026-11-23"
+    },
+    {
+      "id": "c19",
+      "text": "Сложнее всего дались мобильная версия и первый экран",
+      "type": "USER_CLAIM",
+      "material": true,
+      "status": "verified",
+      "source": "слова владельца в сессии 09.12.2026",
+      "checked_at": "2026-12-09"
+    },
+    {
+      "id": "c20",
+      "text": "Мобильную главную переделывал июнь–июль: 15.07 карточки наезжали на заголовок, CTA на первом экране; 22.07 мобильный hero: открытое фото, крупный H1, без proof",
+      "type": "FACT",
+      "material": true,
+      "status": "verified",
+      "source": "git log bysmr-web (~/Documents/SMR - сайт/bysmr-web): 2026-06-09, 2026-07-10, 2026-07-15, 2026-07-22",
+      "checked_at": "2026-12-09"
+    },
+    {
+      "id": "c21",
+      "text": "В июне добавлены анимация в стиле Lusion (10.06) и плавный скролл Lenis (11.06); 05.08 убран кастомный курсор и плавный скролл отключён в журнале; 19.10 облегчена мобилка; анимация по скроллу осталась в блоке Services",
+      "type": "FACT",
+      "material": true,
+      "status": "verified",
+      "source": "git log bysmr-web (~/Documents/SMR - сайт/bysmr-web); components/sections/Services.tsx, components/ui/SmoothScroll.tsx",
+      "checked_at": "2026-12-09"
+    },
+    {
+      "id": "c22",
+      "text": "Отказался от сложных анимаций ради меньшего времени скролла и понятности услуги; сложный дизайн и анимации делают упор на визуал, а не на смысл",
+      "type": "USER_CLAIM",
+      "material": true,
+      "status": "verified",
+      "source": "слова владельца в сессии 09.12.2026",
+      "checked_at": "2026-12-09"
+    },
+    {
+      "id": "c23",
+      "text": "Структуру сайта менял часто, отказывался от блоков с доп. информацией (убрал блок доказательств работы), тексты переписывал несколько раз",
+      "type": "USER_CLAIM",
+      "material": true,
+      "status": "verified",
+      "source": "слова владельца в сессии 09.12.2026; коммит 2026-07-22 «без proof»",
+      "checked_at": "2026-12-09"
+    },
+    {
+      "id": "c24",
+      "text": "На сайте есть форма заявки, админка (заявки, кейсы, тексты), бриф на поддомене (28.10), журнал на ai.bysmr.uz",
+      "type": "FACT",
+      "material": true,
+      "status": "verified",
+      "source": "git log bysmr-web (~/Documents/SMR - сайт/bysmr-web): 2026-05-22..24 админка, 2026-06-08 lead form, 2026-10-28 бриф",
+      "checked_at": "2026-12-09"
+    }
+  ]
 }
