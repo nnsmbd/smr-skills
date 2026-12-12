@@ -2,10 +2,10 @@
 name: academic-review
 description: Multi-pass academic English editing and review for student-authored coursework, essays, reports and dissertations. Diagnose argument, evidence, language, citations and rubric alignment; preserve meaning and verify each change.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
-# Academic Review v2.0.0
+# Academic Review v2.1.0
 
 An academic editing workflow with explicit intake, diagnosis, layered revision, evidence reconciliation, separate review passes, comparison, and a bounded revision loop. Works in normal ChatGPT and skill-enabled agents. No mandatory scripts or external services.
 
@@ -68,9 +68,19 @@ Run diagnosis, revision, reconciliation and review again as needed, maximum thre
 
 If critical issues remain after round three, stop and describe the blocker. Do not certify readiness or accuracy where evidence is unavailable. Never claim that review completion predicts a detector outcome, mark, or institutional acceptance.
 
+## 6a. Unicode and formatting audit
+
+Check the supplied document for accidental encoding and formatting problems before final delivery. This is a document quality check, not an authorship test or watermark removal process.
+
+- If actual text/codepoint inspection is available, inventory unexpected control/format characters, replacement characters, malformed encoding, inconsistent whitespace and line breaks. Report Unicode name/code point, count and location. Otherwise state that invisible characters could not be reliably inspected.
+- Distinguish intentional typography and language-specific shaping, bidirectional text, mathematical notation, quotations, citations, URLs and code from genuinely accidental formatting defects. Never remove characters merely because they are invisible or unusual.
+- Report confirmed accidental defects and suggest appropriate corrections for readability, accessibility or correct rendering. Apply only authorised formatting repairs with a before/after comparison, preserving protected passages and document meaning. Do not strip provenance markers or metadata, or modify text for detector evasion.
+- Keep the original intact. Reconcile any approved formatting changes with the claim ledger and word-count checks. Report inspection coverage, changes and remaining uncertainties separately.
+- Do not infer AI authorship from Unicode characters or claim that character normalisation changes an AI detection result.
+
 ## 7. Output
 
-Provide: (1) concise verdict and scope; (2) rubric audit with actual weights and locations; (3) issue counts and priority fixes, with before/after examples when permitted; (4) edited student-authored passages or full text only if requested and permitted; (5) reference audit and claim-source gaps; (6) meaning reconciliation and unresolved changes; (7) final checklist, word count status and required AI disclosure. For QUICK or focused modes omit irrelevant sections. Preserve the original. Use simple explanations in the user's language and academic examples in English.
+Provide: (1) concise verdict and scope; (2) rubric audit with actual weights and locations; (3) issue counts and priority fixes, with before/after examples when permitted; (4) edited student-authored passages or full text only if requested and permitted; (5) reference audit and claim-source gaps; (6) meaning reconciliation and unresolved changes; (7) final checklist, word count status, Unicode/formatting audit and required AI disclosure. For QUICK or focused modes omit irrelevant sections. Preserve the original. Use simple explanations in the user's language and academic examples in English.
 
 Optional learning record: maintain a list of actual recurring grammar, argument and citation problems from the student's own work, with explanations and exercises. Do not construct a style imitation profile to conceal authorship. Store only with permission.
 
