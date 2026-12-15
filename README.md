@@ -52,3 +52,8 @@ python3 skills/blog/tools/install-local.py --project /absolute/path/to/content-p
 ## Видеонавыки
 
 [Пять навыков для монтажа и производства видео](skills/video/README.md) с закреплёнными версиями исходных проектов.
+
+## Учёба: learn и last30days
+
+- [`skills/learn/`](skills/learn/SKILL.md) — личная учёба Самира, 2 ч в день: утром Meta Ads + AI через `last30days`, вечером шахматы и книга, разбор 14 дней. Состояние — Markdown в приватном `nnsmbd/goal_money` (`tracks/learning*`). Копии в `goal_money/tracks/learning/skill/` и `~/.claude/skills/learn/` должны совпадать с этой. Установка: `cp -R skills/learn ~/.claude/skills/`.
+- [`skills/last30days/`](skills/last30days/SMR.md) — mvanhorn/last30days-skill 4.10.0 (MIT): ресёрч темы за 30 дней по Reddit, X, YouTube, HN и др. Основная установка — плагин Claude Code, здесь копия без демо-ассетов.
